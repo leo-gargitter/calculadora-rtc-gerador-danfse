@@ -6,7 +6,7 @@ O loop contínuo enfileira o primeiro `[ ]` no devloop. Marco fecha com build/ve
 - [x] M2 — #4 cabeçalho (município/ambiente conforme NT), #16 ambGer Prefeitura/Sistema Nacional, #5 mapaCStat 101, #6 ampersand em CDATA
 - [x] M3 — #15 tpBM descrição, #12 regApTribSN=3, #10 pDR/vCalcDR no Total Deduções/Reduções, #7 vCalcDR fora das exclusões, #13 xOutInf em NFSe/infNFSe + 7 pt
 - [x] M4 — #8 prestador de DPS/infDPS/prest (tpEmit 2/3), #9 tomador exterior endExt/NIF, #14 localidades com apóstrofo
-- [ ] M5 — #3 totais Simples (pTotTribSN), #11 leiaute NT 009 (finNFSe, CST/cClassTrib, Total Deduções/Reduções, Exclusões IBS/CBS)
+- [x] M5 — #3 totais Simples (pTotTribSN), #11 leiaute NT 009 (finNFSe, CST/cClassTrib, Total Deduções/Reduções, Exclusões IBS/CBS)
 - [ ] M6 — #18 performance do logo (recompressão PNG RGBA)
 - [ ] M7 — NT 1.03: cabeçalho DANFSe v2.1, bloco Dados do Simples Nacional (2.1.11/2.1.12), renumeração e supressão 2.3.3
 - [ ] M8 — NT 1.03: DANFSe Especial (seção 3 + Anexo II)

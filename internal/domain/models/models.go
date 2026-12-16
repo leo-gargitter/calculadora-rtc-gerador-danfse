@@ -53,6 +53,7 @@ type InfDPS struct {
 	XUFEmi  string     `xml:"xUFEmi"`
 	TpEmit  int        `xml:"tpEmit"`
 	TpAmb   int        `xml:"tpAmb"`
+	FinNFSe *int       `xml:"finNFSe"`
 	Prest   *Prestador `xml:"prest"`
 	Toma    *Tomador   `xml:"toma"`
 	Interm  *Interm    `xml:"interm"`
@@ -230,20 +231,22 @@ type Subst struct {
 }
 
 type Valores struct {
-	VLiq       float64  `xml:"vLiq"`
-	VBC        float64  `xml:"vBC"`
-	VISSQN     float64  `xml:"vISSQN"`
-	PAliqAplic *float64 `xml:"pAliqAplic"`
-	VCalcBM    float64  `xml:"vCalcBM"`
-	TpBM       int      `xml:"tpBM"`
-	VCalcDR    float64  `xml:"vCalcDR"`
-	VTotalRet  float64  `xml:"vTotalRet"`
+	VLiq               float64  `xml:"vLiq"`
+	VBC                float64  `xml:"vBC"`
+	VISSQN             float64  `xml:"vISSQN"`
+	PAliqAplic         *float64 `xml:"pAliqAplic"`
+	VCalcBM            float64  `xml:"vCalcBM"`
+	TpBM               int      `xml:"tpBM"`
+	VCalcDR            float64  `xml:"vCalcDR"`
+	VCalcAjusteBCISSQN float64  `xml:"vCalcAjusteBCISSQN"`
+	VTotalRet          float64  `xml:"vTotalRet"`
 }
 
 type ValoresDPS struct {
 	VServPrest      VServPrest      `xml:"vServPrest"`
 	VDescCondIncond VDescCondIncond `xml:"vDescCondIncond"`
 	VDedRed         VDedRed         `xml:"vDedRed"`
+	VAjusteBC       VAjusteBC       `xml:"vAjusteBC"`
 	Trib            Trib            `xml:"trib"`
 }
 
@@ -259,6 +262,22 @@ type VDescCondIncond struct {
 type VDedRed struct {
 	PDR float64 `xml:"pDR"`
 	VDR float64 `xml:"vDR"`
+}
+
+type VAjusteBC struct {
+	PAjusteBCISSQN *float64           `xml:"pAjusteBCISSQN"`
+	VAjusteBCISSQN float64            `xml:"vAjusteBCISSQN"`
+	Documentos     DocumentosAjusteBC `xml:"documentos"`
+}
+
+type DocumentosAjusteBC struct {
+	DocAjusteBC []DocAjusteBC `xml:"docAjusteBC"`
+}
+
+type DocAjusteBC struct {
+	TpAjusteBC   string  `xml:"tpAjusteBC"`
+	VTotDoc      float64 `xml:"vTotDoc"`
+	VAjusteAplic float64 `xml:"vAjusteAplic"`
 }
 
 type Trib struct {
@@ -301,9 +320,39 @@ type PisCofins struct {
 }
 
 type TotTrib struct {
-	VTotTrib VTotTrib `xml:"vTotTrib"`
-	PTotTrib PTotTrib `xml:"pTotTrib"`
+	VTotTrib    VTotTrib `xml:"vTotTrib"`
+	PTotTrib    PTotTrib `xml:"pTotTrib"`
+	PTotTribSN  *float64 `xml:"pTotTribSN"`
+	IndTotTrib  *int     `xml:"indTotTrib"`
+	temVTotTrib bool
+	temPTotTrib bool
 }
+
+func (t *TotTrib) UnmarshalXML(d *xml.Decoder, start xml.StartElement) error {
+	var aux struct {
+		VTotTrib   *VTotTrib `xml:"vTotTrib"`
+		PTotTrib   *PTotTrib `xml:"pTotTrib"`
+		PTotTribSN *float64  `xml:"pTotTribSN"`
+		IndTotTrib *int      `xml:"indTotTrib"`
+	}
+	if err := d.DecodeElement(&aux, &start); err != nil {
+		return err
+	}
+	if aux.VTotTrib != nil {
+		t.VTotTrib = *aux.VTotTrib
+		t.temVTotTrib = true
+	}
+	if aux.PTotTrib != nil {
+		t.PTotTrib = *aux.PTotTrib
+		t.temPTotTrib = true
+	}
+	t.PTotTribSN = aux.PTotTribSN
+	t.IndTotTrib = aux.IndTotTrib
+	return nil
+}
+
+func (t TotTrib) TemVTotTrib() bool { return t.temVTotTrib }
+func (t TotTrib) TemPTotTrib() bool { return t.temPTotTrib }
 
 type VTotTrib struct {
 	VTotTribFed float64 `xml:"vTotTribFed"`
@@ -338,7 +387,9 @@ type ValoresIBSCBS struct {
 }
 
 type TribIBSCBS struct {
-	GIBSCBS GIBSCBS `xml:"gIBSCBS"`
+	CST        string  `xml:"CST"`
+	CClassTrib string  `xml:"cClassTrib"`
+	GIBSCBS    GIBSCBS `xml:"gIBSCBS"`
 }
 
 type GIBSCBS struct {
@@ -347,11 +398,13 @@ type GIBSCBS struct {
 }
 
 type ValoresIBSCBSResp struct {
-	VBC            float64    `xml:"vBC"`
-	VCalcReeRepRes float64    `xml:"vCalcReeRepRes"`
-	UF             AliqIBSUF  `xml:"uf"`
-	Mun            AliqIBSMun `xml:"mun"`
-	Fed            AliqCBS    `xml:"fed"`
+	VBC                     float64    `xml:"vBC"`
+	VCalcReeRepRes          float64    `xml:"vCalcReeRepRes"`
+	VCalcAjusteBCIBSCBS     float64    `xml:"vCalcAjusteBCIBSCBS"`
+	VCalcAjusteBCLocImoveis float64    `xml:"vCalcAjusteBCLocImoveis"`
+	UF                      AliqIBSUF  `xml:"uf"`
+	Mun                     AliqIBSMun `xml:"mun"`
+	Fed                     AliqCBS    `xml:"fed"`
 }
 
 type AliqIBSUF struct {

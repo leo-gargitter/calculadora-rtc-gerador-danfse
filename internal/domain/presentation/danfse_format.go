@@ -104,8 +104,8 @@ var (
 
 	mapaFinalidadeNFSe = map[int]string{
 		0: "NFS-e regular",
-		1: "NFS-e de substituição",
-		2: "NFS-e de ajuste",
+		1: "NFS-e de crédito",
+		2: "NFS-e de débito",
 	}
 
 	mapaAmbienteGerador = map[string]string{

@@ -2,6 +2,7 @@ package service
 
 import (
 	"danfse-service/internal/domain/models"
+	"encoding/xml"
 	"testing"
 )
 
@@ -213,5 +214,75 @@ func TestMontarLinhaTotaisTributos_MonetarioPrecendePorcentagem(t *testing.T) {
 	want := "Totais aproximados dos Tributos cfe. Lei nº 12.741/2012: Federais: R$ 100,00; Estaduais: R$ 50,00; Municipais: R$ 25,00;"
 	if got != want {
 		t.Fatalf("precedencia monetario: esperado %q, obtido %q", want, got)
+	}
+}
+
+func TestMontarLinhaTotaisTributos_SimplesNacional(t *testing.T) {
+	pTotTribSN := 6.0
+	nota := &models.NFSe{
+		InfNFSe: models.InfNFSe{
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Valores: models.ValoresDPS{
+						Trib: models.Trib{
+							TotTrib: models.TotTrib{PTotTribSN: &pTotTribSN},
+						},
+					},
+				},
+			},
+		},
+	}
+
+	got := montarLinhaTotaisTributos(nota)
+	want := "Totais aproximados dos Tributos cfe. Lei nº 12.741/2012: Simples Nacional: 6,00%;"
+	if got != want {
+		t.Fatalf("simples nacional: esperado %q, obtido %q", want, got)
+	}
+}
+
+func TestMontarLinhaTotaisTributos_SimplesNacionalZeroFallback(t *testing.T) {
+	pTotTribSN := 0.0
+	nota := &models.NFSe{
+		InfNFSe: models.InfNFSe{
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Valores: models.ValoresDPS{
+						Trib: models.Trib{
+							TotTrib: models.TotTrib{PTotTribSN: &pTotTribSN},
+						},
+					},
+				},
+			},
+		},
+	}
+
+	got := montarLinhaTotaisTributos(nota)
+	want := "Totais aproximados dos Tributos cfe. Lei nº 12.741/2012: Federais: R$ 0,00; Estaduais: R$ 0,00; Municipais: R$ 0,00;"
+	if got != want {
+		t.Fatalf("simples nacional zero: esperado %q, obtido %q", want, got)
+	}
+}
+
+func TestMontarLinhaTotaisTributos_PTotTribZeradoNoXML(t *testing.T) {
+	var tot models.TotTrib
+	if err := xml.Unmarshal([]byte(`<totTrib><pTotTrib><pTotTribFed>0.00</pTotTribFed><pTotTribEst>0.00</pTotTribEst><pTotTribMun>0.00</pTotTribMun></pTotTrib></totTrib>`), &tot); err != nil {
+		t.Fatal(err)
+	}
+	nota := &models.NFSe{
+		InfNFSe: models.InfNFSe{
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Valores: models.ValoresDPS{
+						Trib: models.Trib{TotTrib: tot},
+					},
+				},
+			},
+		},
+	}
+
+	got := montarLinhaTotaisTributos(nota)
+	want := "Totais aproximados dos Tributos cfe. Lei nº 12.741/2012: Federais: 0,00%; Estaduais: 0,00%; Municipais: 0,00%;"
+	if got != want {
+		t.Fatalf("pTotTrib zerado no XML: esperado %q, obtido %q", want, got)
 	}
 }

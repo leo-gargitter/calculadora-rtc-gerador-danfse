@@ -658,15 +658,15 @@ func TestApresentadorDanfse_IBSCBS(t *testing.T) {
 				},
 			},
 			check: func(t *testing.T, documento presentation.DocumentoDanfse) {
-				// Deve retornar Visivel true com placeholders; DPS não deve vazar quando NFSe.IBSCBS é nil
+				// CST/cClassTrib e cIndOp vêm da DPS mesmo quando o grupo IBSCBS da NFSe é opcional/ausente
 				if !documento.Tributacoes.IBSCBS.Visivel {
 					t.Fatal("IBS/CBS deveria estar visível mesmo quando NFSe IBSCBS é nil")
 				}
-				if documento.Tributacoes.IBSCBS.CSTcClassTrib != "-" {
-					t.Fatalf("CSTcClassTrib: esperado %q, obteve %q", "-", documento.Tributacoes.IBSCBS.CSTcClassTrib)
+				if documento.Tributacoes.IBSCBS.CSTcClassTrib != "01 / 001" {
+					t.Fatalf("CSTcClassTrib: esperado %q, obteve %q", "01 / 001", documento.Tributacoes.IBSCBS.CSTcClassTrib)
 				}
-				if documento.Tributacoes.IBSCBS.IndOpCodIBGELocalidadeUF != "-" {
-					t.Fatalf("IndOpCodIBGELocalidadeUF: esperado %q, obteve %q", "-", documento.Tributacoes.IBSCBS.IndOpCodIBGELocalidadeUF)
+				if documento.Tributacoes.IBSCBS.IndOpCodIBGELocalidadeUF != "1 / - / - / -" {
+					t.Fatalf("IndOpCodIBGELocalidadeUF: esperado %q, obteve %q", "1 / - / - / -", documento.Tributacoes.IBSCBS.IndOpCodIBGELocalidadeUF)
 				}
 				if documento.Tributacoes.IBSCBS.RedAliqIBSRedAliqCBS != "-" {
 					t.Fatalf("RedAliqIBSRedAliqCBS: esperado %q, obteve %q", "-", documento.Tributacoes.IBSCBS.RedAliqIBSRedAliqCBS)
@@ -2307,4 +2307,98 @@ func TestApresentadorDanfse_NIFComTamanhoDeCPFCNPJSemMascara(t *testing.T) {
 			t.Fatalf("NIF %q: esperado sem máscara %q, obteve %q", nif, nif, documento.Partes.Tomador.CNPJCPFNIF)
 		}
 	}
+}
+
+func TestApresentadorDanfse_AcessoFinalidadeNT009(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	for codigo, esperado := range map[int]string{
+		0: "NFS-e regular",
+		1: "NFS-e de crédito",
+		2: "NFS-e de débito",
+	} {
+		finNFSe := codigo
+		nota := models.NFSe{
+			InfNFSe: models.InfNFSe{
+				DPS: models.DPS{
+					InfDPS: models.InfDPS{FinNFSe: &finNFSe},
+				},
+			},
+		}
+		documento := p.Apresentar(nota)
+		if documento.Acesso.Finalidade != esperado {
+			t.Fatalf("finalidade %d: esperado %q, obteve %q", codigo, esperado, documento.Acesso.Finalidade)
+		}
+	}
+}
+
+func TestApresentadorDanfse_CSTClassTribNT009(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			IBSCBS: nil,
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					IBSCBS: &models.IBSCBSDPS{
+						CIndOp: "100301",
+						Valores: models.ValoresIBSCBS{
+							Trib: models.TribIBSCBS{
+								CST:        "000",
+								CClassTrib: "000001",
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+	if documento.Tributacoes.IBSCBS.CSTcClassTrib != "000 / 000001" {
+		t.Fatalf("CSTcClassTrib NT009: esperado %q, obteve %q", "000 / 000001", documento.Tributacoes.IBSCBS.CSTcClassTrib)
+	}
+	if documento.Tributacoes.IBSCBS.IndOpCodIBGELocalidadeUF != "100301 / - / - / -" {
+		t.Fatalf("IndOpCodIBGELocalidadeUF NT009: esperado %q, obteve %q", "100301 / - / - / -", documento.Tributacoes.IBSCBS.IndOpCodIBGELocalidadeUF)
+	}
+}
+
+func TestApresentadorDanfse_TotalDeducoesNT009(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+
+	t.Run("apenasVCalcAjusteBCISSQN", func(t *testing.T) {
+		nota := models.NFSe{
+			InfNFSe: models.InfNFSe{
+				Valores: models.Valores{VCalcAjusteBCISSQN: 1900},
+				DPS: models.DPS{
+					InfDPS: models.InfDPS{
+						Valores: models.ValoresDPS{
+							Trib: models.Trib{TribMun: &models.TribMun{TribISSQN: 1}},
+						},
+					},
+				},
+			},
+		}
+		documento := p.Apresentar(nota)
+		if documento.Tributacoes.Municipal.TotalDeducoes != "R$ 1.900,00" {
+			t.Fatalf("TotalDeducoes: esperado %q, obteve %q", "R$ 1.900,00", documento.Tributacoes.Municipal.TotalDeducoes)
+		}
+	})
+
+	t.Run("vAjusteBCISSQNmaisVCalcAjusteBCISSQN", func(t *testing.T) {
+		nota := models.NFSe{
+			InfNFSe: models.InfNFSe{
+				Valores: models.Valores{VCalcAjusteBCISSQN: 100},
+				DPS: models.DPS{
+					InfDPS: models.InfDPS{
+						Valores: models.ValoresDPS{
+							VAjusteBC: models.VAjusteBC{VAjusteBCISSQN: 300},
+							Trib:      models.Trib{TribMun: &models.TribMun{TribISSQN: 1}},
+						},
+					},
+				},
+			},
+		}
+		documento := p.Apresentar(nota)
+		if documento.Tributacoes.Municipal.TotalDeducoes != "R$ 400,00" {
+			t.Fatalf("TotalDeducoes: esperado %q, obteve %q", "R$ 400,00", documento.Tributacoes.Municipal.TotalDeducoes)
+		}
+	})
 }
