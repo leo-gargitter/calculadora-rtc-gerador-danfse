@@ -91,13 +91,14 @@ var (
 		3: "Intermediário",
 	}
 
+	// cStat descreve situações de emissão da NFS-e (Anexo I do leiaute);
+	// cancelamento e substituição da nota anterior são eventos.
 	mapaCStat = map[string]string{
 		"100": "NFS-e Regular",
-		"101": "NFS-e Cancelada",
-		"102": "NFS-e Substituída",
-		"103": "NFS-e de Decisão Judicial ou Administrativa",
-		"104": "NFS-e Emitida em Contingência",
-		"105": "NFS-e de Ajuste",
+		"101": "NFS-e de Substituição Gerada",
+		"102": "NFS-e de Decisão Judicial ou Administrativa",
+		"103": "NFS-e Avulsa",
+		"107": "NFS-e MEI",
 	}
 
 	mapaFinalidadeNFSe = map[int]string{
@@ -107,8 +108,8 @@ var (
 	}
 
 	mapaAmbienteGerador = map[string]string{
-		"1": "Ambiente de Produção",
-		"2": "Ambiente de Homologação",
+		"1": "Prefeitura",
+		"2": "Sistema Nacional da NFS-e",
 	}
 
 	mapaTipoAmbiente = map[int]string{

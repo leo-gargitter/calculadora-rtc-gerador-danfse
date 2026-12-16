@@ -39,3 +39,30 @@ func TestSanitizarAmpersand_Mixed(t *testing.T) {
 		t.Fatalf("mixed input: expected safe &amp; unsafe &amp; evil, got %q", got)
 	}
 }
+
+func TestSanitizarAmpersand_CDATAPreserved(t *testing.T) {
+	input := []byte(`<xDescServ><![CDATA[SERVICO A & B]]></xDescServ>`)
+	got := string(SanitizarAmpersand(input))
+	want := `<xDescServ><![CDATA[SERVICO A & B]]></xDescServ>`
+	if got != want {
+		t.Fatalf("CDATA ampersand should be preserved: expected %q, got %q", want, got)
+	}
+}
+
+func TestSanitizarAmpersand_MixedCDATAAndText(t *testing.T) {
+	input := []byte(`<xDescServ><![CDATA[SERVICO A & B]]></xDescServ><xInfComp>OUTRO A & B</xInfComp>`)
+	got := string(SanitizarAmpersand(input))
+	want := `<xDescServ><![CDATA[SERVICO A & B]]></xDescServ><xInfComp>OUTRO A &amp; B</xInfComp>`
+	if got != want {
+		t.Fatalf("CDATA must be preserved while loose ampersands are escaped: expected %q, got %q", want, got)
+	}
+}
+
+func TestSanitizarAmpersand_MultipleCDATA(t *testing.T) {
+	input := []byte(`<a><![CDATA[X & Y]]></a><b>A & B</b><c><![CDATA[P &amp; Q]]></c>`)
+	got := string(SanitizarAmpersand(input))
+	want := `<a><![CDATA[X & Y]]></a><b>A &amp; B</b><c><![CDATA[P &amp; Q]]></c>`
+	if got != want {
+		t.Fatalf("multiple CDATA blocks should be preserved: expected %q, got %q", want, got)
+	}
+}

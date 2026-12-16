@@ -246,11 +246,17 @@ func TestApresentadorDanfse_DadosCabecalho(t *testing.T) {
 	if documento.Cabecalho.UF != "SP" {
 		t.Fatalf("header uf: esperado %q, obteve %q", "SP", documento.Cabecalho.UF)
 	}
-	if documento.Cabecalho.AmbienteGerador != "Ambiente de Produção" {
-		t.Fatalf("header ambienteGerador: esperado %q, obteve %q", "Ambiente de Produção", documento.Cabecalho.AmbienteGerador)
+	if documento.Cabecalho.AmbienteGerador != "Prefeitura" {
+		t.Fatalf("header ambienteGerador: esperado %q, obteve %q", "Prefeitura", documento.Cabecalho.AmbienteGerador)
 	}
 	if documento.Cabecalho.TipoAmbiente != "Produção" {
 		t.Fatalf("header tipoAmbiente: esperado %q, obteve %q", "Produção", documento.Cabecalho.TipoAmbiente)
+	}
+
+	nota.InfNFSe.AmbGer = "2"
+	documento = p.Apresentar(nota)
+	if documento.Cabecalho.AmbienteGerador != "Sistema Nacional da NFS-e" {
+		t.Fatalf("header ambienteGerador: esperado %q, obteve %q", "Sistema Nacional da NFS-e", documento.Cabecalho.AmbienteGerador)
 	}
 }
 
@@ -1683,6 +1689,12 @@ func TestApresentadorDanfse_AcessoTipoEmitenteSituacao(t *testing.T) {
 	}
 	if documento.Acesso.Situacao != "NFS-e Regular" {
 		t.Fatalf("situacao: esperado %q, obteve %q", "NFS-e Regular", documento.Acesso.Situacao)
+	}
+
+	nota.InfNFSe.CStat = "101"
+	documento = p.Apresentar(nota)
+	if documento.Acesso.Situacao != "NFS-e de Substituição Gerada" {
+		t.Fatalf("situacao cStat 101: esperado %q, obteve %q", "NFS-e de Substituição Gerada", documento.Acesso.Situacao)
 	}
 }
 

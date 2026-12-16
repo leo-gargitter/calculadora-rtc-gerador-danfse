@@ -904,6 +904,51 @@ func TestServicoPreparacaoDanfse_XDescServEscapedMarkupPreserved(t *testing.T) {
 	}
 }
 
+func TestServicoPreparacaoDanfse_XDescServCDATAAmpersandPreserved(t *testing.T) {
+	xmlData := []byte(`<NFSe versao="1.00">
+		<infNFSe Id="NFS102" dhProc="2026-07-14T10:00:00-03:00">
+			<nNFSe>102</nNFSe>
+			<ambGer>1</ambGer>
+			<DPS>
+				<infDPS>
+					<nDPS>102</nDPS>
+					<serie>1</serie>
+					<dhEmi>2026-07-14T10:00:00-03:00</dhEmi>
+					<dCompet>2026-07-14</dCompet>
+					<tpEmit>1</tpEmit>
+					<tpAmb>1</tpAmb>
+					<prest><regTrib><opSimpNac>1</opSimpNac></regTrib></prest>
+					<serv>
+						<cServ><cTribNac>010101</cTribNac><xDescServ><![CDATA[SERVICO A & B]]></xDescServ></cServ>
+					</serv>
+					<valores>
+						<vServPrest><vServ>100</vServ></vServPrest>
+						<trib></trib>
+					</valores>
+				</infDPS>
+			</DPS>
+			<emit>
+				<CNPJ>12345678000195</CNPJ>
+				<xNome>Prestador</xNome>
+				<enderNac><cMun>3550308</cMun><CEP>01001000</CEP></enderNac>
+			</emit>
+			<valores><vLiq>100</vLiq></valores>
+		</infNFSe>
+	</NFSe>`)
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), xmlData, enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "SERVICO A & B"
+	if got := nota.InfNFSe.DPS.InfDPS.Serv.CServ.XDescServ; got != want {
+		t.Fatalf("xDescServ em CDATA deveria ser %q, obteve %q", want, got)
+	}
+	if got := nota.ExibicaoDescServ; got != want {
+		t.Fatalf("ExibicaoDescServ em CDATA deveria ser %q, obteve %q", want, got)
+	}
+}
+
 func TestServicoPreparacaoDanfse_IdWithSpecialCharsEscapedInQR(t *testing.T) {
 	xmlData := []byte(`<NFSe versao="1.00">
 		<infNFSe Id="NFS+100&amp;test" dhProc="2026-07-14T10:00:00-03:00">
