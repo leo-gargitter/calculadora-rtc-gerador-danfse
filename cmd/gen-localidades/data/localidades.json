@@ -143,13 +143,8 @@
   ],
   "municipios": [
     {
-      "codigo": 1100379,
-      "nome": "Alto Alegre dos Parecis",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100403,
-      "nome": "Alto Paraíso",
+      "codigo": 1100015,
+      "nome": "Alta Floresta D'Oeste",
       "ufCodigo": 11
     },
     {
@@ -158,18 +153,8 @@
       "ufCodigo": 11
     },
     {
-      "codigo": 1100452,
-      "nome": "Buritis",
-      "ufCodigo": 11
-    },
-    {
       "codigo": 1100031,
       "nome": "Cabixi",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100601,
-      "nome": "Cacaulândia",
       "ufCodigo": 11
     },
     {
@@ -178,28 +163,8 @@
       "ufCodigo": 11
     },
     {
-      "codigo": 1100700,
-      "nome": "Campo Novo de Rondônia",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100809,
-      "nome": "Candeias do Jamari",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100908,
-      "nome": "Castanheiras",
-      "ufCodigo": 11
-    },
-    {
       "codigo": 1100056,
       "nome": "Cerejeiras",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100924,
-      "nome": "Chupinguaia",
       "ufCodigo": 11
     },
     {
@@ -218,23 +183,13 @@
       "ufCodigo": 11
     },
     {
-      "codigo": 1100940,
-      "nome": "Cujubim",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1101005,
-      "nome": "Governador Jorge Teixeira",
+      "codigo": 1100098,
+      "nome": "Espigão D'Oeste",
       "ufCodigo": 11
     },
     {
       "codigo": 1100106,
       "nome": "Guajará-Mirim",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1101104,
-      "nome": "Itapuã do Oeste",
       "ufCodigo": 11
     },
     {
@@ -245,6 +200,131 @@
     {
       "codigo": 1100122,
       "nome": "Ji-Paraná",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100130,
+      "nome": "Machadinho D'Oeste",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100148,
+      "nome": "Nova Brasilândia D'Oeste",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100155,
+      "nome": "Ouro Preto do Oeste",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100189,
+      "nome": "Pimenta Bueno",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100205,
+      "nome": "Porto Velho",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100254,
+      "nome": "Presidente Médici",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100262,
+      "nome": "Rio Crespo",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100288,
+      "nome": "Rolim de Moura",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100296,
+      "nome": "Santa Luzia D'Oeste",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100304,
+      "nome": "Vilhena",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100320,
+      "nome": "São Miguel do Guaporé",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100338,
+      "nome": "Nova Mamoré",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100346,
+      "nome": "Alvorada D'Oeste",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100379,
+      "nome": "Alto Alegre dos Parecis",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100403,
+      "nome": "Alto Paraíso",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100452,
+      "nome": "Buritis",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100502,
+      "nome": "Novo Horizonte do Oeste",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100601,
+      "nome": "Cacaulândia",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100700,
+      "nome": "Campo Novo de Rondônia",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100809,
+      "nome": "Candeias do Jamari",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100908,
+      "nome": "Castanheiras",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100924,
+      "nome": "Chupinguaia",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1100940,
+      "nome": "Cujubim",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1101005,
+      "nome": "Governador Jorge Teixeira",
+      "ufCodigo": 11
+    },
+    {
+      "codigo": 1101104,
+      "nome": "Itapuã do Oeste",
       "ufCodigo": 11
     },
     {
@@ -263,23 +343,8 @@
       "ufCodigo": 11
     },
     {
-      "codigo": 1100338,
-      "nome": "Nova Mamoré",
-      "ufCodigo": 11
-    },
-    {
       "codigo": 1101435,
       "nome": "Nova União",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100502,
-      "nome": "Novo Horizonte do Oeste",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100155,
-      "nome": "Ouro Preto do Oeste",
       "ufCodigo": 11
     },
     {
@@ -288,23 +353,8 @@
       "ufCodigo": 11
     },
     {
-      "codigo": 1100189,
-      "nome": "Pimenta Bueno",
-      "ufCodigo": 11
-    },
-    {
       "codigo": 1101468,
       "nome": "Pimenteiras do Oeste",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100205,
-      "nome": "Porto Velho",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100254,
-      "nome": "Presidente Médici",
       "ufCodigo": 11
     },
     {
@@ -313,23 +363,13 @@
       "ufCodigo": 11
     },
     {
-      "codigo": 1100262,
-      "nome": "Rio Crespo",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100288,
-      "nome": "Rolim de Moura",
+      "codigo": 1101484,
+      "nome": "São Felipe D'Oeste",
       "ufCodigo": 11
     },
     {
       "codigo": 1101492,
       "nome": "São Francisco do Guaporé",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100320,
-      "nome": "São Miguel do Guaporé",
       "ufCodigo": 11
     },
     {
@@ -360,11 +400,6 @@
     {
       "codigo": 1101807,
       "nome": "Vale do Paraíso",
-      "ufCodigo": 11
-    },
-    {
-      "codigo": 1100304,
-      "nome": "Vilhena",
       "ufCodigo": 11
     },
     {
@@ -433,11 +468,6 @@
       "ufCodigo": 12
     },
     {
-      "codigo": 1200807,
-      "nome": "Porto Acre",
-      "ufCodigo": 12
-    },
-    {
       "codigo": 1200393,
       "nome": "Porto Walter",
       "ufCodigo": 12
@@ -458,13 +488,13 @@
       "ufCodigo": 12
     },
     {
-      "codigo": 1200500,
-      "nome": "Sena Madureira",
+      "codigo": 1200450,
+      "nome": "Senador Guiomard",
       "ufCodigo": 12
     },
     {
-      "codigo": 1200450,
-      "nome": "Senador Guiomard",
+      "codigo": 1200500,
+      "nome": "Sena Madureira",
       "ufCodigo": 12
     },
     {
@@ -475,6 +505,11 @@
     {
       "codigo": 1200708,
       "nome": "Xapuri",
+      "ufCodigo": 12
+    },
+    {
+      "codigo": 1200807,
+      "nome": "Porto Acre",
       "ufCodigo": 12
     },
     {
@@ -788,13 +823,13 @@
       "ufCodigo": 13
     },
     {
-      "codigo": 1400050,
-      "nome": "Alto Alegre",
+      "codigo": 1400027,
+      "nome": "Amajari",
       "ufCodigo": 14
     },
     {
-      "codigo": 1400027,
-      "nome": "Amajari",
+      "codigo": 1400050,
+      "nome": "Alto Alegre",
       "ufCodigo": 14
     },
     {
@@ -854,7 +889,7 @@
     },
     {
       "codigo": 1400605,
-      "nome": "São Luiz",
+      "nome": "São Luiz do Anauá",
       "ufCodigo": 14
     },
     {
@@ -1008,13 +1043,13 @@
       "ufCodigo": 15
     },
     {
-      "codigo": 1502004,
-      "nome": "Cachoeira do Arari",
+      "codigo": 1501956,
+      "nome": "Cachoeira do Piriá",
       "ufCodigo": 15
     },
     {
-      "codigo": 1501956,
-      "nome": "Cachoeira do Piriá",
+      "codigo": 1502004,
+      "nome": "Cachoeira do Arari",
       "ufCodigo": 15
     },
     {
@@ -1313,6 +1348,11 @@
       "ufCodigo": 15
     },
     {
+      "codigo": 1505551,
+      "nome": "Pau D'Arco",
+      "ufCodigo": 15
+    },
+    {
       "codigo": 1505601,
       "nome": "Peixe-Boi",
       "ufCodigo": 15
@@ -1578,8 +1618,18 @@
       "ufCodigo": 15
     },
     {
+      "codigo": 1600055,
+      "nome": "Serra do Navio",
+      "ufCodigo": 16
+    },
+    {
       "codigo": 1600105,
       "nome": "Amapá",
+      "ufCodigo": 16
+    },
+    {
+      "codigo": 1600154,
+      "nome": "Pedra Branca do Amapari",
       "ufCodigo": 16
     },
     {
@@ -1623,11 +1673,6 @@
       "ufCodigo": 16
     },
     {
-      "codigo": 1600154,
-      "nome": "Pedra Branca do Amapari",
-      "ufCodigo": 16
-    },
-    {
       "codigo": 1600535,
       "nome": "Porto Grande",
       "ufCodigo": 16
@@ -1640,11 +1685,6 @@
     {
       "codigo": 1600600,
       "nome": "Santana",
-      "ufCodigo": 16
-    },
-    {
-      "codigo": 1600055,
-      "nome": "Serra do Navio",
       "ufCodigo": 16
     },
     {
@@ -1833,23 +1873,18 @@
       "ufCodigo": 17
     },
     {
-      "codigo": 1705102,
-      "nome": "Chapada da Natividade",
-      "ufCodigo": 17
-    },
-    {
       "codigo": 1704600,
       "nome": "Chapada de Areia",
       "ufCodigo": 17
     },
     {
-      "codigo": 1705508,
-      "nome": "Colinas do Tocantins",
+      "codigo": 1705102,
+      "nome": "Chapada da Natividade",
       "ufCodigo": 17
     },
     {
-      "codigo": 1716703,
-      "nome": "Colméia",
+      "codigo": 1705508,
+      "nome": "Colinas do Tocantins",
       "ufCodigo": 17
     },
     {
@@ -1925,6 +1960,11 @@
     {
       "codigo": 1708205,
       "nome": "Formoso do Araguaia",
+      "ufCodigo": 17
+    },
+    {
+      "codigo": 1708254,
+      "nome": "Tabocão",
       "ufCodigo": 17
     },
     {
@@ -2048,6 +2088,11 @@
       "ufCodigo": 17
     },
     {
+      "codigo": 1713809,
+      "nome": "Palmeiras do Tocantins",
+      "ufCodigo": 17
+    },
+    {
       "codigo": 1713957,
       "nome": "Muricilândia",
       "ufCodigo": 17
@@ -2093,18 +2138,8 @@
       "ufCodigo": 17
     },
     {
-      "codigo": 1721000,
-      "nome": "Palmas",
-      "ufCodigo": 17
-    },
-    {
       "codigo": 1715705,
       "nome": "Palmeirante",
-      "ufCodigo": 17
-    },
-    {
-      "codigo": 1713809,
-      "nome": "Palmeiras do Tocantins",
       "ufCodigo": 17
     },
     {
@@ -2123,6 +2158,11 @@
       "ufCodigo": 17
     },
     {
+      "codigo": 1716307,
+      "nome": "Pau D'Arco",
+      "ufCodigo": 17
+    },
+    {
       "codigo": 1716505,
       "nome": "Pedro Afonso",
       "ufCodigo": 17
@@ -2135,6 +2175,11 @@
     {
       "codigo": 1716653,
       "nome": "Pequizeiro",
+      "ufCodigo": 17
+    },
+    {
+      "codigo": 1716703,
+      "nome": "Colméia",
       "ufCodigo": 17
     },
     {
@@ -2298,11 +2343,6 @@
       "ufCodigo": 17
     },
     {
-      "codigo": 1708254,
-      "nome": "Tabocão",
-      "ufCodigo": 17
-    },
-    {
       "codigo": 1720903,
       "nome": "Taguatinga",
       "ufCodigo": 17
@@ -2315,6 +2355,11 @@
     {
       "codigo": 1720978,
       "nome": "Talismã",
+      "ufCodigo": 17
+    },
+    {
+      "codigo": 1721000,
+      "nome": "Palmas",
       "ufCodigo": 17
     },
     {
@@ -2483,13 +2528,13 @@
       "ufCodigo": 21
     },
     {
-      "codigo": 2101772,
-      "nome": "Bela Vista do Maranhão",
+      "codigo": 2101731,
+      "nome": "Belágua",
       "ufCodigo": 21
     },
     {
-      "codigo": 2101731,
-      "nome": "Belágua",
+      "codigo": 2101772,
+      "nome": "Bela Vista do Maranhão",
       "ufCodigo": 21
     },
     {
@@ -2734,7 +2779,7 @@
     },
     {
       "codigo": 2104552,
-      "nome": "Governador Edison Lobão",
+      "nome": "Ribeirãozinho do Maranhão",
       "ufCodigo": 21
     },
     {
@@ -2848,11 +2893,6 @@
       "ufCodigo": 21
     },
     {
-      "codigo": 2105948,
-      "nome": "Lago dos Rodrigues",
-      "ufCodigo": 21
-    },
-    {
       "codigo": 2105906,
       "nome": "Lago Verde",
       "ufCodigo": 21
@@ -2860,6 +2900,11 @@
     {
       "codigo": 2105922,
       "nome": "Lagoa do Mato",
+      "ufCodigo": 21
+    },
+    {
+      "codigo": 2105948,
+      "nome": "Lago dos Rodrigues",
       "ufCodigo": 21
     },
     {
@@ -2980,6 +3025,11 @@
     {
       "codigo": 2107357,
       "nome": "Nova Olinda do Maranhão",
+      "ufCodigo": 21
+    },
+    {
+      "codigo": 2107407,
+      "nome": "Olho d'Água das Cunhãs",
       "ufCodigo": 21
     },
     {
@@ -3518,6 +3568,11 @@
       "ufCodigo": 22
     },
     {
+      "codigo": 2201176,
+      "nome": "Barra D'Alcântara",
+      "ufCodigo": 22
+    },
+    {
       "codigo": 2201200,
       "nome": "Barras",
       "ufCodigo": 22
@@ -3768,13 +3823,13 @@
       "ufCodigo": 22
     },
     {
-      "codigo": 2203271,
-      "nome": "Curral Novo do Piauí",
+      "codigo": 2203255,
+      "nome": "Curralinhos",
       "ufCodigo": 22
     },
     {
-      "codigo": 2203255,
-      "nome": "Curralinhos",
+      "codigo": 2203271,
+      "nome": "Curral Novo do Piauí",
       "ufCodigo": 22
     },
     {
@@ -3793,13 +3848,13 @@
       "ufCodigo": 22
     },
     {
-      "codigo": 2203453,
-      "nome": "Dom Inocêncio",
+      "codigo": 2203420,
+      "nome": "Domingos Mourão",
       "ufCodigo": 22
     },
     {
-      "codigo": 2203420,
-      "nome": "Domingos Mourão",
+      "codigo": 2203453,
+      "nome": "Dom Inocêncio",
       "ufCodigo": 22
     },
     {
@@ -3978,18 +4033,23 @@
       "ufCodigo": 22
     },
     {
+      "codigo": 2205540,
+      "nome": "Lagoinha do Piauí",
+      "ufCodigo": 22
+    },
+    {
       "codigo": 2205557,
       "nome": "Lagoa Alegre",
       "ufCodigo": 22
     },
     {
-      "codigo": 2205573,
-      "nome": "Lagoa de São Francisco",
+      "codigo": 2205565,
+      "nome": "Lagoa do Barro do Piauí",
       "ufCodigo": 22
     },
     {
-      "codigo": 2205565,
-      "nome": "Lagoa do Barro do Piauí",
+      "codigo": 2205573,
+      "nome": "Lagoa de São Francisco",
       "ufCodigo": 22
     },
     {
@@ -4000,11 +4060,6 @@
     {
       "codigo": 2205599,
       "nome": "Lagoa do Sítio",
-      "ufCodigo": 22
-    },
-    {
-      "codigo": 2205540,
-      "nome": "Lagoinha do Piauí",
       "ufCodigo": 22
     },
     {
@@ -4118,11 +4173,6 @@
       "ufCodigo": 22
     },
     {
-      "codigo": 2207959,
-      "nome": "Nova Santa Rita",
-      "ufCodigo": 22
-    },
-    {
       "codigo": 2206902,
       "nome": "Novo Oriente do Piauí",
       "ufCodigo": 22
@@ -4135,6 +4185,11 @@
     {
       "codigo": 2207009,
       "nome": "Oeiras",
+      "ufCodigo": 22
+    },
+    {
+      "codigo": 2207108,
+      "nome": "Olho D'Água do Piauí",
       "ufCodigo": 22
     },
     {
@@ -4188,6 +4243,11 @@
       "ufCodigo": 22
     },
     {
+      "codigo": 2207793,
+      "nome": "Pau D'Arco do Piauí",
+      "ufCodigo": 22
+    },
+    {
       "codigo": 2207801,
       "nome": "Paulistana",
       "ufCodigo": 22
@@ -4205,6 +4265,11 @@
     {
       "codigo": 2207934,
       "nome": "Pedro Laurentino",
+      "ufCodigo": 22
+    },
+    {
+      "codigo": 2207959,
+      "nome": "Nova Santa Rita",
       "ufCodigo": 22
     },
     {
@@ -4303,13 +4368,13 @@
       "ufCodigo": 22
     },
     {
-      "codigo": 2209377,
-      "nome": "Santa Rosa do Piauí",
+      "codigo": 2209351,
+      "nome": "Santana do Piauí",
       "ufCodigo": 22
     },
     {
-      "codigo": 2209351,
-      "nome": "Santana do Piauí",
+      "codigo": 2209377,
+      "nome": "Santa Rosa do Piauí",
       "ufCodigo": 22
     },
     {
@@ -5318,11 +5383,6 @@
       "ufCodigo": 23
     },
     {
-      "codigo": 2312205,
-      "nome": "Santa Quitéria",
-      "ufCodigo": 23
-    },
-    {
       "codigo": 2312007,
       "nome": "Santana do Acaraú",
       "ufCodigo": 23
@@ -5330,6 +5390,11 @@
     {
       "codigo": 2312106,
       "nome": "Santana do Cariri",
+      "ufCodigo": 23
+    },
+    {
+      "codigo": 2312205,
+      "nome": "Santa Quitéria",
       "ufCodigo": 23
     },
     {
@@ -5459,7 +5524,7 @@
     },
     {
       "codigo": 2400208,
-      "nome": "Açu",
+      "nome": "Assú",
       "ufCodigo": 24
     },
     {
@@ -5509,7 +5574,12 @@
     },
     {
       "codigo": 2401206,
-      "nome": "Arês",
+      "nome": "Arez",
+      "ufCodigo": 24
+    },
+    {
+      "codigo": 2401305,
+      "nome": "Campo Grande",
       "ufCodigo": 24
     },
     {
@@ -5560,11 +5630,6 @@
     {
       "codigo": 2402006,
       "nome": "Caicó",
-      "ufCodigo": 24
-    },
-    {
-      "codigo": 2401305,
-      "nome": "Campo Grande",
       "ufCodigo": 24
     },
     {
@@ -5625,6 +5690,11 @@
     {
       "codigo": 2403202,
       "nome": "Doutor Severiano",
+      "ufCodigo": 24
+    },
+    {
+      "codigo": 2403251,
+      "nome": "Parnamirim",
       "ufCodigo": 24
     },
     {
@@ -5788,6 +5858,11 @@
       "ufCodigo": 24
     },
     {
+      "codigo": 2406205,
+      "nome": "Lagoa d'Anta",
+      "ufCodigo": 24
+    },
+    {
       "codigo": 2406304,
       "nome": "Lagoa de Pedras",
       "ufCodigo": 24
@@ -5898,6 +5973,11 @@
       "ufCodigo": 24
     },
     {
+      "codigo": 2408409,
+      "nome": "Olho d'Água do Borges",
+      "ufCodigo": 24
+    },
+    {
       "codigo": 2408508,
       "nome": "Ouro Branco",
       "ufCodigo": 24
@@ -5923,8 +6003,8 @@
       "ufCodigo": 24
     },
     {
-      "codigo": 2403251,
-      "nome": "Parnamirim",
+      "codigo": 2408953,
+      "nome": "Rio do Fogo",
       "ufCodigo": 24
     },
     {
@@ -5940,6 +6020,11 @@
     {
       "codigo": 2409308,
       "nome": "Patu",
+      "ufCodigo": 24
+    },
+    {
+      "codigo": 2409332,
+      "nome": "Santa Maria",
       "ufCodigo": 24
     },
     {
@@ -5993,6 +6078,11 @@
       "ufCodigo": 24
     },
     {
+      "codigo": 2410306,
+      "nome": "Serra Caiada",
+      "ufCodigo": 24
+    },
+    {
       "codigo": 2410405,
       "nome": "Pureza",
       "ufCodigo": 24
@@ -6023,13 +6113,13 @@
       "ufCodigo": 24
     },
     {
-      "codigo": 2408953,
-      "nome": "Rio do Fogo",
+      "codigo": 2411007,
+      "nome": "Rodolfo Fernandes",
       "ufCodigo": 24
     },
     {
-      "codigo": 2411007,
-      "nome": "Rodolfo Fernandes",
+      "codigo": 2411056,
+      "nome": "Tibau",
       "ufCodigo": 24
     },
     {
@@ -6040,11 +6130,6 @@
     {
       "codigo": 2411205,
       "nome": "Santa Cruz",
-      "ufCodigo": 24
-    },
-    {
-      "codigo": 2409332,
-      "nome": "Santa Maria",
       "ufCodigo": 24
     },
     {
@@ -6153,11 +6238,6 @@
       "ufCodigo": 24
     },
     {
-      "codigo": 2410306,
-      "nome": "Serra Caiada",
-      "ufCodigo": 24
-    },
-    {
       "codigo": 2413300,
       "nome": "Serra de São Bento",
       "ufCodigo": 24
@@ -6215,11 +6295,6 @@
     {
       "codigo": 2414159,
       "nome": "Tenente Laurentino Cruz",
-      "ufCodigo": 24
-    },
-    {
-      "codigo": 2411056,
-      "nome": "Tibau",
       "ufCodigo": 24
     },
     {
@@ -6318,6 +6393,11 @@
       "ufCodigo": 25
     },
     {
+      "codigo": 2500700,
+      "nome": "São João do Rio do Peixe",
+      "ufCodigo": 25
+    },
+    {
       "codigo": 2500734,
       "nome": "Amparo",
       "ufCodigo": 25
@@ -6383,13 +6463,13 @@
       "ufCodigo": 25
     },
     {
-      "codigo": 2501609,
-      "nome": "Barra de Santa Rosa",
+      "codigo": 2501575,
+      "nome": "Barra de Santana",
       "ufCodigo": 25
     },
     {
-      "codigo": 2501575,
-      "nome": "Barra de Santana",
+      "codigo": 2501609,
+      "nome": "Barra de Santa Rosa",
       "ufCodigo": 25
     },
     {
@@ -6445,6 +6525,11 @@
     {
       "codigo": 2502508,
       "nome": "Boqueirão",
+      "ufCodigo": 25
+    },
+    {
+      "codigo": 2502607,
+      "nome": "Igaracy",
       "ufCodigo": 25
     },
     {
@@ -6608,13 +6693,13 @@
       "ufCodigo": 25
     },
     {
-      "codigo": 2505238,
-      "nome": "Cuité de Mamanguape",
+      "codigo": 2505204,
+      "nome": "Cuitegi",
       "ufCodigo": 25
     },
     {
-      "codigo": 2505204,
-      "nome": "Cuitegi",
+      "codigo": 2505238,
+      "nome": "Cuité de Mamanguape",
       "ufCodigo": 25
     },
     {
@@ -6635,6 +6720,11 @@
     {
       "codigo": 2505402,
       "nome": "Desterro",
+      "ufCodigo": 25
+    },
+    {
+      "codigo": 2505501,
+      "nome": "Vista Serrana",
       "ufCodigo": 25
     },
     {
@@ -6698,11 +6788,6 @@
       "ufCodigo": 25
     },
     {
-      "codigo": 2502607,
-      "nome": "Igaracy",
-      "ufCodigo": 25
-    },
-    {
       "codigo": 2506707,
       "nome": "Imaculada",
       "ufCodigo": 25
@@ -6745,11 +6830,6 @@
     {
       "codigo": 2507507,
       "nome": "João Pessoa",
-      "ufCodigo": 25
-    },
-    {
-      "codigo": 2513653,
-      "nome": "Joca Claudino",
       "ufCodigo": 25
     },
     {
@@ -6810,6 +6890,11 @@
     {
       "codigo": 2508604,
       "nome": "Lucena",
+      "ufCodigo": 25
+    },
+    {
+      "codigo": 2508703,
+      "nome": "Mãe d'Água",
       "ufCodigo": 25
     },
     {
@@ -6918,6 +7003,11 @@
       "ufCodigo": 25
     },
     {
+      "codigo": 2510402,
+      "nome": "Olho d'Água",
+      "ufCodigo": 25
+    },
+    {
       "codigo": 2510501,
       "nome": "Olivedos",
       "ufCodigo": 25
@@ -6960,11 +7050,6 @@
     {
       "codigo": 2511202,
       "nome": "Pedras de Fogo",
-      "ufCodigo": 25
-    },
-    {
-      "codigo": 2512721,
-      "nome": "Pedro Régis",
       "ufCodigo": 25
     },
     {
@@ -7053,6 +7138,11 @@
       "ufCodigo": 25
     },
     {
+      "codigo": 2512721,
+      "nome": "Pedro Régis",
+      "ufCodigo": 25
+    },
+    {
       "codigo": 2512747,
       "nome": "Riachão",
       "ufCodigo": 25
@@ -7118,16 +7208,6 @@
       "ufCodigo": 25
     },
     {
-      "codigo": 2513703,
-      "nome": "Santa Rita",
-      "ufCodigo": 25
-    },
-    {
-      "codigo": 2513802,
-      "nome": "Santa Teresinha",
-      "ufCodigo": 25
-    },
-    {
       "codigo": 2513505,
       "nome": "Santana de Mangueira",
       "ufCodigo": 25
@@ -7138,13 +7218,23 @@
       "ufCodigo": 25
     },
     {
-      "codigo": 2513851,
-      "nome": "Santo André",
+      "codigo": 2513653,
+      "nome": "Joca Claudino",
       "ufCodigo": 25
     },
     {
-      "codigo": 2513927,
-      "nome": "São Bentinho",
+      "codigo": 2513703,
+      "nome": "Santa Rita",
+      "ufCodigo": 25
+    },
+    {
+      "codigo": 2513802,
+      "nome": "Santa Teresinha",
+      "ufCodigo": 25
+    },
+    {
+      "codigo": 2513851,
+      "nome": "Santo André",
       "ufCodigo": 25
     },
     {
@@ -7153,13 +7243,18 @@
       "ufCodigo": 25
     },
     {
-      "codigo": 2513968,
-      "nome": "São Domingos",
+      "codigo": 2513927,
+      "nome": "São Bentinho",
       "ufCodigo": 25
     },
     {
       "codigo": 2513943,
       "nome": "São Domingos do Cariri",
+      "ufCodigo": 25
+    },
+    {
+      "codigo": 2513968,
+      "nome": "São Domingos",
       "ufCodigo": 25
     },
     {
@@ -7170,11 +7265,6 @@
     {
       "codigo": 2514008,
       "nome": "São João do Cariri",
-      "ufCodigo": 25
-    },
-    {
-      "codigo": 2500700,
-      "nome": "São João do Rio do Peixe",
       "ufCodigo": 25
     },
     {
@@ -7195,6 +7285,11 @@
     {
       "codigo": 2514404,
       "nome": "São José de Espinharas",
+      "ufCodigo": 25
+    },
+    {
+      "codigo": 2514453,
+      "nome": "São José dos Ramos",
       "ufCodigo": 25
     },
     {
@@ -7228,11 +7323,6 @@
       "ufCodigo": 25
     },
     {
-      "codigo": 2514453,
-      "nome": "São José dos Ramos",
-      "ufCodigo": 25
-    },
-    {
       "codigo": 2514909,
       "nome": "São Mamede",
       "ufCodigo": 25
@@ -7253,13 +7343,13 @@
       "ufCodigo": 25
     },
     {
-      "codigo": 2515401,
-      "nome": "São Vicente do Seridó",
+      "codigo": 2515302,
+      "nome": "Sapé",
       "ufCodigo": 25
     },
     {
-      "codigo": 2515302,
-      "nome": "Sapé",
+      "codigo": 2515401,
+      "nome": "São Vicente do Seridó",
       "ufCodigo": 25
     },
     {
@@ -7370,11 +7460,6 @@
     {
       "codigo": 2517209,
       "nome": "Vieirópolis",
-      "ufCodigo": 25
-    },
-    {
-      "codigo": 2505501,
-      "nome": "Vista Serrana",
       "ufCodigo": 25
     },
     {
@@ -7763,11 +7848,6 @@
       "ufCodigo": 26
     },
     {
-      "codigo": 2607604,
-      "nome": "Ilha de Itamaracá",
-      "ufCodigo": 26
-    },
-    {
       "codigo": 2607000,
       "nome": "Inajá",
       "ufCodigo": 26
@@ -7795,6 +7875,11 @@
     {
       "codigo": 2607505,
       "nome": "Itaíba",
+      "ufCodigo": 26
+    },
+    {
+      "codigo": 2607604,
+      "nome": "Ilha de Itamaracá",
       "ufCodigo": 26
     },
     {
@@ -7863,13 +7948,13 @@
       "ufCodigo": 26
     },
     {
-      "codigo": 2608503,
-      "nome": "Lagoa de Itaenga",
+      "codigo": 2608453,
+      "nome": "Lagoa do Carro",
       "ufCodigo": 26
     },
     {
-      "codigo": 2608453,
-      "nome": "Lagoa do Carro",
+      "codigo": 2608503,
+      "nome": "Lagoa de Itaenga",
       "ufCodigo": 26
     },
     {
@@ -7920,11 +8005,6 @@
     {
       "codigo": 2609303,
       "nome": "Mirandiba",
-      "ufCodigo": 26
-    },
-    {
-      "codigo": 2614303,
-      "nome": "Moreilândia",
       "ufCodigo": 26
     },
     {
@@ -8190,6 +8270,11 @@
     {
       "codigo": 2614204,
       "nome": "Sirinhaém",
+      "ufCodigo": 26
+    },
+    {
+      "codigo": 2614303,
+      "nome": "Moreilândia",
       "ufCodigo": 26
     },
     {
@@ -8548,11 +8633,6 @@
       "ufCodigo": 27
     },
     {
-      "codigo": 2704906,
-      "nome": "Mar Vermelho",
-      "ufCodigo": 27
-    },
-    {
       "codigo": 2704500,
       "nome": "Maragogi",
       "ufCodigo": 27
@@ -8570,6 +8650,11 @@
     {
       "codigo": 2704807,
       "nome": "Maribondo",
+      "ufCodigo": 27
+    },
+    {
+      "codigo": 2704906,
+      "nome": "Mar Vermelho",
       "ufCodigo": 27
     },
     {
@@ -8605,6 +8690,21 @@
     {
       "codigo": 2705606,
       "nome": "Novo Lino",
+      "ufCodigo": 27
+    },
+    {
+      "codigo": 2705705,
+      "nome": "Olho d'Água das Flores",
+      "ufCodigo": 27
+    },
+    {
+      "codigo": 2705804,
+      "nome": "Olho d'Água do Casado",
+      "ufCodigo": 27
+    },
+    {
+      "codigo": 2705903,
+      "nome": "Olho d'Água Grande",
       "ufCodigo": 27
     },
     {
@@ -8773,6 +8873,11 @@
       "ufCodigo": 27
     },
     {
+      "codigo": 2709004,
+      "nome": "Tanque d'Arca",
+      "ufCodigo": 27
+    },
+    {
       "codigo": 2709103,
       "nome": "Taquarana",
       "ufCodigo": 27
@@ -8914,7 +9019,7 @@
     },
     {
       "codigo": 2802601,
-      "nome": "Gracho Cardoso",
+      "nome": "Graccho Cardoso",
       "ufCodigo": 28
     },
     {
@@ -8940,6 +9045,11 @@
     {
       "codigo": 2803104,
       "nome": "Itabi",
+      "ufCodigo": 28
+    },
+    {
+      "codigo": 2803203,
+      "nome": "Itaporanga d'Ajuda",
       "ufCodigo": 28
     },
     {
@@ -9103,13 +9213,13 @@
       "ufCodigo": 28
     },
     {
-      "codigo": 2806503,
-      "nome": "Santa Rosa de Lima",
+      "codigo": 2806404,
+      "nome": "Santana do São Francisco",
       "ufCodigo": 28
     },
     {
-      "codigo": 2806404,
-      "nome": "Santana do São Francisco",
+      "codigo": 2806503,
+      "nome": "Santa Rosa de Lima",
       "ufCodigo": 28
     },
     {
@@ -9190,6 +9300,11 @@
     {
       "codigo": 2900405,
       "nome": "Água Fria",
+      "ufCodigo": 29
+    },
+    {
+      "codigo": 2900504,
+      "nome": "Érico Cardoso",
       "ufCodigo": 29
     },
     {
@@ -9278,13 +9393,13 @@
       "ufCodigo": 29
     },
     {
-      "codigo": 2902054,
-      "nome": "Araçás",
+      "codigo": 2902005,
+      "nome": "Aracatu",
       "ufCodigo": 29
     },
     {
-      "codigo": 2902005,
-      "nome": "Aracatu",
+      "codigo": 2902054,
+      "nome": "Araçás",
       "ufCodigo": 29
     },
     {
@@ -9363,13 +9478,13 @@
       "ufCodigo": 29
     },
     {
-      "codigo": 2903300,
-      "nome": "Barro Preto",
+      "codigo": 2903276,
+      "nome": "Barrocas",
       "ufCodigo": 29
     },
     {
-      "codigo": 2903276,
-      "nome": "Barrocas",
+      "codigo": 2903300,
+      "nome": "Barro Preto",
       "ufCodigo": 29
     },
     {
@@ -9758,6 +9873,11 @@
       "ufCodigo": 29
     },
     {
+      "codigo": 2910057,
+      "nome": "Dias d'Ávila",
+      "ufCodigo": 29
+    },
+    {
       "codigo": 2910107,
       "nome": "Dom Basílio",
       "ufCodigo": 29
@@ -9780,11 +9900,6 @@
     {
       "codigo": 2910503,
       "nome": "Entre Rios",
-      "ufCodigo": 29
-    },
-    {
-      "codigo": 2900504,
-      "nome": "Érico Cardoso",
       "ufCodigo": 29
     },
     {
@@ -10868,6 +10983,11 @@
       "ufCodigo": 29
     },
     {
+      "codigo": 2928000,
+      "nome": "Santaluz",
+      "ufCodigo": 29
+    },
+    {
       "codigo": 2928059,
       "nome": "Santa Luzia",
       "ufCodigo": 29
@@ -10878,21 +10998,6 @@
       "ufCodigo": 29
     },
     {
-      "codigo": 2928406,
-      "nome": "Santa Rita de Cássia",
-      "ufCodigo": 29
-    },
-    {
-      "codigo": 2928505,
-      "nome": "Santa Terezinha",
-      "ufCodigo": 29
-    },
-    {
-      "codigo": 2928000,
-      "nome": "Santaluz",
-      "ufCodigo": 29
-    },
-    {
       "codigo": 2928208,
       "nome": "Santana",
       "ufCodigo": 29
@@ -10900,6 +11005,16 @@
     {
       "codigo": 2928307,
       "nome": "Santanópolis",
+      "ufCodigo": 29
+    },
+    {
+      "codigo": 2928406,
+      "nome": "Santa Rita de Cássia",
+      "ufCodigo": 29
+    },
+    {
+      "codigo": 2928505,
+      "nome": "Santa Terezinha",
       "ufCodigo": 29
     },
     {
@@ -10928,11 +11043,6 @@
       "ufCodigo": 29
     },
     {
-      "codigo": 2929107,
-      "nome": "São Felipe",
-      "ufCodigo": 29
-    },
-    {
       "codigo": 2929008,
       "nome": "São Félix",
       "ufCodigo": 29
@@ -10940,6 +11050,11 @@
     {
       "codigo": 2929057,
       "nome": "São Félix do Coribe",
+      "ufCodigo": 29
+    },
+    {
+      "codigo": 2929107,
+      "nome": "São Felipe",
       "ufCodigo": 29
     },
     {
@@ -11013,13 +11128,13 @@
       "ufCodigo": 29
     },
     {
-      "codigo": 2930204,
-      "nome": "Sento Sé",
+      "codigo": 2930154,
+      "nome": "Serra do Ramalho",
       "ufCodigo": 29
     },
     {
-      "codigo": 2930154,
-      "nome": "Serra do Ramalho",
+      "codigo": 2930204,
+      "nome": "Sento Sé",
       "ufCodigo": 29
     },
     {
@@ -11358,11 +11473,6 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3153509,
-      "nome": "Alto Jequitibá",
-      "ufCodigo": 31
-    },
-    {
       "codigo": 3102100,
       "nome": "Alto Rio Doce",
       "ufCodigo": 31
@@ -11390,6 +11500,11 @@
     {
       "codigo": 3102605,
       "nome": "Andradas",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3102704,
+      "nome": "Cachoeira de Pajeú",
       "ufCodigo": 31
     },
     {
@@ -11544,7 +11659,7 @@
     },
     {
       "codigo": 3105509,
-      "nome": "Barão de Monte Alto",
+      "nome": "Barão do Monte Alto",
       "ufCodigo": 31
     },
     {
@@ -11593,13 +11708,13 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3106655,
-      "nome": "Berizal",
+      "codigo": 3106606,
+      "nome": "Bertópolis",
       "ufCodigo": 31
     },
     {
-      "codigo": 3106606,
-      "nome": "Bertópolis",
+      "codigo": 3106655,
+      "nome": "Berizal",
       "ufCodigo": 31
     },
     {
@@ -11703,11 +11818,6 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3108701,
-      "nome": "Brás Pires",
-      "ufCodigo": 31
-    },
-    {
       "codigo": 3108552,
       "nome": "Brasilândia de Minas",
       "ufCodigo": 31
@@ -11715,6 +11825,11 @@
     {
       "codigo": 3108602,
       "nome": "Brasília de Minas",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3108701,
+      "nome": "Brás Pires",
       "ufCodigo": 31
     },
     {
@@ -11775,11 +11890,6 @@
     {
       "codigo": 3109709,
       "nome": "Cachoeira de Minas",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3102704,
-      "nome": "Cachoeira de Pajeú",
       "ufCodigo": 31
     },
     {
@@ -11883,11 +11993,6 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3111903,
-      "nome": "Cana Verde",
-      "ufCodigo": 31
-    },
-    {
       "codigo": 3111705,
       "nome": "Canaã",
       "ufCodigo": 31
@@ -11895,6 +12000,11 @@
     {
       "codigo": 3111804,
       "nome": "Canápolis",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3111903,
+      "nome": "Cana Verde",
       "ufCodigo": 31
     },
     {
@@ -12073,6 +12183,11 @@
       "ufCodigo": 31
     },
     {
+      "codigo": 3115201,
+      "nome": "Conceição da Barra de Minas",
+      "ufCodigo": 31
+    },
+    {
       "codigo": 3115300,
       "nome": "Cataguases",
       "ufCodigo": 31
@@ -12188,18 +12303,13 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3115201,
-      "nome": "Conceição da Barra de Minas",
+      "codigo": 3117207,
+      "nome": "Conceição das Pedras",
       "ufCodigo": 31
     },
     {
       "codigo": 3117306,
       "nome": "Conceição das Alagoas",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3117207,
-      "nome": "Conceição das Pedras",
       "ufCodigo": 31
     },
     {
@@ -12665,6 +12775,11 @@
     {
       "codigo": 3125408,
       "nome": "Felício dos Santos",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3125507,
+      "nome": "São Gonçalo do Rio Preto",
       "ufCodigo": 31
     },
     {
@@ -13333,6 +13448,11 @@
       "ufCodigo": 31
     },
     {
+      "codigo": 3136603,
+      "nome": "Nova União",
+      "ufCodigo": 31
+    },
+    {
       "codigo": 3136652,
       "nome": "Juatuba",
       "ufCodigo": 31
@@ -13528,13 +13648,13 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3139805,
-      "nome": "Mar de Espanha",
+      "codigo": 3139706,
+      "nome": "Maravilhas",
       "ufCodigo": 31
     },
     {
-      "codigo": 3139706,
-      "nome": "Maravilhas",
+      "codigo": 3139805,
+      "nome": "Mar de Espanha",
       "ufCodigo": 31
     },
     {
@@ -13595,11 +13715,6 @@
     {
       "codigo": 3140704,
       "nome": "Mateus Leme",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3171501,
-      "nome": "Mathias Lobato",
       "ufCodigo": 31
     },
     {
@@ -13743,13 +13858,13 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3143401,
-      "nome": "Monte Sião",
+      "codigo": 3143302,
+      "nome": "Montes Claros",
       "ufCodigo": 31
     },
     {
-      "codigo": 3143302,
-      "nome": "Montes Claros",
+      "codigo": 3143401,
+      "nome": "Monte Sião",
       "ufCodigo": 31
     },
     {
@@ -13873,11 +13988,6 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3136603,
-      "nome": "Nova União",
-      "ufCodigo": 31
-    },
-    {
       "codigo": 3145307,
       "nome": "Novo Cruzeiro",
       "ufCodigo": 31
@@ -13895,6 +14005,11 @@
     {
       "codigo": 3145406,
       "nome": "Olaria",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3145455,
+      "nome": "Olhos-d'Água",
       "ufCodigo": 31
     },
     {
@@ -13958,11 +14073,6 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3146552,
-      "nome": "Pai Pedro",
-      "ufCodigo": 31
-    },
-    {
       "codigo": 3146404,
       "nome": "Paineiras",
       "ufCodigo": 31
@@ -13970,6 +14080,11 @@
     {
       "codigo": 3146503,
       "nome": "Pains",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3146552,
+      "nome": "Pai Pedro",
       "ufCodigo": 31
     },
     {
@@ -13993,13 +14108,13 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3147105,
-      "nome": "Pará de Minas",
+      "codigo": 3147006,
+      "nome": "Paracatu",
       "ufCodigo": 31
     },
     {
-      "codigo": 3147006,
-      "nome": "Paracatu",
+      "codigo": 3147105,
+      "nome": "Pará de Minas",
       "ufCodigo": 31
     },
     {
@@ -14018,6 +14133,11 @@
       "ufCodigo": 31
     },
     {
+      "codigo": 3147501,
+      "nome": "Passabém",
+      "ufCodigo": 31
+    },
+    {
       "codigo": 3147600,
       "nome": "Passa Quatro",
       "ufCodigo": 31
@@ -14030,11 +14150,6 @@
     {
       "codigo": 3147808,
       "nome": "Passa Vinte",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3147501,
-      "nome": "Passabém",
       "ufCodigo": 31
     },
     {
@@ -14198,6 +14313,11 @@
       "ufCodigo": 31
     },
     {
+      "codigo": 3150539,
+      "nome": "Pingo-d'Água",
+      "ufCodigo": 31
+    },
+    {
       "codigo": 3150570,
       "nome": "Pintópolis",
       "ufCodigo": 31
@@ -14358,6 +14478,11 @@
       "ufCodigo": 31
     },
     {
+      "codigo": 3153509,
+      "nome": "Alto Jequitibá",
+      "ufCodigo": 31
+    },
+    {
       "codigo": 3153608,
       "nome": "Prudente de Morais",
       "ufCodigo": 31
@@ -14438,13 +14563,13 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3155108,
-      "nome": "Rio do Prado",
+      "codigo": 3155009,
+      "nome": "Rio Doce",
       "ufCodigo": 31
     },
     {
-      "codigo": 3155009,
-      "nome": "Rio Doce",
+      "codigo": 3155108,
+      "nome": "Rio do Prado",
       "ufCodigo": 31
     },
     {
@@ -14633,46 +14758,6 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3159209,
-      "nome": "Santa Rita de Caldas",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3159407,
-      "nome": "Santa Rita de Ibitipoca",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3159308,
-      "nome": "Santa Rita de Jacutinga",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3159357,
-      "nome": "Santa Rita de Minas",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3159506,
-      "nome": "Santa Rita do Itueto",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3159605,
-      "nome": "Santa Rita do Sapucaí",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3159704,
-      "nome": "Santa Rosa da Serra",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3159803,
-      "nome": "Santa Vitória",
-      "ufCodigo": 31
-    },
-    {
       "codigo": 3158300,
       "nome": "Santana da Vargem",
       "ufCodigo": 31
@@ -14720,6 +14805,46 @@
     {
       "codigo": 3159100,
       "nome": "Santana dos Montes",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3159209,
+      "nome": "Santa Rita de Caldas",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3159308,
+      "nome": "Santa Rita de Jacutinga",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3159357,
+      "nome": "Santa Rita de Minas",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3159407,
+      "nome": "Santa Rita de Ibitipoca",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3159506,
+      "nome": "Santa Rita do Itueto",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3159605,
+      "nome": "Santa Rita do Sapucaí",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3159704,
+      "nome": "Santa Rosa da Serra",
+      "ufCodigo": 31
+    },
+    {
+      "codigo": 3159803,
+      "nome": "Santa Vitória",
       "ufCodigo": 31
     },
     {
@@ -14845,11 +14970,6 @@
     {
       "codigo": 3161908,
       "nome": "São Gonçalo do Rio Abaixo",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3125507,
-      "nome": "São Gonçalo do Rio Preto",
       "ufCodigo": 31
     },
     {
@@ -14993,13 +15113,13 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3164100,
-      "nome": "São Pedro do Suaçuí",
+      "codigo": 3164001,
+      "nome": "São Pedro dos Ferros",
       "ufCodigo": 31
     },
     {
-      "codigo": 3164001,
-      "nome": "São Pedro dos Ferros",
+      "codigo": 3164100,
+      "nome": "São Pedro do Suaçuí",
       "ufCodigo": 31
     },
     {
@@ -15088,6 +15208,11 @@
       "ufCodigo": 31
     },
     {
+      "codigo": 3165552,
+      "nome": "Setubinha",
+      "ufCodigo": 31
+    },
+    {
       "codigo": 3165560,
       "nome": "Sem-Peixe",
       "ufCodigo": 31
@@ -15153,13 +15278,13 @@
       "ufCodigo": 31
     },
     {
-      "codigo": 3166808,
-      "nome": "Serra do Salitre",
+      "codigo": 3166709,
+      "nome": "Serra dos Aimorés",
       "ufCodigo": 31
     },
     {
-      "codigo": 3166709,
-      "nome": "Serra dos Aimorés",
+      "codigo": 3166808,
+      "nome": "Serra do Salitre",
       "ufCodigo": 31
     },
     {
@@ -15185,11 +15310,6 @@
     {
       "codigo": 3167202,
       "nome": "Sete Lagoas",
-      "ufCodigo": 31
-    },
-    {
-      "codigo": 3165552,
-      "nome": "Setubinha",
       "ufCodigo": 31
     },
     {
@@ -15468,6 +15588,11 @@
       "ufCodigo": 31
     },
     {
+      "codigo": 3171501,
+      "nome": "Mathias Lobato",
+      "ufCodigo": 31
+    },
+    {
       "codigo": 3171600,
       "nome": "Virgem da Lapa",
       "ufCodigo": 31
@@ -15508,13 +15633,13 @@
       "ufCodigo": 32
     },
     {
-      "codigo": 3200169,
-      "nome": "Água Doce do Norte",
+      "codigo": 3200136,
+      "nome": "Águia Branca",
       "ufCodigo": 32
     },
     {
-      "codigo": 3200136,
-      "nome": "Águia Branca",
+      "codigo": 3200169,
+      "nome": "Água Doce do Norte",
       "ufCodigo": 32
     },
     {
@@ -15963,6 +16088,16 @@
       "ufCodigo": 33
     },
     {
+      "codigo": 3300936,
+      "nome": "Carapebus",
+      "ufCodigo": 33
+    },
+    {
+      "codigo": 3300951,
+      "nome": "Comendador Levy Gasparian",
+      "ufCodigo": 33
+    },
+    {
       "codigo": 3301009,
       "nome": "Campos dos Goytacazes",
       "ufCodigo": 33
@@ -15970,11 +16105,6 @@
     {
       "codigo": 3301108,
       "nome": "Cantagalo",
-      "ufCodigo": 33
-    },
-    {
-      "codigo": 3300936,
-      "nome": "Carapebus",
       "ufCodigo": 33
     },
     {
@@ -15990,11 +16120,6 @@
     {
       "codigo": 3301306,
       "nome": "Casimiro de Abreu",
-      "ufCodigo": 33
-    },
-    {
-      "codigo": 3300951,
-      "nome": "Comendador Levy Gasparian",
       "ufCodigo": 33
     },
     {
@@ -16243,13 +16368,13 @@
       "ufCodigo": 33
     },
     {
-      "codigo": 3304805,
-      "nome": "São Fidélis",
+      "codigo": 3304755,
+      "nome": "São Francisco de Itabapoana",
       "ufCodigo": 33
     },
     {
-      "codigo": 3304755,
-      "nome": "São Francisco de Itabapoana",
+      "codigo": 3304805,
+      "nome": "São Fidélis",
       "ufCodigo": 33
     },
     {
@@ -16490,6 +16615,11 @@
     {
       "codigo": 3502507,
       "nome": "Aparecida",
+      "ufCodigo": 35
+    },
+    {
+      "codigo": 3502606,
+      "nome": "Aparecida d'Oeste",
       "ufCodigo": 35
     },
     {
@@ -17013,11 +17143,6 @@
       "ufCodigo": 35
     },
     {
-      "codigo": 3557204,
-      "nome": "Chavantes",
-      "ufCodigo": 35
-    },
-    {
       "codigo": 3511904,
       "nome": "Clementina",
       "ufCodigo": 35
@@ -17218,8 +17343,8 @@
       "ufCodigo": 35
     },
     {
-      "codigo": 3557303,
-      "nome": "Estiva Gerbi",
+      "codigo": 3515202,
+      "nome": "Estrela d'Oeste",
       "ufCodigo": 35
     },
     {
@@ -17238,13 +17363,13 @@
       "ufCodigo": 35
     },
     {
-      "codigo": 3515608,
-      "nome": "Fernando Prestes",
+      "codigo": 3515509,
+      "nome": "Fernandópolis",
       "ufCodigo": 35
     },
     {
-      "codigo": 3515509,
-      "nome": "Fernandópolis",
+      "codigo": 3515608,
+      "nome": "Fernando Prestes",
       "ufCodigo": 35
     },
     {
@@ -17370,6 +17495,11 @@
     {
       "codigo": 3517901,
       "nome": "Guaraci",
+      "ufCodigo": 35
+    },
+    {
+      "codigo": 3518008,
+      "nome": "Guarani d'Oeste",
       "ufCodigo": 35
     },
     {
@@ -17508,6 +17638,11 @@
       "ufCodigo": 35
     },
     {
+      "codigo": 3520400,
+      "nome": "Ilhabela",
+      "ufCodigo": 35
+    },
+    {
       "codigo": 3520426,
       "nome": "Ilha Comprida",
       "ufCodigo": 35
@@ -17515,11 +17650,6 @@
     {
       "codigo": 3520442,
       "nome": "Ilha Solteira",
-      "ufCodigo": 35
-    },
-    {
-      "codigo": 3520400,
-      "nome": "Ilhabela",
       "ufCodigo": 35
     },
     {
@@ -18028,13 +18158,13 @@
       "ufCodigo": 35
     },
     {
-      "codigo": 3530003,
-      "nome": "Mira Estrela",
+      "codigo": 3529906,
+      "nome": "Miracatu",
       "ufCodigo": 35
     },
     {
-      "codigo": 3529906,
-      "nome": "Miracatu",
+      "codigo": 3530003,
+      "nome": "Mira Estrela",
       "ufCodigo": 35
     },
     {
@@ -18118,13 +18248,13 @@
       "ufCodigo": 35
     },
     {
-      "codigo": 3531803,
-      "nome": "Monte Mor",
+      "codigo": 3531704,
+      "nome": "Monteiro Lobato",
       "ufCodigo": 35
     },
     {
-      "codigo": 3531704,
-      "nome": "Monteiro Lobato",
+      "codigo": 3531803,
+      "nome": "Monte Mor",
       "ufCodigo": 35
     },
     {
@@ -18223,6 +18353,11 @@
       "ufCodigo": 35
     },
     {
+      "codigo": 3533254,
+      "nome": "Novais",
+      "ufCodigo": 35
+    },
+    {
       "codigo": 3533304,
       "nome": "Nova Luzitânia",
       "ufCodigo": 35
@@ -18230,11 +18365,6 @@
     {
       "codigo": 3533403,
       "nome": "Nova Odessa",
-      "ufCodigo": 35
-    },
-    {
-      "codigo": 3533254,
-      "nome": "Novais",
       "ufCodigo": 35
     },
     {
@@ -18303,13 +18433,13 @@
       "ufCodigo": 35
     },
     {
-      "codigo": 3534807,
-      "nome": "Ouro Verde",
+      "codigo": 3534757,
+      "nome": "Ouroeste",
       "ufCodigo": 35
     },
     {
-      "codigo": 3534757,
-      "nome": "Ouroeste",
+      "codigo": 3534807,
+      "nome": "Ouro Verde",
       "ufCodigo": 35
     },
     {
@@ -18325,6 +18455,11 @@
     {
       "codigo": 3535101,
       "nome": "Palmares Paulista",
+      "ufCodigo": 35
+    },
+    {
+      "codigo": 3535200,
+      "nome": "Palmeira d'Oeste",
       "ufCodigo": 35
     },
     {
@@ -18783,6 +18918,11 @@
       "ufCodigo": 35
     },
     {
+      "codigo": 3543501,
+      "nome": "Riversul",
+      "ufCodigo": 35
+    },
+    {
       "codigo": 3543600,
       "nome": "Rifaina",
       "ufCodigo": 35
@@ -18815,11 +18955,6 @@
     {
       "codigo": 3544202,
       "nome": "Riolândia",
-      "ufCodigo": 35
-    },
-    {
-      "codigo": 3543501,
-      "nome": "Riversul",
       "ufCodigo": 35
     },
     {
@@ -18908,8 +19043,18 @@
       "ufCodigo": 35
     },
     {
+      "codigo": 3545803,
+      "nome": "Santa Bárbara d'Oeste",
+      "ufCodigo": 35
+    },
+    {
       "codigo": 3546009,
       "nome": "Santa Branca",
+      "ufCodigo": 35
+    },
+    {
+      "codigo": 3546108,
+      "nome": "Santa Clara d'Oeste",
       "ufCodigo": 35
     },
     {
@@ -18968,6 +19113,21 @@
       "ufCodigo": 35
     },
     {
+      "codigo": 3547205,
+      "nome": "Santana da Ponte Pensa",
+      "ufCodigo": 35
+    },
+    {
+      "codigo": 3547304,
+      "nome": "Santana de Parnaíba",
+      "ufCodigo": 35
+    },
+    {
+      "codigo": 3547403,
+      "nome": "Santa Rita d'Oeste",
+      "ufCodigo": 35
+    },
+    {
       "codigo": 3547502,
       "nome": "Santa Rita do Passa Quatro",
       "ufCodigo": 35
@@ -18980,16 +19140,6 @@
     {
       "codigo": 3547650,
       "nome": "Santa Salete",
-      "ufCodigo": 35
-    },
-    {
-      "codigo": 3547205,
-      "nome": "Santana da Ponte Pensa",
-      "ufCodigo": 35
-    },
-    {
-      "codigo": 3547304,
-      "nome": "Santana de Parnaíba",
       "ufCodigo": 35
     },
     {
@@ -19080,6 +19230,11 @@
     {
       "codigo": 3549250,
       "nome": "São João de Iracema",
+      "ufCodigo": 35
+    },
+    {
+      "codigo": 3549300,
+      "nome": "São João do Pau d'Alho",
       "ufCodigo": 35
     },
     {
@@ -19193,13 +19348,13 @@
       "ufCodigo": 35
     },
     {
-      "codigo": 3551603,
-      "nome": "Serra Negra",
+      "codigo": 3551504,
+      "nome": "Serrana",
       "ufCodigo": 35
     },
     {
-      "codigo": 3551504,
-      "nome": "Serrana",
+      "codigo": 3551603,
+      "nome": "Serra Negra",
       "ufCodigo": 35
     },
     {
@@ -19243,13 +19398,13 @@
       "ufCodigo": 35
     },
     {
-      "codigo": 3552551,
-      "nome": "Suzanápolis",
+      "codigo": 3552502,
+      "nome": "Suzano",
       "ufCodigo": 35
     },
     {
-      "codigo": 3552502,
-      "nome": "Suzano",
+      "codigo": 3552551,
+      "nome": "Suzanápolis",
       "ufCodigo": 35
     },
     {
@@ -19538,6 +19693,16 @@
       "ufCodigo": 35
     },
     {
+      "codigo": 3557204,
+      "nome": "Chavantes",
+      "ufCodigo": 35
+    },
+    {
+      "codigo": 3557303,
+      "nome": "Estiva Gerbi",
+      "ufCodigo": 35
+    },
+    {
       "codigo": 4100103,
       "nome": "Abatiá",
       "ufCodigo": 41
@@ -19563,8 +19728,8 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4128625,
-      "nome": "Alto Paraíso",
+      "codigo": 4100509,
+      "nome": "Altônia",
       "ufCodigo": 41
     },
     {
@@ -19575,11 +19740,6 @@
     {
       "codigo": 4100707,
       "nome": "Alto Piquiri",
-      "ufCodigo": 41
-    },
-    {
-      "codigo": 4100509,
-      "nome": "Altônia",
       "ufCodigo": 41
     },
     {
@@ -19693,13 +19853,13 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4102703,
-      "nome": "Barra do Jacaré",
+      "codigo": 4102604,
+      "nome": "Barracão",
       "ufCodigo": 41
     },
     {
-      "codigo": 4102604,
-      "nome": "Barracão",
+      "codigo": 4102703,
+      "nome": "Barra do Jacaré",
       "ufCodigo": 41
     },
     {
@@ -19983,11 +20143,6 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4106803,
-      "nome": "Cruz Machado",
-      "ufCodigo": 41
-    },
-    {
       "codigo": 4106571,
       "nome": "Cruzeiro do Iguaçu",
       "ufCodigo": 41
@@ -20000,6 +20155,11 @@
     {
       "codigo": 4106704,
       "nome": "Cruzeiro do Sul",
+      "ufCodigo": 41
+    },
+    {
+      "codigo": 4106803,
+      "nome": "Cruz Machado",
       "ufCodigo": 41
     },
     {
@@ -20028,6 +20188,11 @@
       "ufCodigo": 41
     },
     {
+      "codigo": 4107157,
+      "nome": "Diamante D'Oeste",
+      "ufCodigo": 41
+    },
+    {
       "codigo": 4107207,
       "nome": "Dois Vizinhos",
       "ufCodigo": 41
@@ -20043,11 +20208,6 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4128633,
-      "nome": "Doutor Ulysses",
-      "ufCodigo": 41
-    },
-    {
       "codigo": 4107405,
       "nome": "Enéas Marques",
       "ufCodigo": 41
@@ -20058,13 +20218,13 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4107538,
-      "nome": "Entre Rios do Oeste",
+      "codigo": 4107520,
+      "nome": "Esperança Nova",
       "ufCodigo": 41
     },
     {
-      "codigo": 4107520,
-      "nome": "Esperança Nova",
+      "codigo": 4107538,
+      "nome": "Entre Rios do Oeste",
       "ufCodigo": 41
     },
     {
@@ -20103,13 +20263,13 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4107850,
-      "nome": "Flor da Serra do Sul",
+      "codigo": 4107801,
+      "nome": "Floraí",
       "ufCodigo": 41
     },
     {
-      "codigo": 4107801,
-      "nome": "Floraí",
+      "codigo": 4107850,
+      "nome": "Flor da Serra do Sul",
       "ufCodigo": 41
     },
     {
@@ -20138,11 +20298,6 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4108452,
-      "nome": "Foz do Jordão",
-      "ufCodigo": 41
-    },
-    {
       "codigo": 4108320,
       "nome": "Francisco Alves",
       "ufCodigo": 41
@@ -20150,6 +20305,11 @@
     {
       "codigo": 4108403,
       "nome": "Francisco Beltrão",
+      "ufCodigo": 41
+    },
+    {
+      "codigo": 4108452,
+      "nome": "Foz do Jordão",
       "ufCodigo": 41
     },
     {
@@ -20330,6 +20490,11 @@
     {
       "codigo": 4111100,
       "nome": "Itambé",
+      "ufCodigo": 41
+    },
+    {
+      "codigo": 4111209,
+      "nome": "Itapejara d'Oeste",
       "ufCodigo": 41
     },
     {
@@ -20723,11 +20888,6 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4117255,
-      "nome": "Nova Prata do Iguaçu",
-      "ufCodigo": 41
-    },
-    {
       "codigo": 4117214,
       "nome": "Nova Santa Bárbara",
       "ufCodigo": 41
@@ -20735,6 +20895,11 @@
     {
       "codigo": 4117222,
       "nome": "Nova Santa Rosa",
+      "ufCodigo": 41
+    },
+    {
+      "codigo": 4117255,
+      "nome": "Nova Prata do Iguaçu",
       "ufCodigo": 41
     },
     {
@@ -20848,6 +21013,11 @@
       "ufCodigo": 41
     },
     {
+      "codigo": 4119004,
+      "nome": "Pérola d'Oeste",
+      "ufCodigo": 41
+    },
+    {
       "codigo": 4119103,
       "nome": "Piên",
       "ufCodigo": 41
@@ -20858,13 +21028,13 @@
       "ufCodigo": 41
     },
     {
-      "codigo": 4119251,
-      "nome": "Pinhal de São Bento",
+      "codigo": 4119202,
+      "nome": "Pinhalão",
       "ufCodigo": 41
     },
     {
-      "codigo": 4119202,
-      "nome": "Pinhalão",
+      "codigo": 4119251,
+      "nome": "Pinhal de São Bento",
       "ufCodigo": 41
     },
     {
@@ -21010,6 +21180,11 @@
     {
       "codigo": 4121307,
       "nome": "Rancho Alegre",
+      "ufCodigo": 41
+    },
+    {
+      "codigo": 4121356,
+      "nome": "Rancho Alegre D'Oeste",
       "ufCodigo": 41
     },
     {
@@ -21178,6 +21353,11 @@
       "ufCodigo": 41
     },
     {
+      "codigo": 4124004,
+      "nome": "Santana do Itararé",
+      "ufCodigo": 41
+    },
+    {
       "codigo": 4124020,
       "nome": "Santa Tereza do Oeste",
       "ufCodigo": 41
@@ -21185,11 +21365,6 @@
     {
       "codigo": 4124053,
       "nome": "Santa Terezinha de Itaipu",
-      "ufCodigo": 41
-    },
-    {
-      "codigo": 4124004,
-      "nome": "Santana do Itararé",
       "ufCodigo": 41
     },
     {
@@ -21245,6 +21420,11 @@
     {
       "codigo": 4125100,
       "nome": "São João do Triunfo",
+      "ufCodigo": 41
+    },
+    {
+      "codigo": 4125209,
+      "nome": "São Jorge d'Oeste",
       "ufCodigo": 41
     },
     {
@@ -21473,6 +21653,11 @@
       "ufCodigo": 41
     },
     {
+      "codigo": 4128500,
+      "nome": "Wenceslau Braz",
+      "ufCodigo": 41
+    },
+    {
       "codigo": 4128534,
       "nome": "Ventania",
       "ufCodigo": 41
@@ -21488,6 +21673,16 @@
       "ufCodigo": 41
     },
     {
+      "codigo": 4128625,
+      "nome": "Alto Paraíso",
+      "ufCodigo": 41
+    },
+    {
+      "codigo": 4128633,
+      "nome": "Doutor Ulysses",
+      "ufCodigo": 41
+    },
+    {
       "codigo": 4128658,
       "nome": "Virmond",
       "ufCodigo": 41
@@ -21495,11 +21690,6 @@
     {
       "codigo": 4128708,
       "nome": "Vitorino",
-      "ufCodigo": 41
-    },
-    {
-      "codigo": 4128500,
-      "nome": "Wenceslau Braz",
       "ufCodigo": 41
     },
     {
@@ -21638,28 +21828,18 @@
       "ufCodigo": 42
     },
     {
-      "codigo": 4202057,
-      "nome": "Balneário Barra do Sul",
-      "ufCodigo": 42
-    },
-    {
       "codigo": 4202008,
       "nome": "Balneário Camboriú",
       "ufCodigo": 42
     },
     {
+      "codigo": 4202057,
+      "nome": "Balneário Barra do Sul",
+      "ufCodigo": 42
+    },
+    {
       "codigo": 4202073,
       "nome": "Balneário Gaivota",
-      "ufCodigo": 42
-    },
-    {
-      "codigo": 4212809,
-      "nome": "Balneário Piçarras",
-      "ufCodigo": 42
-    },
-    {
-      "codigo": 4220000,
-      "nome": "Balneário Rincão",
       "ufCodigo": 42
     },
     {
@@ -21708,6 +21888,11 @@
       "ufCodigo": 42
     },
     {
+      "codigo": 4202453,
+      "nome": "Bombinhas",
+      "ufCodigo": 42
+    },
+    {
       "codigo": 4202503,
       "nome": "Bom Jardim da Serra",
       "ufCodigo": 42
@@ -21725,11 +21910,6 @@
     {
       "codigo": 4202602,
       "nome": "Bom Retiro",
-      "ufCodigo": 42
-    },
-    {
-      "codigo": 4202453,
-      "nome": "Bombinhas",
       "ufCodigo": 42
     },
     {
@@ -21778,6 +21958,11 @@
       "ufCodigo": 42
     },
     {
+      "codigo": 4203253,
+      "nome": "Capão Alto",
+      "ufCodigo": 42
+    },
+    {
       "codigo": 4203303,
       "nome": "Campo Alegre",
       "ufCodigo": 42
@@ -21805,11 +21990,6 @@
     {
       "codigo": 4203808,
       "nome": "Canoinhas",
-      "ufCodigo": 42
-    },
-    {
-      "codigo": 4203253,
-      "nome": "Capão Alto",
       "ufCodigo": 42
     },
     {
@@ -21878,13 +22058,13 @@
       "ufCodigo": 42
     },
     {
-      "codigo": 4204558,
-      "nome": "Correia Pinto",
+      "codigo": 4204509,
+      "nome": "Corupá",
       "ufCodigo": 42
     },
     {
-      "codigo": 4204509,
-      "nome": "Corupá",
+      "codigo": 4204558,
+      "nome": "Correia Pinto",
       "ufCodigo": 42
     },
     {
@@ -22035,6 +22215,11 @@
     {
       "codigo": 4206652,
       "nome": "Guatambú",
+      "ufCodigo": 42
+    },
+    {
+      "codigo": 4206702,
+      "nome": "Herval d'Oeste",
       "ufCodigo": 42
     },
     {
@@ -22483,6 +22668,11 @@
       "ufCodigo": 42
     },
     {
+      "codigo": 4212809,
+      "nome": "Balneário Piçarras",
+      "ufCodigo": 42
+    },
+    {
       "codigo": 4212908,
       "nome": "Pinhalzinho",
       "ufCodigo": 42
@@ -22588,13 +22778,13 @@
       "ufCodigo": 42
     },
     {
-      "codigo": 4214805,
-      "nome": "Rio do Sul",
+      "codigo": 4214706,
+      "nome": "Rio dos Cedros",
       "ufCodigo": 42
     },
     {
-      "codigo": 4214706,
-      "nome": "Rio dos Cedros",
+      "codigo": 4214805,
+      "nome": "Rio do Sul",
       "ufCodigo": 42
     },
     {
@@ -22688,13 +22878,13 @@
       "ufCodigo": 42
     },
     {
-      "codigo": 4215802,
-      "nome": "São Bento do Sul",
+      "codigo": 4215752,
+      "nome": "São Bernardino",
       "ufCodigo": 42
     },
     {
-      "codigo": 4215752,
-      "nome": "São Bernardino",
+      "codigo": 4215802,
+      "nome": "São Bento do Sul",
       "ufCodigo": 42
     },
     {
@@ -22723,6 +22913,11 @@
       "ufCodigo": 42
     },
     {
+      "codigo": 4216255,
+      "nome": "São João do Oeste",
+      "ufCodigo": 42
+    },
+    {
       "codigo": 4216305,
       "nome": "São João Batista",
       "ufCodigo": 42
@@ -22730,11 +22925,6 @@
     {
       "codigo": 4216354,
       "nome": "São João do Itaperiú",
-      "ufCodigo": 42
-    },
-    {
-      "codigo": 4216255,
-      "nome": "São João do Oeste",
       "ufCodigo": 42
     },
     {
@@ -22978,6 +23168,11 @@
       "ufCodigo": 42
     },
     {
+      "codigo": 4220000,
+      "nome": "Balneário Rincão",
+      "ufCodigo": 42
+    },
+    {
       "codigo": 4300034,
       "nome": "Aceguá",
       "ufCodigo": 43
@@ -23083,23 +23278,23 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4301073,
-      "nome": "Arroio do Padre",
-      "ufCodigo": 43
-    },
-    {
       "codigo": 4301057,
       "nome": "Arroio do Sal",
       "ufCodigo": 43
     },
     {
-      "codigo": 4301206,
-      "nome": "Arroio do Tigre",
+      "codigo": 4301073,
+      "nome": "Arroio do Padre",
       "ufCodigo": 43
     },
     {
       "codigo": 4301107,
       "nome": "Arroio dos Ratos",
+      "ufCodigo": 43
+    },
+    {
+      "codigo": 4301206,
+      "nome": "Arroio do Tigre",
       "ufCodigo": 43
     },
     {
@@ -23148,6 +23343,11 @@
       "ufCodigo": 43
     },
     {
+      "codigo": 4301800,
+      "nome": "Barracão",
+      "ufCodigo": 43
+    },
+    {
       "codigo": 4301859,
       "nome": "Barra do Guarita",
       "ufCodigo": 43
@@ -23170,11 +23370,6 @@
     {
       "codigo": 4301958,
       "nome": "Barra Funda",
-      "ufCodigo": 43
-    },
-    {
-      "codigo": 4301800,
-      "nome": "Barracão",
       "ufCodigo": 43
     },
     {
@@ -23403,6 +23598,11 @@
       "ufCodigo": 43
     },
     {
+      "codigo": 4304671,
+      "nome": "Capivari do Sul",
+      "ufCodigo": 43
+    },
+    {
       "codigo": 4304689,
       "nome": "Capela de Santana",
       "ufCodigo": 43
@@ -23413,18 +23613,13 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4304671,
-      "nome": "Capivari do Sul",
+      "codigo": 4304705,
+      "nome": "Carazinho",
       "ufCodigo": 43
     },
     {
       "codigo": 4304713,
       "nome": "Caraá",
-      "ufCodigo": 43
-    },
-    {
-      "codigo": 4304705,
-      "nome": "Carazinho",
       "ufCodigo": 43
     },
     {
@@ -23653,13 +23848,13 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4306601,
-      "nome": "Dom Pedrito",
+      "codigo": 4306551,
+      "nome": "Dom Pedro de Alcântara",
       "ufCodigo": 43
     },
     {
-      "codigo": 4306551,
-      "nome": "Dom Pedro de Alcântara",
+      "codigo": 4306601,
+      "nome": "Dom Pedrito",
       "ufCodigo": 43
     },
     {
@@ -23698,13 +23893,13 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4306957,
-      "nome": "Entre Rios do Sul",
+      "codigo": 4306932,
+      "nome": "Entre-Ijuís",
       "ufCodigo": 43
     },
     {
-      "codigo": 4306932,
-      "nome": "Entre-Ijuís",
+      "codigo": 4306957,
+      "nome": "Entre Rios do Sul",
       "ufCodigo": 43
     },
     {
@@ -23720,6 +23915,11 @@
     {
       "codigo": 4307054,
       "nome": "Ernestina",
+      "ufCodigo": 43
+    },
+    {
+      "codigo": 4307104,
+      "nome": "Herval",
       "ufCodigo": 43
     },
     {
@@ -23928,11 +24128,6 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4307104,
-      "nome": "Herval",
-      "ufCodigo": 43
-    },
-    {
       "codigo": 4309571,
       "nome": "Herveiras",
       "ufCodigo": 43
@@ -24118,6 +24313,11 @@
       "ufCodigo": 43
     },
     {
+      "codigo": 4311254,
+      "nome": "Lagoão",
+      "ufCodigo": 43
+    },
+    {
       "codigo": 4311270,
       "nome": "Lagoa dos Três Cantos",
       "ufCodigo": 43
@@ -24125,11 +24325,6 @@
     {
       "codigo": 4311304,
       "nome": "Lagoa Vermelha",
-      "ufCodigo": 43
-    },
-    {
-      "codigo": 4311254,
-      "nome": "Lagoão",
       "ufCodigo": 43
     },
     {
@@ -24163,13 +24358,13 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4311718,
-      "nome": "Maçambará",
+      "codigo": 4311700,
+      "nome": "Machadinho",
       "ufCodigo": 43
     },
     {
-      "codigo": 4311700,
-      "nome": "Machadinho",
+      "codigo": 4311718,
+      "nome": "Maçambará",
       "ufCodigo": 43
     },
     {
@@ -24403,11 +24598,6 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4313490,
-      "nome": "Novo Barreiro",
-      "ufCodigo": 43
-    },
-    {
       "codigo": 4313391,
       "nome": "Novo Cabrais",
       "ufCodigo": 43
@@ -24430,6 +24620,11 @@
     {
       "codigo": 4313466,
       "nome": "Novo Xingu",
+      "ufCodigo": 43
+    },
+    {
+      "codigo": 4313490,
+      "nome": "Novo Barreiro",
       "ufCodigo": 43
     },
     {
@@ -24798,11 +24993,6 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4316972,
-      "nome": "Santa Margarida do Sul",
-      "ufCodigo": 43
-    },
-    {
       "codigo": 4316907,
       "nome": "Santa Maria",
       "ufCodigo": 43
@@ -24810,6 +25000,21 @@
     {
       "codigo": 4316956,
       "nome": "Santa Maria do Herval",
+      "ufCodigo": 43
+    },
+    {
+      "codigo": 4316972,
+      "nome": "Santa Margarida do Sul",
+      "ufCodigo": 43
+    },
+    {
+      "codigo": 4317004,
+      "nome": "Santana da Boa Vista",
+      "ufCodigo": 43
+    },
+    {
+      "codigo": 4317103,
+      "nome": "Sant'Ana do Livramento",
       "ufCodigo": 43
     },
     {
@@ -24828,11 +25033,6 @@
       "ufCodigo": 43
     },
     {
-      "codigo": 4317004,
-      "nome": "Santana da Boa Vista",
-      "ufCodigo": 43
-    },
-    {
       "codigo": 4317400,
       "nome": "Santiago",
       "ufCodigo": 43
@@ -24843,6 +25043,11 @@
       "ufCodigo": 43
     },
     {
+      "codigo": 4317558,
+      "nome": "Santo Antônio do Palma",
+      "ufCodigo": 43
+    },
+    {
       "codigo": 4317608,
       "nome": "Santo Antônio da Patrulha",
       "ufCodigo": 43
@@ -24850,11 +25055,6 @@
     {
       "codigo": 4317707,
       "nome": "Santo Antônio das Missões",
-      "ufCodigo": 43
-    },
-    {
-      "codigo": 4317558,
-      "nome": "Santo Antônio do Palma",
       "ufCodigo": 43
     },
     {
@@ -25348,6 +25548,11 @@
       "ufCodigo": 43
     },
     {
+      "codigo": 4322525,
+      "nome": "Vale Verde",
+      "ufCodigo": 43
+    },
+    {
       "codigo": 4322533,
       "nome": "Vale do Sol",
       "ufCodigo": 43
@@ -25355,11 +25560,6 @@
     {
       "codigo": 4322541,
       "nome": "Vale Real",
-      "ufCodigo": 43
-    },
-    {
-      "codigo": 4322525,
-      "nome": "Vale Verde",
       "ufCodigo": 43
     },
     {
@@ -25808,13 +26008,13 @@
       "ufCodigo": 50
     },
     {
-      "codigo": 5007802,
-      "nome": "Selvíria",
+      "codigo": 5007703,
+      "nome": "Sete Quedas",
       "ufCodigo": 50
     },
     {
-      "codigo": 5007703,
-      "nome": "Sete Quedas",
+      "codigo": 5007802,
+      "nome": "Selvíria",
       "ufCodigo": 50
     },
     {
@@ -25938,6 +26138,11 @@
       "ufCodigo": 51
     },
     {
+      "codigo": 5101837,
+      "nome": "Boa Esperança do Norte",
+      "ufCodigo": 51
+    },
+    {
       "codigo": 5101852,
       "nome": "Bom Jesus do Araguaia",
       "ufCodigo": 51
@@ -26028,6 +26233,11 @@
       "ufCodigo": 51
     },
     {
+      "codigo": 5103361,
+      "nome": "Conquista D'Oeste",
+      "ufCodigo": 51
+    },
+    {
       "codigo": 5103379,
       "nome": "Cotriguaçu",
       "ufCodigo": 51
@@ -26063,6 +26273,11 @@
       "ufCodigo": 51
     },
     {
+      "codigo": 5103809,
+      "nome": "Figueirópolis D'Oeste",
+      "ufCodigo": 51
+    },
+    {
       "codigo": 5103858,
       "nome": "Gaúcha do Norte",
       "ufCodigo": 51
@@ -26070,6 +26285,11 @@
     {
       "codigo": 5103908,
       "nome": "General Carneiro",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5103957,
+      "nome": "Glória D'Oeste",
       "ufCodigo": 51
     },
     {
@@ -26143,6 +26363,11 @@
       "ufCodigo": 51
     },
     {
+      "codigo": 5105234,
+      "nome": "Lambari D'Oeste",
+      "ufCodigo": 51
+    },
+    {
       "codigo": 5105259,
       "nome": "Lucas do Rio Verde",
       "ufCodigo": 51
@@ -26153,6 +26378,11 @@
       "ufCodigo": 51
     },
     {
+      "codigo": 5105507,
+      "nome": "Vila Bela da Santíssima Trindade",
+      "ufCodigo": 51
+    },
+    {
       "codigo": 5105580,
       "nome": "Marcelândia",
       "ufCodigo": 51
@@ -26160,6 +26390,11 @@
     {
       "codigo": 5105606,
       "nome": "Matupá",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5105622,
+      "nome": "Mirassol d'Oeste",
       "ufCodigo": 51
     },
     {
@@ -26183,6 +26418,21 @@
       "ufCodigo": 51
     },
     {
+      "codigo": 5106174,
+      "nome": "Nova Nazaré",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5106182,
+      "nome": "Nova Lacerda",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5106190,
+      "nome": "Nova Santa Helena",
+      "ufCodigo": 51
+    },
+    {
       "codigo": 5106208,
       "nome": "Nova Brasilândia",
       "ufCodigo": 51
@@ -26193,48 +26443,13 @@
       "ufCodigo": 51
     },
     {
-      "codigo": 5108808,
-      "nome": "Nova Guarita",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5106182,
-      "nome": "Nova Lacerda",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5108857,
-      "nome": "Nova Marilândia",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5108907,
-      "nome": "Nova Maringá",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5108956,
-      "nome": "Nova Monte Verde",
-      "ufCodigo": 51
-    },
-    {
       "codigo": 5106224,
       "nome": "Nova Mutum",
       "ufCodigo": 51
     },
     {
-      "codigo": 5106174,
-      "nome": "Nova Nazaré",
-      "ufCodigo": 51
-    },
-    {
       "codigo": 5106232,
       "nome": "Nova Olímpia",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5106190,
-      "nome": "Nova Santa Helena",
       "ufCodigo": 51
     },
     {
@@ -26248,18 +26463,13 @@
       "ufCodigo": 51
     },
     {
-      "codigo": 5106273,
-      "nome": "Novo Horizonte do Norte",
-      "ufCodigo": 51
-    },
-    {
       "codigo": 5106265,
       "nome": "Novo Mundo",
       "ufCodigo": 51
     },
     {
-      "codigo": 5106315,
-      "nome": "Novo Santo Antônio",
+      "codigo": 5106273,
+      "nome": "Novo Horizonte do Norte",
       "ufCodigo": 51
     },
     {
@@ -26275,6 +26485,11 @@
     {
       "codigo": 5106307,
       "nome": "Paranatinga",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5106315,
+      "nome": "Novo Santo Antônio",
       "ufCodigo": 51
     },
     {
@@ -26348,6 +26563,11 @@
       "ufCodigo": 51
     },
     {
+      "codigo": 5107107,
+      "nome": "São José dos Quatro Marcos",
+      "ufCodigo": 51
+    },
+    {
       "codigo": 5107156,
       "nome": "Reserva do Cabaçal",
       "ufCodigo": 51
@@ -26368,63 +26588,13 @@
       "ufCodigo": 51
     },
     {
-      "codigo": 5107578,
-      "nome": "Rondolândia",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5107602,
-      "nome": "Rondonópolis",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5107701,
-      "nome": "Rosário Oeste",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5107750,
-      "nome": "Salto do Céu",
-      "ufCodigo": 51
-    },
-    {
       "codigo": 5107248,
       "nome": "Santa Carmem",
       "ufCodigo": 51
     },
     {
-      "codigo": 5107743,
-      "nome": "Santa Cruz do Xingu",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5107768,
-      "nome": "Santa Rita do Trivelato",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5107776,
-      "nome": "Santa Terezinha",
-      "ufCodigo": 51
-    },
-    {
       "codigo": 5107263,
       "nome": "Santo Afonso",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5107800,
-      "nome": "Santo Antônio de Leverger",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5107792,
-      "nome": "Santo Antônio do Leste",
-      "ufCodigo": 51
-    },
-    {
-      "codigo": 5107859,
-      "nome": "São Félix do Araguaia",
       "ufCodigo": 51
     },
     {
@@ -26443,13 +26613,58 @@
       "ufCodigo": 51
     },
     {
-      "codigo": 5107107,
-      "nome": "São José dos Quatro Marcos",
+      "codigo": 5107404,
+      "nome": "São Pedro da Cipa",
       "ufCodigo": 51
     },
     {
-      "codigo": 5107404,
-      "nome": "São Pedro da Cipa",
+      "codigo": 5107578,
+      "nome": "Rondolândia",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107602,
+      "nome": "Rondonópolis",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107701,
+      "nome": "Rosário Oeste",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107743,
+      "nome": "Santa Cruz do Xingu",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107750,
+      "nome": "Salto do Céu",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107768,
+      "nome": "Santa Rita do Trivelato",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107776,
+      "nome": "Santa Terezinha",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107792,
+      "nome": "Santo Antônio do Leste",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107800,
+      "nome": "Santo Antônio de Leverger",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5107859,
+      "nome": "São Félix do Araguaia",
       "ufCodigo": 51
     },
     {
@@ -26523,13 +26738,28 @@
       "ufCodigo": 51
     },
     {
-      "codigo": 5105507,
-      "nome": "Vila Bela da Santíssima Trindade",
+      "codigo": 5108600,
+      "nome": "Vila Rica",
       "ufCodigo": 51
     },
     {
-      "codigo": 5108600,
-      "nome": "Vila Rica",
+      "codigo": 5108808,
+      "nome": "Nova Guarita",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5108857,
+      "nome": "Nova Marilândia",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5108907,
+      "nome": "Nova Maringá",
+      "ufCodigo": 51
+    },
+    {
+      "codigo": 5108956,
+      "nome": "Nova Monte Verde",
       "ufCodigo": 51
     },
     {
@@ -26928,11 +27158,6 @@
       "ufCodigo": 52
     },
     {
-      "codigo": 5208301,
-      "nome": "Divinópolis de Goiás",
-      "ufCodigo": 52
-    },
-    {
       "codigo": 5207253,
       "nome": "Doverlândia",
       "ufCodigo": 52
@@ -26985,6 +27210,11 @@
     {
       "codigo": 5208152,
       "nome": "Gameleira de Goiás",
+      "ufCodigo": 52
+    },
+    {
+      "codigo": 5208301,
+      "nome": "Divinópolis de Goiás",
       "ufCodigo": 52
     },
     {
@@ -27608,6 +27838,11 @@
       "ufCodigo": 52
     },
     {
+      "codigo": 5220009,
+      "nome": "São João d'Aliança",
+      "ufCodigo": 52
+    },
+    {
       "codigo": 5220058,
       "nome": "São João da Paraúna",
       "ufCodigo": 52
@@ -27660,6 +27895,11 @@
     {
       "codigo": 5220686,
       "nome": "Simolândia",
+      "ufCodigo": 52
+    },
+    {
+      "codigo": 5220702,
+      "nome": "Sítio d'Abadia",
       "ufCodigo": 52
     },
     {
@@ -27761,11 +28001,6 @@
       "codigo": 9999999,
       "nome": "EXTERIOR",
       "ufCodigo": 99
-    },
-    {
-      "codigo": 5101837,
-      "nome": "Boa Esperança do Norte",
-      "ufCodigo": 51
     }
   ]
 }

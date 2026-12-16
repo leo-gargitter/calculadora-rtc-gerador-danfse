@@ -1473,3 +1473,99 @@ func TestServicoPreparacaoDanfse_TotaisComplementoLongo(t *testing.T) {
 		t.Fatalf("ExibicaoCompl deveria conter a frase tributaria completa, obteve: %q", nota.ExibicaoCompl)
 	}
 }
+
+func TestServicoPreparacaoDanfsePrestEmitenteTomadorExterior(t *testing.T) {
+	xmlData := []byte(`<NFSe versao="1.01">
+		<infNFSe Id="NFS41069022211222333000181000000000000126111234567890">
+			<nNFSe>1</nNFSe>
+			<ambGer>2</ambGer>
+			<cStat>100</cStat>
+			<emit>
+				<CNPJ>11444777000161</CNPJ>
+				<xNome>TOMADORA FICTICIA SA</xNome>
+				<enderNac><cMun>3550308</cMun><UF>SP</UF><CEP>01001000</CEP></enderNac>
+			</emit>
+			<DPS versao="1.01">
+				<infDPS Id="DPS410690221122233300018100001000000000001">
+					<tpEmit>2</tpEmit>
+					<prest>
+						<NIF>998877665</NIF>
+						<xNome>FOREIGN PROVIDER LLC</xNome>
+						<end>
+							<endExt><cPais>US</cPais><cEndPost>73301</cEndPost><xCidade>Austin</xCidade></endExt>
+							<xLgr>CONGRESS AVENUE</xLgr><nro>500</nro><xBairro>Downtown</xBairro>
+						</end>
+						<email>billing@provider.example</email>
+						<regTrib><opSimpNac>1</opSimpNac></regTrib>
+					</prest>
+					<toma>
+						<CNPJ>11444777000161</CNPJ>
+						<xNome>TOMADORA FICTICIA SA</xNome>
+						<end>
+							<endNac><cMun>3550308</cMun><CEP>01001000</CEP></endNac>
+							<xLgr>AVENIDA DO TESTE</xLgr><nro>200</nro><xBairro>Se</xBairro>
+						</end>
+					</toma>
+					<serv>
+						<locPrest><cLocPrestacao>4106902</cLocPrestacao></locPrest>
+						<cServ><cTribNac>010101</cTribNac><xDescServ>SERVICO DE EXEMPLO</xDescServ></cServ>
+					</serv>
+					<valores><vServPrest><vServ>1000.00</vServ></vServPrest></valores>
+				</infDPS>
+			</DPS>
+		</infNFSe>
+	</NFSe>`)
+
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), xmlData, enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+	prest := nota.InfNFSe.DPS.InfDPS.Prest
+	if prest == nil {
+		t.Fatal("prest deveria ter sido lido")
+	}
+	if prest.NIF != "998877665" || prest.XNome != "FOREIGN PROVIDER LLC" {
+		t.Fatalf("prest incompleto: NIF=%q XNome=%q", prest.NIF, prest.XNome)
+	}
+	if prest.End == nil || prest.End.EndExt == nil {
+		t.Fatal("prest/end/endExt deveria ter sido lido")
+	}
+	if prest.End.EndExt.XCidade != "Austin" || prest.End.EndExt.CEndPost != "73301" {
+		t.Fatalf("prest endExt inesperado: %+v", prest.End.EndExt)
+	}
+	if prest.End.XLgr != "CONGRESS AVENUE" || prest.End.Nro != "500" || prest.End.XBairro != "Downtown" {
+		t.Fatalf("prest endereço inesperado: %+v", prest.End)
+	}
+	if prest.Email != "billing@provider.example" {
+		t.Fatalf("prest email inesperado: %q", prest.Email)
+	}
+}
+
+func TestServicoPreparacaoDanfseEnriqueceMunicipioDoPrestador(t *testing.T) {
+	xmlData := []byte(`<NFSe versao="1.01">
+		<infNFSe Id="NFS1">
+			<DPS>
+				<infDPS>
+					<tpEmit>3</tpEmit>
+					<prest>
+						<CNPJ>12345678000195</CNPJ>
+						<xNome>PRESTADORA NACIONAL</xNome>
+						<end><endNac><cMun>3550308</cMun><CEP>01001000</CEP></endNac></end>
+						<regTrib><opSimpNac>1</opSimpNac></regTrib>
+					</prest>
+				</infDPS>
+			</DPS>
+		</infNFSe>
+	</NFSe>`)
+
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), xmlData, enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+	endNac := nota.InfNFSe.DPS.InfDPS.Prest.End.EndNac
+	if endNac.XMun != "São Paulo" || endNac.UF != "SP" {
+		t.Fatalf("município do prestador não enriquecido: %+v", endNac)
+	}
+}

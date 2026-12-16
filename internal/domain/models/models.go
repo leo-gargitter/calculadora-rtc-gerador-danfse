@@ -163,7 +163,16 @@ type EndExt struct {
 
 // --- SERVICO ---
 type Prestador struct {
-	RegTrib RegTrib `xml:"regTrib"`
+	CNPJ    string       `xml:"CNPJ"`
+	CPF     string       `xml:"CPF"`
+	NIF     string       `xml:"NIF"`
+	CNaoNIF int          `xml:"cNaoNIF"`
+	IM      string       `xml:"IM"`
+	XNome   string       `xml:"xNome"`
+	Fone    string       `xml:"fone"`
+	Email   string       `xml:"email"`
+	End     *EnderecoDPS `xml:"end"`
+	RegTrib RegTrib      `xml:"regTrib"`
 }
 
 type RegTrib struct {
