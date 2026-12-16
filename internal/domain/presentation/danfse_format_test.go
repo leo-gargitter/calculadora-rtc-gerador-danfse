@@ -225,8 +225,8 @@ func TestMapearFinalidadeNFSe(t *testing.T) {
 		want string
 	}{
 		{0, "NFS-e regular"},
-		{1, "NFS-e de substituição"},
-		{2, "NFS-e de ajuste"},
+		{1, "NFS-e de crédito"},
+		{2, "NFS-e de débito"},
 		{9, "-"},
 	}
 	for _, tc := range tests {

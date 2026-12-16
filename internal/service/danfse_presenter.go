@@ -84,7 +84,9 @@ func (p *ServicoApresentacaoDanfse) montarAcesso(nota models.NFSe) presentation.
 	tipoEmitente := presentation.MapearTipoEmitente(dps.TpEmit)
 	situacao := presentation.MapearCStat(nota.InfNFSe.CStat)
 	finalidade := "-"
-	if dps.IBSCBS != nil && dps.IBSCBS.FinNFSe != nil {
+	if dps.FinNFSe != nil {
+		finalidade = presentation.MapearFinalidadeNFSe(*dps.FinNFSe)
+	} else if dps.IBSCBS != nil && dps.IBSCBS.FinNFSe != nil {
 		finalidade = presentation.MapearFinalidadeNFSe(*dps.IBSCBS.FinNFSe)
 	}
 	return presentation.DadosAcesso{
@@ -389,7 +391,7 @@ func (p *ServicoApresentacaoDanfse) montarTributacaoMunicipal(nota models.NFSe) 
 		calculoBM = dadosTribMun.BM.VRedBCBM
 	}
 
-	totalDeducoes := calcularTotalDeducoes(nota)
+	totalDeducoes := totalDeducoesReducoesISSQN(nota)
 
 	// Check if optional BM fields should be shown
 	regEsp := 0
@@ -449,10 +451,8 @@ func temDadosTributacaoMunicipal(nota models.NFSe, trib *models.TribMun, regEsp 
 		strings.TrimSpace(trib.ExigSusp.NProcesso) != "" ||
 		nota.InfNFSe.Valores.TpBM != 0 ||
 		calculoBM != 0 ||
-		nota.InfNFSe.DPS.InfDPS.Valores.VDedRed.VDR != 0 ||
+		totalDeducoesReducoesISSQN(nota) != 0 ||
 		nota.InfNFSe.DPS.InfDPS.Valores.VDedRed.PDR != 0 ||
-		nota.InfNFSe.Valores.VCalcDR != 0 ||
-		(nota.InfNFSe.IBSCBS != nil && nota.InfNFSe.IBSCBS.Valores.VCalcReeRepRes != 0) ||
 		nota.InfNFSe.DPS.InfDPS.Valores.VDescCondIncond.VDescIncond != 0 ||
 		nota.InfNFSe.Valores.VBC != 0 ||
 		nota.InfNFSe.Valores.PAliqAplic != nil ||
@@ -534,9 +534,15 @@ func (p *ServicoApresentacaoDanfse) montarTributacaoIBSCBS(nota models.NFSe) pre
 	cst := "-"
 	cClassTrib := "-"
 	cIndOp := "-"
-	if nota.InfNFSe.IBSCBS != nil && dps.IBSCBS != nil {
-		cst = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CST)
-		cClassTrib = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CClassTrib)
+	if dps.IBSCBS != nil {
+		cst = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.CST)
+		if cst == "-" {
+			cst = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CST)
+		}
+		cClassTrib = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.CClassTrib)
+		if cClassTrib == "-" {
+			cClassTrib = presentation.TracoSeVazio(dps.IBSCBS.Valores.Trib.GIBSCBS.CClassTrib)
+		}
 		cIndOp = presentation.TracoSeVazio(dps.IBSCBS.CIndOp)
 	}
 
@@ -678,6 +684,27 @@ func (p *ServicoApresentacaoDanfse) destinatarioEhTomador(nota models.NFSe) bool
 		}
 	}
 	return false
+}
+
+func totalDeducoesReducoesISSQN(nota models.NFSe) float64 {
+	valoresNFSe := nota.InfNFSe.Valores
+	valoresDPS := nota.InfNFSe.DPS.InfDPS.Valores
+
+	ajusteNovo := valoresDPS.VAjusteBC.VAjusteBCISSQN + valoresNFSe.VCalcAjusteBCISSQN
+	if ajusteNovo != 0 {
+		return ajusteNovo
+	}
+
+	legado := calcularTotalDeducoes(nota)
+	if legado != 0 {
+		return legado
+	}
+
+	total := 0.0
+	for _, doc := range valoresDPS.VAjusteBC.Documentos.DocAjusteBC {
+		total += doc.VAjusteAplic
+	}
+	return total
 }
 
 func ptrFloat(v *float64) float64 {

@@ -1569,3 +1569,79 @@ func TestServicoPreparacaoDanfseEnriqueceMunicipioDoPrestador(t *testing.T) {
 		t.Fatalf("município do prestador não enriquecido: %+v", endNac)
 	}
 }
+
+func TestServicoPreparacaoDanfseNT009CamposNovos(t *testing.T) {
+	xmlData := []byte(`<NFSe versao="1.01">
+		<infNFSe Id="NFS999" dhProc="2026-11-25T10:15:00-03:00">
+			<nNFSe>999</nNFSe>
+			<ambGer>2</ambGer>
+			<valores>
+				<vCalcAjusteBCISSQN>1900.00</vCalcAjusteBCISSQN>
+				<vBC>8000.00</vBC>
+				<vISSQN>160.00</vISSQN>
+				<vLiq>9750.00</vLiq>
+			</valores>
+			<IBSCBS>
+				<valores>
+					<vBC>8975.00</vBC>
+					<vCalcAjusteBCIBSCBS>400.00</vCalcAjusteBCIBSCBS>
+				</valores>
+			</IBSCBS>
+			<DPS>
+				<infDPS>
+					<nDPS>999</nDPS>
+					<serie>1</serie>
+					<dhEmi>2026-11-25T09:30:00-03:00</dhEmi>
+					<dCompet>2026-11-25</dCompet>
+					<tpEmit>1</tpEmit>
+					<tpAmb>2</tpAmb>
+					<finNFSe>0</finNFSe>
+					<prest><regTrib><opSimpNac>1</opSimpNac></regTrib></prest>
+					<serv><cServ><cTribNac>170101</cTribNac><xDescServ>Servico</xDescServ></cServ></serv>
+					<valores>
+						<vServPrest><vServ>10000.00</vServ></vServPrest>
+						<vDescCondIncond><vDescIncond>100.00</vDescIncond></vDescCondIncond>
+						<vAjusteBC><vAjusteBCISSQN>300.00</vAjusteBCISSQN></vAjusteBC>
+						<trib>
+							<tribMun><tribISSQN>1</tribISSQN></tribMun>
+							<tribFed><piscofins><vPis>65.00</vPis><vCofins>300.00</vCofins></piscofins></tribFed>
+						</trib>
+					</valores>
+					<IBSCBS>
+						<cIndOp>100301</cIndOp>
+						<valores><trib><CST>000</CST><cClassTrib>000001</cClassTrib></trib></valores>
+					</IBSCBS>
+				</infDPS>
+			</DPS>
+			<emit>
+				<CNPJ>12345678000195</CNPJ>
+				<xNome>Prestador</xNome>
+				<enderNac><cMun>3550308</cMun><CEP>01001000</CEP></enderNac>
+			</emit>
+		</infNFSe>
+	</NFSe>`)
+
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), xmlData, enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	dps := nota.InfNFSe.DPS.InfDPS
+	if dps.FinNFSe == nil || *dps.FinNFSe != 0 {
+		t.Fatalf("finNFSe em infDPS: esperado 0, obtido %v", dps.FinNFSe)
+	}
+	if d := nota.InfNFSe.Valores.VCalcAjusteBCISSQN; d != 1900 {
+		t.Fatalf("vCalcAjusteBCISSQN: esperado 1900, obtido %f", d)
+	}
+	if d := dps.Valores.VAjusteBC.VAjusteBCISSQN; d != 300 {
+		t.Fatalf("vAjusteBCISSQN: esperado 300, obtido %f", d)
+	}
+	if dps.IBSCBS == nil || dps.IBSCBS.Valores.Trib.CST != "000" || dps.IBSCBS.Valores.Trib.CClassTrib != "000001" {
+		t.Fatalf("CST/cClassTrib em trib: %+v", dps.IBSCBS)
+	}
+	// Exclusoes = vDescIncond(100) + vCalcAjusteBCIBSCBS(400) + vISSQN(160) + vPis(65) + vCofins(300)
+	if nota.VExclusoesReducoesBC != 1025 {
+		t.Fatalf("VExclusoesReducoesBC: esperado 1025, obtido %f", nota.VExclusoesReducoesBC)
+	}
+}

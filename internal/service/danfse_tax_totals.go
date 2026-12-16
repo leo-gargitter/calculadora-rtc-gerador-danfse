@@ -30,12 +30,19 @@ func montarLinhaTotaisTributos(nota *models.NFSe) string {
 	percentualEstadual := totaisTributos.PTotTrib.PTotTribEst
 	percentualMunicipal := totaisTributos.PTotTrib.PTotTribMun
 
-	if percentualFederal > 0 || percentualEstadual > 0 || percentualMunicipal > 0 {
+	if percentualFederal > 0 || percentualEstadual > 0 || percentualMunicipal > 0 || totaisTributos.TemPTotTrib() {
 		return fmt.Sprintf(
 			"Totais aproximados dos Tributos cfe. Lei nº 12.741/2012: Federais: %s; Estaduais: %s; Municipais: %s;",
 			presentation.FormatarPercentual(percentualFederal),
 			presentation.FormatarPercentual(percentualEstadual),
 			presentation.FormatarPercentual(percentualMunicipal),
+		)
+	}
+
+	if totaisTributos.PTotTribSN != nil && *totaisTributos.PTotTribSN > 0 {
+		return fmt.Sprintf(
+			"Totais aproximados dos Tributos cfe. Lei nº 12.741/2012: Simples Nacional: %s;",
+			presentation.FormatarPercentual(*totaisTributos.PTotTribSN),
 		)
 	}
 

@@ -190,7 +190,15 @@ func (g *ServicoPreparacaoDanfse) calcularExclusoesReducoesBC(nota *models.NFSe)
 	valoresDps := nota.InfNFSe.DPS.InfDPS.Valores
 	total := valoresDps.VDescCondIncond.VDescIncond + nota.InfNFSe.Valores.VISSQN
 	if nota.InfNFSe.IBSCBS != nil {
-		total += nota.InfNFSe.IBSCBS.Valores.VCalcReeRepRes
+		valoresIBS := nota.InfNFSe.IBSCBS.Valores
+		switch {
+		case valoresIBS.VCalcAjusteBCIBSCBS != 0:
+			total += valoresIBS.VCalcAjusteBCIBSCBS
+		case valoresIBS.VCalcAjusteBCLocImoveis != 0:
+			total += valoresIBS.VCalcAjusteBCLocImoveis
+		default:
+			total += valoresIBS.VCalcReeRepRes
+		}
 	}
 	if valoresDps.Trib.TribFed != nil && valoresDps.Trib.TribFed.PisCofins != nil {
 		total += valoresDps.Trib.TribFed.PisCofins.VPis + valoresDps.Trib.TribFed.PisCofins.VCofins
