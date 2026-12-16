@@ -81,6 +81,7 @@ func (r *Renderer) desenharPagina(page *document.Page, doc presentation.Document
 	r.desenharPartes(page, doc, layout)
 	r.desenharServico(page, doc, allocation.descriptionLines, layout)
 	r.desenharTributacoes(page, doc, layout, allocation.shiftCM)
+	r.desenharSimplesNacional(page, doc, layout, allocation.shiftCM)
 	r.desenharTotais(page, doc, layout, allocation.shiftCM)
 	r.desenharInformacoesComplementares(page, doc, layout, allocation.shiftCM, allocation.complementaryLines)
 	r.desenharCanhoto(page, doc)
@@ -241,6 +242,23 @@ func (r *Renderer) desenharTributacaoIBSCBS(page *document.Page, doc presentatio
 	r.desenharCampo(page, colunaX(1), layout.ibsTop+ibsThirdRowOffsetCM+shift, larguraColunas(1, 1)/cmPt, labelAliqCBS, ibs.AliqCBS, false)
 	r.desenharCampo(page, colunaX(2), layout.ibsTop+ibsThirdRowOffsetCM+shift, larguraColunas(2, 1)/cmPt, labelAliqEfetCBS, ibs.AliqEfetCBS, false)
 	r.desenharCampo(page, colunaX(3), layout.ibsTop+ibsThirdRowOffsetCM+shift, larguraColunas(3, 1)/cmPt, labelValorTotalCBS, ibs.ValorTotalCBS, false)
+}
+
+func (r *Renderer) desenharSimplesNacional(page *document.Page, doc presentation.DocumentoDanfse, layout pageLayout, shift float64) {
+	simples := doc.SimplesNacional
+	top := layout.simplesTop + shift
+	if !simples.Visivel {
+		if simples.MensagemSupressao != "" {
+			r.desenharBlocoSuprimido(page, top, simples.MensagemSupressao, simplesSuppressedBlockHeightCM)
+		}
+		return
+	}
+	r.desenharSecao(page, top, labelDadosSimplesNacional)
+	r.desenharCampo(page, colunaX(1), top, larguraColunas(1, 3)/cmPt, labelReceitaBrutaSN, simples.ReceitaBrutaSN, false)
+	r.desenharCampo(page, colunaX(0), top+simplesRowStepCM, larguraColunas(0, 1)/cmPt, labelAliquotaTotalIBSSN, simples.AliquotaIBSSN, false)
+	r.desenharCampo(page, colunaX(1), top+simplesRowStepCM, larguraColunas(1, 1)/cmPt, labelValorApuradoIBSSN, simples.ValorIBSSN, false)
+	r.desenharCampo(page, colunaX(2), top+simplesRowStepCM, larguraColunas(2, 1)/cmPt, labelAliquotaCBSSN, simples.AliquotaCBSSN, false)
+	r.desenharCampo(page, colunaX(3), top+simplesRowStepCM, larguraColunas(3, 1)/cmPt, labelValorApuradoCBSSN, simples.ValorCBSSN, false)
 }
 
 func (r *Renderer) desenharTotais(page *document.Page, doc presentation.DocumentoDanfse, layout pageLayout, shift float64) {

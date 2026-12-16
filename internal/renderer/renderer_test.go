@@ -11,6 +11,8 @@ import (
 	"danfse-service/internal/domain/models"
 	"danfse-service/internal/domain/presentation"
 	"danfse-service/internal/service"
+
+	"github.com/carlos7ags/folio/document"
 )
 
 func TestRenderer_ProducesA4PDF(t *testing.T) {
@@ -394,5 +396,58 @@ func TestRenderer_TextoMunicipioCabecalho(t *testing.T) {
 	want := "Município: Itajaí / SC"
 	if got != want {
 		t.Fatalf("textoMunicipioCabecalho: esperado %q, obteve %q", want, got)
+	}
+}
+
+func TestRenderer_CabecalhoDANFSeV21(t *testing.T) {
+	if labelDANFSeVersao != "DANFSe v2.1" {
+		t.Fatalf("versão do cabeçalho: esperado %q, obteve %q", "DANFSe v2.1", labelDANFSeVersao)
+	}
+}
+
+func TestRenderer_SimplesNacionalVisivelESuprimido(t *testing.T) {
+	r, err := NewRenderer()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	docVisivel := presentation.DocumentoDanfse{
+		SimplesNacional: presentation.DadosSimplesNacional{
+			ReceitaBrutaSN: "R$ 120.000,00",
+			AliquotaIBSSN:  "1,50%",
+			ValorIBSSN:     "R$ 1.800,00",
+			AliquotaCBSSN:  "0,90%",
+			ValorCBSSN:     "R$ 1.080,00",
+			Visivel:        true,
+		},
+	}
+	page := document.NewDocument(document.PageSizeA4).AddPage()
+	r.desenharSimplesNacional(page, docVisivel, montarLayoutPagina(docVisivel), 0)
+	conteudo := string(page.ContentStream().Bytes())
+	for _, esperado := range []string{
+		"SIMPLES NACIONAL",
+		"Receita Bruta no Simples Nacional",
+		"R$ 120.000,00",
+		"Total do IBS no Simples Nacional",
+	} {
+		if !strings.Contains(conteudo, esperado) {
+			t.Fatalf("conteúdo do bloco Simples Nacional não contém %q: %s", esperado, conteudo)
+		}
+	}
+
+	docSuprimido := presentation.DocumentoDanfse{
+		SimplesNacional: presentation.DadosSimplesNacional{
+			Visivel:           false,
+			MensagemSupressao: "DADOS DO SIMPLES NACIONAL SUPRIMIDOS - PRESTADOR/FORNECEDOR NÃO OPTANTE",
+		},
+	}
+	pageSuprimida := document.NewDocument(document.PageSizeA4).AddPage()
+	r.desenharSimplesNacional(pageSuprimida, docSuprimido, montarLayoutPagina(docSuprimido), 0)
+	conteudoSuprimido := string(pageSuprimida.ContentStream().Bytes())
+	if !strings.Contains(conteudoSuprimido, "DADOS DO SIMPLES NACIONAL SUPRIMIDOS") {
+		t.Fatalf("mensagem de supressão do Simples Nacional não foi renderizada: %s", conteudoSuprimido)
+	}
+	if strings.Contains(conteudoSuprimido, "Receita Bruta no Simples Nacional") {
+		t.Fatalf("campos do Simples Nacional não deveriam ser renderizados quando suprimido: %s", conteudoSuprimido)
 	}
 }

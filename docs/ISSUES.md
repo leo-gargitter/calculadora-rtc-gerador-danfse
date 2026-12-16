@@ -23,7 +23,7 @@ os arquivos existentes indicam onde a lógica vive hoje.
 | [#16](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/16) | `ambGer` impresso como Produção/Homologação em vez de Prefeitura/Sistema Nacional | M2 | Corrigido — M2 | `TestMapearAmbienteGerador`, `TestApresentadorDanfse_DadosCabecalho` |
 | [#17](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/17) | Integração Docker/MCP independente (multi-arch, PDF por arquivo/hash) | — | Fora do escopo | Não se aplica |
 | [#18](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/18) | Performance: ~97% do tempo do PDF é recompressão do logo (PNG RGBA) | M6 | Corrigido — M6 | `TestLogoPNGCompativelComPassthrough`, `TestRenderer_LogoEmbutidoSemRecompressao`, `BenchmarkRenderer_Renderizar` |
-| NT 1.03 | `DANFSe v2.1`, bloco Dados do Simples Nacional, renumeração e supressão 2.3.3 | M7 | Planejado | A criar em M7 (renderer/preparador) |
+| NT 1.03 | `DANFSe v2.1`, bloco Dados do Simples Nacional, renumeração e supressão 2.3.3 | M7 | Corrigido — M7 | `TestApresentadorDanfse_DadosSimplesNacionalValores`, `TestApresentadorDanfse_DadosSimplesNacionalGTribSN`, `TestApresentadorDanfse_DadosSimplesNacionalSuprimidoNaoOptante`, `TestServicoPreparacaoDanfseDadosSimplesNacionalValores`, `TestServicoPreparacaoDanfseDadosSimplesNacionalGTribSN`, `TestRenderer_CabecalhoDANFSeV21`, `TestRenderer_SimplesNacionalVisivelESuprimido`, `TestLayout_SimplesNacional` |
 | NT 1.03 | DANFSe Especial (seção 3 + Anexo II) | M8 | Planejado | A criar em M8 (renderer/preparador) |
 | NT 1.02/1.03 | Validação de aderência ao PDF gerado | M9 | Planejado | `scripts/conformidade.sh --gate` e `docs/CONFORMIDADE.md` |
 

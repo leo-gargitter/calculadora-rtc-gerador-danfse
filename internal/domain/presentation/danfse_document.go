@@ -131,6 +131,17 @@ type DadosTributacaoIBSCBS struct {
 	Visivel                  bool
 }
 
+// DadosSimplesNacional contém o bloco Dados do Simples Nacional (NT 008 2.1.11).
+type DadosSimplesNacional struct {
+	ReceitaBrutaSN    string
+	AliquotaIBSSN     string
+	ValorIBSSN        string
+	AliquotaCBSSN     string
+	ValorCBSSN        string
+	Visivel           bool
+	MensagemSupressao string
+}
+
 // DadosTotais contém o bloco dos totais.
 type DadosTotais struct {
 	ValorOperacaoServico string
@@ -178,6 +189,7 @@ type DocumentoDanfse struct {
 		Federal   DadosTributacaoFederal
 		IBSCBS    DadosTributacaoIBSCBS
 	}
+	SimplesNacional           DadosSimplesNacional
 	Totais                    DadosTotais
 	InformacoesComplementares DadosInformacoesComplementares
 	Canhoto                   DadosCanhoto

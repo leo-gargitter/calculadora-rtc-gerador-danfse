@@ -230,3 +230,35 @@ func TestLayout_ComplementaryLineCountDynamic(t *testing.T) {
 		t.Errorf("line counts must remain positive: visible=%d hidden=%d", linesVisible, linesHidden)
 	}
 }
+
+func TestLayout_SimplesNacional(t *testing.T) {
+	docVisivel := presentation.DocumentoDanfse{
+		SimplesNacional: presentation.DadosSimplesNacional{Visivel: true},
+	}
+	layoutVisivel := montarLayoutPagina(docVisivel)
+	if diff := layoutVisivel.simplesTop - layoutVisivel.ibsTop; math.Abs(diff-(simplesTopCM-ibsTopCM)) > 1e-9 {
+		t.Fatalf("simplesTop-ibsTop = %.2f, want %.2f", diff, simplesTopCM-ibsTopCM)
+	}
+	if diff := layoutVisivel.totalsTop - layoutVisivel.simplesTop; math.Abs(diff-simplesBlockHeightCM) > 1e-9 {
+		t.Fatalf("totalsTop-simplesTop = %.2f, want %.2f", diff, simplesBlockHeightCM)
+	}
+	gap := layoutVisivel.complementaryTop - layoutVisivel.totalsTop
+	if math.Abs(gap-(complementaryTopCM-totalsTopCM)) > 1e-9 {
+		t.Fatalf("gap totais/complementares = %.2f, want %.2f", gap, complementaryTopCM-totalsTopCM)
+	}
+
+	docSuprimido := presentation.DocumentoDanfse{
+		SimplesNacional: presentation.DadosSimplesNacional{
+			Visivel:           false,
+			MensagemSupressao: "DADOS DO SIMPLES NACIONAL SUPRIMIDOS - PRESTADOR/FORNECEDOR NÃO OPTANTE",
+		},
+	}
+	layoutSuprimido := montarLayoutPagina(docSuprimido)
+	if diff := layoutSuprimido.totalsTop - layoutSuprimido.simplesTop; math.Abs(diff-simplesSuppressedBlockHeightCM) > 1e-9 {
+		t.Fatalf("altura do bloco de supressão = %.2f, want %.2f", diff, simplesSuppressedBlockHeightCM)
+	}
+	if layoutSuprimido.complementaryTop >= layoutVisivel.complementaryTop {
+		t.Fatalf("supressão do Simples deveria liberar espaço: visível=%.2f suprimido=%.2f",
+			layoutVisivel.complementaryTop, layoutSuprimido.complementaryTop)
+	}
+}

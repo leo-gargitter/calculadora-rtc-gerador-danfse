@@ -402,6 +402,11 @@ type ValoresIBSCBSResp struct {
 	VCalcReeRepRes          float64    `xml:"vCalcReeRepRes"`
 	VCalcAjusteBCIBSCBS     float64    `xml:"vCalcAjusteBCIBSCBS"`
 	VCalcAjusteBCLocImoveis float64    `xml:"vCalcAjusteBCLocImoveis"`
+	VReceitaBrutaSN         float64    `xml:"vReceitaBrutaSN"`
+	PIBSSN                  float64    `xml:"pIBSSN"`
+	VIBSSN                  float64    `xml:"vIBSSN"`
+	PCBSSN                  float64    `xml:"pCBSSN"`
+	VCBSSN                  float64    `xml:"vCBSSN"`
 	UF                      AliqIBSUF  `xml:"uf"`
 	Mun                     AliqIBSMun `xml:"mun"`
 	Fed                     AliqCBS    `xml:"fed"`
@@ -426,9 +431,17 @@ type AliqCBS struct {
 }
 
 type TotCIBS struct {
-	GIBS   GIBSTot `xml:"gIBS"`
-	GCBS   GCBSTot `xml:"gCBS"`
-	VTotNF float64 `xml:"vTotNF"`
+	GIBS    GIBSTot `xml:"gIBS"`
+	GCBS    GCBSTot `xml:"gCBS"`
+	GTribSN GTribSN `xml:"gTribSN"`
+	VTotNF  float64 `xml:"vTotNF"`
+}
+
+type GTribSN struct {
+	PIBSSN float64 `xml:"pIBSSN"`
+	VIBSSN float64 `xml:"vIBSSN"`
+	PCBSSN float64 `xml:"pCBSSN"`
+	VCBSSN float64 `xml:"vCBSSN"`
 }
 
 type GIBSTot struct {

@@ -40,6 +40,9 @@ func (p *ServicoApresentacaoDanfse) Apresentar(nota models.NFSe) presentation.Do
 	documento.Tributacoes.Federal = p.montarTributacaoFederal(nota)
 	documento.Tributacoes.IBSCBS = p.montarTributacaoIBSCBS(nota)
 
+	// ---- Simples Nacional ----
+	documento.SimplesNacional = p.montarDadosSimplesNacional(nota)
+
 	// ---- Totais ----
 	documento.Totais = p.montarTotais(nota)
 
@@ -576,6 +579,52 @@ func (p *ServicoApresentacaoDanfse) montarTributacaoIBSCBS(nota models.NFSe) pre
 	}
 
 	return dadosTributacaoIBSCBS
+}
+
+func (p *ServicoApresentacaoDanfse) montarDadosSimplesNacional(nota models.NFSe) presentation.DadosSimplesNacional {
+	dps := nota.InfNFSe.DPS.InfDPS
+	opSimpNac := 0
+	if dps.Prest != nil {
+		opSimpNac = dps.Prest.RegTrib.OpSimpNac
+	}
+	if opSimpNac == 1 {
+		return presentation.DadosSimplesNacional{
+			Visivel:           false,
+			MensagemSupressao: "DADOS DO SIMPLES NACIONAL SUPRIMIDOS - PRESTADOR/FORNECEDOR NÃO OPTANTE",
+		}
+	}
+
+	valores := models.ValoresIBSCBSResp{}
+	aliquotas := models.GTribSN{}
+	if nota.InfNFSe.IBSCBS != nil {
+		valores = nota.InfNFSe.IBSCBS.Valores
+		aliquotas = nota.InfNFSe.IBSCBS.TotCIBS.GTribSN
+	}
+	pIBSSN := aliquotas.PIBSSN
+	if pIBSSN == 0 {
+		pIBSSN = valores.PIBSSN
+	}
+	vIBSSN := aliquotas.VIBSSN
+	if vIBSSN == 0 {
+		vIBSSN = valores.VIBSSN
+	}
+	pCBSSN := aliquotas.PCBSSN
+	if pCBSSN == 0 {
+		pCBSSN = valores.PCBSSN
+	}
+	vCBSSN := aliquotas.VCBSSN
+	if vCBSSN == 0 {
+		vCBSSN = valores.VCBSSN
+	}
+
+	return presentation.DadosSimplesNacional{
+		ReceitaBrutaSN: presentation.FormatarValorMonetarioOuTraco(valores.VReceitaBrutaSN),
+		AliquotaIBSSN:  presentation.FormatarPercentualOuTraco(pIBSSN),
+		ValorIBSSN:     presentation.FormatarValorMonetarioOuTraco(vIBSSN),
+		AliquotaCBSSN:  presentation.FormatarPercentualOuTraco(pCBSSN),
+		ValorCBSSN:     presentation.FormatarValorMonetarioOuTraco(vCBSSN),
+		Visivel:        true,
+	}
 }
 
 func (p *ServicoApresentacaoDanfse) montarTotais(nota models.NFSe) presentation.DadosTotais {
