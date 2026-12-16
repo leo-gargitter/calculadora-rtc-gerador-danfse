@@ -181,7 +181,7 @@ func (g *ServicoPreparacaoDanfse) resolverMunicipio(codigo string) (nome, uf str
 
 func (g *ServicoPreparacaoDanfse) calcularExclusoesReducoesBC(nota *models.NFSe) {
 	valoresDps := nota.InfNFSe.DPS.InfDPS.Valores
-	total := valoresDps.VDescCondIncond.VDescIncond + nota.InfNFSe.Valores.VISSQN + nota.InfNFSe.Valores.VCalcDR
+	total := valoresDps.VDescCondIncond.VDescIncond + nota.InfNFSe.Valores.VISSQN
 	if nota.InfNFSe.IBSCBS != nil {
 		total += nota.InfNFSe.IBSCBS.Valores.VCalcReeRepRes
 	}
@@ -250,6 +250,10 @@ func montarTextoCompl(nota *models.NFSe) string {
 			itemPedParts = append(itemPedParts, v)
 		}
 	}
+	xOutInf := strings.TrimSpace(nota.InfNFSe.XOutInf)
+	if xOutInf == "" {
+		xOutInf = strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.InfoCompl.XOutInf)
+	}
 	gruposCampos := [][]campo{
 		{{"Inf. Cont.:", strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.InfoCompl.XInfComp)}},
 		{{"NFS-e Subst.:", strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Subst.ChSubstda)}},
@@ -257,7 +261,7 @@ func montarTextoCompl(nota *models.NFSe) string {
 		{{"Cod. Obra:", strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.Obra.CObra)}, {"Insc. Imob.:", inscImob}},
 		{{"Cod. Evt.:", strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.AtvEvento.IdAtvEvt)}},
 		{{"Doc. Tec.:", strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.InfoCompl.IdDocTec)}},
-		{{"Núm. Ped.:", strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.InfoCompl.XPed)}, {"Item Ped.:", strings.Join(itemPedParts, ", ")}, {"Inf. A. T. Mun.:", strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.InfoCompl.XOutInf)}},
+		{{"Núm. Ped.:", strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.InfoCompl.XPed)}, {"Item Ped.:", strings.Join(itemPedParts, ", ")}, {"Inf. A. T. Mun.:", xOutInf}},
 	}
 	var partes []string
 	for _, grupo := range gruposCampos {

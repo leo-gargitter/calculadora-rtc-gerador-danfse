@@ -206,8 +206,9 @@ func TestLayout_YInfoComplAndYCanhoto(t *testing.T) {
 	if yComplTributosCM != 27.65 {
 		t.Errorf("yComplTributosCM = %v, want 27.65", yComplTributosCM)
 	}
-	if complementaryLineStepCM <= 0 {
-		t.Errorf("complementaryLineStepCM = %v, want positive step", complementaryLineStepCM)
+	expectedStep := (7.0 * 1.2) / cmPt
+	if math.Abs(complementaryLineStepCM-expectedStep) > 1e-9 {
+		t.Errorf("complementaryLineStepCM = %v, want %v (7 pt)", complementaryLineStepCM, expectedStep)
 	}
 }
 

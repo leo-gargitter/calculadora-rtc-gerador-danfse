@@ -30,6 +30,7 @@ type InfNFSe struct {
 	XPaisIncid     string   `xml:"xPaisIncid"`
 	XTribNac       string   `xml:"xTribNac"`
 	XTribMun       string   `xml:"xTribMun"`
+	XOutInf        string   `xml:"xOutInf"`
 	XLocPrestacao  string   `xml:"xLocPrestacao"`
 	CPaisPrestacao string   `xml:"cPaisPrestacao"`
 	DPS            DPS      `xml:"DPS"`

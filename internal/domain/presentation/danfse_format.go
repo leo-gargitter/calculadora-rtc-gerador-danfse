@@ -36,9 +36,9 @@ var (
 
 	mapaTipoBeneficioMunicipal = map[int]string{
 		1: "Isenção",
-		2: "Redução da BC em 'ppBM' %'",
-		3: "Redução da BC em R$ 'vInfoBM'",
-		4: "Alíquota Diferenciada de 'aliqDifBM' %",
+		2: "Redução da BC em percentual",
+		3: "Redução da BC em valor",
+		4: "Alíquota diferenciada",
 	}
 
 	mapaTipoRetencaoISSQN = map[int]string{
@@ -83,6 +83,7 @@ var (
 	mapaRegimeApuracaoSN = map[int]string{
 		1: "1 - Regime de apuração dos tributos federais e municipal pelo SN",
 		2: "2 - Regime de apuração dos tributos federais pelo SN e ISSQN por fora do SN",
+		3: "3 - Regime de apuração dos tributos federais e municipal por fora do SN",
 	}
 
 	mapaTipoEmitente = map[int]string{

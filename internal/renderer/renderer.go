@@ -73,7 +73,7 @@ func (r *Renderer) desenharPagina(page *document.Page, doc presentation.Document
 	}
 	descLines := r.medirLinhas(desc, bodyRight()-bodyLeft()-3, valueSizePt)
 	content := r.selecionarConteudoComplementar(doc)
-	contentLines := r.medirLinhas(content, bodyRight()-bodyLeft()-3, 6.5)
+	contentLines := r.medirLinhas(content, bodyRight()-bodyLeft()-3, complementaryFontSizePt)
 	allocation := calcularAlocacaoTexto(layout, doc, descLines, contentLines)
 
 	r.desenharCabecalho(page, doc)
@@ -301,8 +301,8 @@ func (r *Renderer) desenharInformacoesComplementares(page *document.Page, doc pr
 	r.desenharTituloSecao(page, layout.complementaryTop+shift, labelInformacoesComplementares, complementarySectionHeightCM, false)
 	contentTop := layout.complementaryTop + complementaryContentOffsetCM + shift
 	content := r.selecionarConteudoComplementar(doc)
-	content = r.ajustarInformacoesComplementares(content, doc.InformacoesComplementares.LinhaTributos, bodyRight()-bodyLeft()-3, 6.5, lines)
-	r.desenharMultiplasLinhas(page, bodyLeft(), contentTop, bodyRight()-bodyLeft(), float64(lines)*complementaryLineStepCM*cmPt, "", content, 6.5)
+	content = r.ajustarInformacoesComplementares(content, doc.InformacoesComplementares.LinhaTributos, bodyRight()-bodyLeft()-3, complementaryFontSizePt, lines)
+	r.desenharMultiplasLinhas(page, bodyLeft(), contentTop, bodyRight()-bodyLeft(), float64(lines)*complementaryLineStepCM*cmPt, "", content, complementaryFontSizePt)
 }
 
 func (r *Renderer) desenharCanhoto(page *document.Page, doc presentation.DocumentoDanfse) {
