@@ -13,7 +13,8 @@ do upstream (exceto a #17, que é de MCP) e implementar a NT 008 **v1.03** (02/1
 - Não mudar contrato HTTP (`POST /api/danfse`, params, JSON de erro) nem o Dockerfile.
 - `docs/` ganha a NT v1.03 (`nt-008-se-cgnfse-danfse-v1-03.pdf`, público) para as regras citadas.
 - A validação de aderência é feita pelo `danfse-conformidade` (repo nosso) sobre o PDF gerado,
-  nos perfis `--nt 1.02` e `--nt 1.03`.
+  nos perfis `--nt 1.02` e `--nt 1.03`: `scripts/conformidade.sh` (informativo) e
+  `scripts/conformidade.sh --gate` (gate no M9). Baseline em `docs/CONFORMIDADE.md`.
 
 ## Marcos
 
