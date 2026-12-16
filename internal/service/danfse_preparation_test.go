@@ -242,9 +242,56 @@ func TestServicoPreparacaoDanfseVExclusoesReducoesBC(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// VExclusoesReducoesBC = vDescIncond + vISSQN + vCalcDR = 10 + 5 + 3 = 18
-	if nota.VExclusoesReducoesBC != 18.0 {
-		t.Fatalf("VExclusoesReducoesBC: esperado 18.0, obtido %f", nota.VExclusoesReducoesBC)
+	// VExclusoesReducoesBC = vDescIncond + vISSQN = 10 + 5 = 15 (vCalcDR não entra)
+	if nota.VExclusoesReducoesBC != 15.0 {
+		t.Fatalf("VExclusoesReducoesBC: esperado 15.0, obtido %f", nota.VExclusoesReducoesBC)
+	}
+}
+
+func TestServicoPreparacaoDanfseXOutInfEmInfNFSe(t *testing.T) {
+	xmlData := []byte(`<NFSe versao="1.00">
+		<infNFSe Id="NFS789" dhProc="2026-07-14T10:00:00-03:00">
+			<nNFSe>3</nNFSe>
+			<ambGer>1</ambGer>
+			<xOutInf>TEXTO FICTICIO DA ADMINISTRACAO TRIBUTARIA MUNICIPAL</xOutInf>
+			<DPS>
+				<infDPS>
+					<nDPS>3</nDPS>
+					<serie>1</serie>
+					<dhEmi>2026-07-14T10:00:00-03:00</dhEmi>
+					<dCompet>2026-07-14</dCompet>
+					<tpEmit>1</tpEmit>
+					<tpAmb>1</tpAmb>
+					<prest><regTrib><opSimpNac>1</opSimpNac></regTrib></prest>
+					<serv>
+						<cServ><cTribNac>010101</cTribNac><xDescServ>Servico</xDescServ></cServ>
+					</serv>
+					<valores>
+						<vServPrest><vServ>100</vServ></vServPrest>
+						<trib><tribMun><tribISSQN>1</tribISSQN></tribMun></trib>
+					</valores>
+				</infDPS>
+			</DPS>
+			<emit>
+				<CNPJ>12345678000195</CNPJ>
+				<xNome>Prestador</xNome>
+				<enderNac><cMun>3550308</cMun><CEP>01001000</CEP></enderNac>
+			</emit>
+			<valores><vLiq>100</vLiq></valores>
+		</infNFSe>
+	</NFSe>`)
+
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), xmlData, enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if !strings.Contains(nota.TextoComplOriginal, "Inf. A. T. Mun.: TEXTO FICTICIO DA ADMINISTRACAO TRIBUTARIA MUNICIPAL") {
+		t.Fatalf("TextoComplOriginal deveria conter xOutInf de NFSe/infNFSe, obteve: %q", nota.TextoComplOriginal)
+	}
+	if !strings.Contains(nota.ExibicaoCompl, "Inf. A. T. Mun.: TEXTO FICTICIO DA ADMINISTRACAO TRIBUTARIA MUNICIPAL") {
+		t.Fatalf("ExibicaoCompl deveria conter xOutInf de NFSe/infNFSe, obteve: %q", nota.ExibicaoCompl)
 	}
 }
 

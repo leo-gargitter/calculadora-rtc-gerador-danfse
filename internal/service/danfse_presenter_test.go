@@ -880,6 +880,66 @@ func TestApresentadorDanfse_CamposPercentualZero(t *testing.T) {
 	}
 }
 
+func TestApresentadorDanfse_TotalDeducoesComPDREVCalcDR(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			Valores: models.Valores{
+				VCalcDR: 100.00,
+				VBC:     900.00,
+				VISSQN:  45.00,
+				VLiq:    1000.00,
+			},
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Valores: models.ValoresDPS{
+						Trib: models.Trib{
+							TribMun: &models.TribMun{
+								TribISSQN:  1,
+								TpRetISSQN: 1,
+							},
+						},
+						VServPrest: models.VServPrest{VServ: 1000.00},
+						VDedRed:    models.VDedRed{PDR: 10.00},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	if documento.Tributacoes.Municipal.TotalDeducoes != "R$ 100,00" {
+		t.Fatalf("TotalDeducoes com pDR/vCalcDR: esperado %q, obteve %q", "R$ 100,00", documento.Tributacoes.Municipal.TotalDeducoes)
+	}
+}
+
+func TestApresentadorDanfse_TotalDeducoesSomaReembolso(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			Valores: models.Valores{VCalcDR: 80.00},
+			IBSCBS: &models.IBSCBS{
+				Valores: models.ValoresIBSCBSResp{VCalcReeRepRes: 20.00},
+			},
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Valores: models.ValoresDPS{
+						Trib: models.Trib{
+							TribMun: &models.TribMun{TribISSQN: 1, TpRetISSQN: 1},
+						},
+						VDedRed: models.VDedRed{VDR: 30.00},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	if documento.Tributacoes.Municipal.TotalDeducoes != "R$ 130,00" {
+		t.Fatalf("TotalDeducoes com vDR+vCalcDR+vCalcReeRepRes: esperado %q, obteve %q", "R$ 130,00", documento.Tributacoes.Municipal.TotalDeducoes)
+	}
+}
+
 func TestApresentadorDanfse_CamposMonetariosNaoZero(t *testing.T) {
 	p := NovoServicoApresentacaoDanfse()
 	nota := models.NFSe{

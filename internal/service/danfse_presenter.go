@@ -294,6 +294,8 @@ func (p *ServicoApresentacaoDanfse) montarTributacaoMunicipal(nota models.NFSe) 
 		calculoBM = dadosTribMun.BM.VRedBCBM
 	}
 
+	totalDeducoes := calcularTotalDeducoes(nota)
+
 	// Check if optional BM fields should be shown
 	regEsp := 0
 	if dps.Prest != nil {
@@ -301,7 +303,8 @@ func (p *ServicoApresentacaoDanfse) montarTributacaoMunicipal(nota models.NFSe) 
 	}
 	exibirOpcionais := nota.InfNFSe.Valores.TpBM > 0 ||
 		nota.InfNFSe.Valores.VCalcBM > 0 ||
-		dps.Valores.VDedRed.VDR > 0 ||
+		totalDeducoes > 0 ||
+		dps.Valores.VDedRed.PDR > 0 ||
 		dps.Valores.VDescCondIncond.VDescIncond > 0
 
 	retorno := presentation.DadosTributacaoMunicipal{
@@ -313,7 +316,7 @@ func (p *ServicoApresentacaoDanfse) montarTributacaoMunicipal(nota models.NFSe) 
 		NProcessoSusp:        presentation.TracoSeVazio(dadosTribMun.ExigSusp.NProcesso),
 		BeneficioMunicipal:   presentation.MapearTipoBeneficioMunicipal(nota.InfNFSe.Valores.TpBM),
 		CalculoBM:            presentation.FormatarValorMonetarioOuTraco(calculoBM),
-		TotalDeducoes:        presentation.FormatarValorMonetarioOuTraco(dps.Valores.VDedRed.VDR),
+		TotalDeducoes:        presentation.FormatarValorMonetarioOuTraco(totalDeducoes),
 		DescontoIncond:       presentation.FormatarValorMonetarioOuTraco(dps.Valores.VDescCondIncond.VDescIncond),
 		BCISSQN:              presentation.FormatarValorMonetarioOuTraco(nota.InfNFSe.Valores.VBC),
 		AliqAplic:            presentation.FormatarNumeroPercentualOuTraco(ptrFloat(nota.InfNFSe.Valores.PAliqAplic)),
@@ -352,11 +355,22 @@ func temDadosTributacaoMunicipal(nota models.NFSe, trib *models.TribMun, regEsp 
 		nota.InfNFSe.Valores.TpBM != 0 ||
 		calculoBM != 0 ||
 		nota.InfNFSe.DPS.InfDPS.Valores.VDedRed.VDR != 0 ||
+		nota.InfNFSe.DPS.InfDPS.Valores.VDedRed.PDR != 0 ||
+		nota.InfNFSe.Valores.VCalcDR != 0 ||
+		(nota.InfNFSe.IBSCBS != nil && nota.InfNFSe.IBSCBS.Valores.VCalcReeRepRes != 0) ||
 		nota.InfNFSe.DPS.InfDPS.Valores.VDescCondIncond.VDescIncond != 0 ||
 		nota.InfNFSe.Valores.VBC != 0 ||
 		nota.InfNFSe.Valores.PAliqAplic != nil ||
 		trib.TpRetISSQN != 0 ||
 		nota.InfNFSe.Valores.VISSQN != 0
+}
+
+func calcularTotalDeducoes(nota models.NFSe) float64 {
+	total := nota.InfNFSe.DPS.InfDPS.Valores.VDedRed.VDR + nota.InfNFSe.Valores.VCalcDR
+	if nota.InfNFSe.IBSCBS != nil {
+		total += nota.InfNFSe.IBSCBS.Valores.VCalcReeRepRes
+	}
+	return total
 }
 
 func (p *ServicoApresentacaoDanfse) montarTributacaoFederal(nota models.NFSe) presentation.DadosTributacaoFederal {

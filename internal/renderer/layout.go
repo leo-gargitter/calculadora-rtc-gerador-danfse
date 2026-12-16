@@ -123,9 +123,12 @@ func limiteInferiorBlocoCM(visivelCanhoto bool) float64 {
 // Altura do bloco suprimido de parte (cm) — bloco compacto de uma linha.
 const suppressedPartyBlockHeightCM = 0.40
 
-// Passo de linha para o bloco de informações complementares: fonte de 6,5 pt × 1,2
+// Tamanho da fonte do bloco de informações complementares (7 pt, NT 008 2.4.4).
+const complementaryFontSizePt = 7.0
+
+// Passo de linha para o bloco de informações complementares: fonte de 7 pt × 1,2
 // de espaçamento entre linhas, convertido para centímetros.
-const complementaryLineStepCM = (6.5 * 1.2) / cmPt
+const complementaryLineStepCM = (complementaryFontSizePt * 1.2) / cmPt
 
 // --- Auxiliares de conversão ---
 
