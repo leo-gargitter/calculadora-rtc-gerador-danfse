@@ -2,6 +2,38 @@
 
 Serviço HTTP em Go para gerar o DANFSe em PDF a partir do XML de uma NFS-e.
 
+## Fork
+
+Este repositório é um fork de
+[`ReceitaFederal/calculadora-rtc-gerador-danfse`](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse)
+(release 1.0.0, commit `8d79e6b`, Go 1.27, licença MIT), mantido em
+[`leo-gargitter/calculadora-rtc-gerador-danfse`](https://github.com/leo-gargitter/calculadora-rtc-gerador-danfse).
+
+O objetivo do fork é corrigir as issues abertas do upstream (exceto a #17, de MCP) e
+implementar a NT 008 v1.03 (02/12/2026):
+
+- **Issues tratadas:** #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15,
+  #16 e #18. A #17 (MCP) está fora do escopo.
+- **Normas:** NT 008 v1.02 e v1.03 em [`docs/`](docs/), incluindo o PDF
+  [`docs/nt-008-se-cgnfse-danfse-v1-03.pdf`](docs/nt-008-se-cgnfse-danfse-v1-03.pdf).
+- **Acompanhamento:** [`docs/ISSUES.md`](docs/ISSUES.md) mapeia issue → status → teste,
+  [`PLANO.md`](PLANO.md) descreve os marcos e [`NEXT.md`](NEXT.md) o andamento.
+- **Conformidade:** [`docs/CONFORMIDADE.md`](docs/CONFORMIDADE.md) traz o baseline e
+  [`scripts/conformidade.sh`](scripts/conformidade.sh) valida o PDF gerado com o
+  `danfse-conformidade` nos perfis `--nt 1.02` e `--nt 1.03`.
+
+### Como rodar
+
+```bash
+go run ./cmd/danfse                         # servidor HTTP em :8080
+go build ./...                              # compila todos os pacotes
+go vet ./...                                # análise estática
+go test -count=1 ./...                      # testes
+scripts/conformidade.sh                     # validação informativa (NT 1.02/1.03)
+```
+
+As seções abaixo detalham configuração, endpoints, build, Docker e testes.
+
 ## Pré-requisitos
 
 - Go 1.27+
