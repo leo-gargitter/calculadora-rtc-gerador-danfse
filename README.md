@@ -1,6 +1,49 @@
-# DANFSe Service
+# DANFSe Service — fork `leo-gargitter/calculadora-rtc-gerador-danfse`
 
 Serviço HTTP em Go para gerar o DANFSe em PDF a partir do XML de uma NFS-e.
+
+Este repositório é um **fork** de
+[`ReceitaFederal/calculadora-rtc-gerador-danfse`](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse)
+(release 1.0.0, commit `8d79e6b`, licença MIT) mantido em
+[`leo-gargitter/calculadora-rtc-gerador-danfse`](https://github.com/leo-gargitter/calculadora-rtc-gerador-danfse).
+O objetivo do fork é corrigir as issues abertas do upstream (exceto a #17, fora do escopo) e
+implementar a NT 008 **v1.03** (02/12/2026), sem alterar o contrato HTTP (`POST /api/danfse`,
+parâmetros, JSON de erro) nem o `Dockerfile`.
+
+## Fork: issues tratadas e marcos
+
+O plano completo está em [`PLANO.md`](PLANO.md), o andamento em [`NEXT.md`](NEXT.md), e o mapa
+issue → status → teste em [`docs/ISSUES.md`](docs/ISSUES.md).
+
+| marco | escopo |
+|---|---|
+| M1 | infra do fork: README, `docs/ISSUES.md`, NT 1.03 em `docs/`, CI (gofmt/vet/test/build) |
+| M2 | #4 cabeçalho, #16 `ambGer`, #5 `mapaCStat` 101, #6 `&amp;` em CDATA |
+| M3 | #15 `tpBM`, #12 `regApTribSN=3`, #10 `pDR`/`vCalcDR`, #7 `vCalcDR` fora das exclusões IBS/CBS, #13 `xOutInf` + 7 pt |
+| M4 | #8 prestador de `DPS/infDPS/prest`, #9 tomador exterior (`endExt`/NIF), #14 localidades com apóstrofo |
+| M5 | #3 totais do Simples (`pTotTribSN`), #11 leiaute da NT 009 |
+| M6 | #18 performance do logo |
+| M7 | NT 1.03: cabeçalho `DANFSe v2.1`, bloco Dados do Simples Nacional, renumeração e supressão 2.3.3 |
+| M8 | NT 1.03: DANFSe Especial (seção 3 + Anexo II) |
+| M9 | validação com `danfse-conformidade` nas NTs 1.02 e 1.03, CHANGELOG e release v1.1.0 |
+
+A NT 008 v1.03 está em [`docs/nt-008-se-cgnfse-danfse-v1-03.pdf`](docs/nt-008-se-cgnfse-danfse-v1-03.pdf)
+(e a v1.02 em `docs/nt-008-se-cgnfse-danfse-20260714-v1-02.pdf`). A validação de aderência com o
+`danfse-conformidade` está descrita em [`docs/CONFORMIDADE.md`](docs/CONFORMIDADE.md).
+
+## Como rodar
+
+```bash
+go run ./cmd/danfse                 # servidor em http://localhost:8080
+go test -count=1 ./...              # testes
+gofmt -l . && go vet ./... && go build ./...
+scripts/conformidade.sh             # valida PDF contra a NT 1.02/1.03 (informativo)
+scripts/conformidade.sh --gate      # gate de conformidade (usado no M9)
+```
+
+O `scripts/conformidade.sh` exige o repo `danfse-conformidade` em `~/repos/danfse-conformidade`
+(ou `CONFORMIDADE_DIR`/`CONFORMIDADE_BIN`). Detalhes de configuração, Docker, endpoint, logs e
+tracing estão nas seções abaixo.
 
 ## Pré-requisitos
 

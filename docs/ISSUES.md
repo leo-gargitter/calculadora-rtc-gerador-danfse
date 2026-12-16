@@ -1,0 +1,37 @@
+# Issues do upstream e cobertura no fork
+
+Fork de `ReceitaFederal/calculadora-rtc-gerador-danfse` (release 1.0.0). Cada issue abaixo tem um
+marco no [`PLANO.md`](../PLANO.md) e deve ganhar um teste que reproduz o problema **antes** da
+correção (falha) e passa **depois**. A coluna **Teste** aponta o teste de reprodução/correção;
+os arquivos existentes indicam onde a lógica vive hoje.
+
+| Issue | Resumo | Marco | Status | Teste |
+|---|---|---|---|---|
+| [#3](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/3) | `pTotTribSN` ignorado; totais do Simples Nacional saem zero | M5 | Aberto — planejado | A criar em M5 (`internal/service/danfse_tax_totals_test.go`) |
+| [#4](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/4) | Cabeçalho: formato do município e descrição do ambiente divergem da NT 008/leiaute | M2 | Aberto — planejado | A criar em M2 (`internal/service/danfse_presenter_test.go`) |
+| [#5](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/5) | `mapaCStat` traduz 101 como cancelada; no leiaute 101 é substituição válida | M2 | Aberto — planejado | A criar em M2 (`internal/domain/presentation/danfse_format_test.go`) |
+| [#6](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/6) | Sanitização de `&` altera texto válido em CDATA do DANFSe | M2 | Aberto — planejado | A criar em M2 (`internal/service/danfse_preparation_test.go`) |
+| [#7](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/7) | Exclusões da base de IBS/CBS incluem indevidamente `vCalcDR` | M3 | Aberto — planejado | A criar em M3 (`internal/service/danfse_presenter_test.go`) |
+| [#8](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/8) | Prestador usa dados do emitente quando `tpEmit` é 2 ou 3 (`DPS/infDPS/prest`) | M4 | Aberto — planejado | A criar em M4 (`internal/service/danfse_presenter_test.go`) |
+| [#9](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/9) | Tomador exterior: cidade/CEP de `endExt` não impressos; NIF recebe máscara CPF/CNPJ | M4 | Aberto — planejado | A criar em M4 (`internal/service/danfse_presenter_test.go`) |
+| [#10](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/10) | Total Deduções/Reduções sem valor quando dedução informada por `pDR` (`vCalcDR`) | M3 | Aberto — planejado | A criar em M3 (`internal/service/danfse_presenter_test.go`) |
+| [#11](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/11) | Leiaute NT 009: Finalidade, CST/cClassTrib, Total Deduções/Reduções, Exclusões IBS/CBS | M5 | Aberto — planejado | A criar em M5 (`internal/service/danfse_presenter_test.go`) |
+| [#12](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/12) | `regApTribSN=3` sai com traço | M3 | Aberto — planejado | A criar em M3 (`internal/domain/presentation/danfse_format_test.go`) |
+| [#13](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/13) | `xOutInf` lido de caminho inexistente (`NFSe/infNFSe`) e impresso em 6,5 pt | M3 | Aberto — planejado | A criar em M3 (`internal/service/danfse_presenter_test.go`) |
+| [#14](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/14) | Catálogo de localidades sem os 47 municípios com apóstrofo | M4 | Aberto — planejado | A criar em M4 (`internal/domain/localidade/localidades_test.go`) |
+| [#15](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/15) | Benefício Municipal imprime marcadores do leiaute em vez da descrição de `tpBM` | M3 | Aberto — planejado | A criar em M3 (`internal/domain/presentation/danfse_format_test.go`) |
+| [#16](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/16) | `ambGer` impresso como Produção/Homologação em vez de Prefeitura/Sistema Nacional | M2 | Aberto — planejado | A criar em M2 (`internal/domain/presentation/danfse_format_test.go`) |
+| [#17](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/17) | Integração Docker/MCP independente (multi-arch, PDF por arquivo/hash) | — | Fora do escopo | Não se aplica |
+| [#18](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/18) | Performance: ~97% do tempo do PDF é recompressão do logo (PNG RGBA) | M6 | Aberto — planejado | A criar em M6 (benchmark/medição antes e depois) |
+| NT 1.03 | `DANFSe v2.1`, bloco Dados do Simples Nacional, renumeração e supressão 2.3.3 | M7 | Planejado | A criar em M7 (renderer/preparador) |
+| NT 1.03 | DANFSe Especial (seção 3 + Anexo II) | M8 | Planejado | A criar em M8 (renderer/preparador) |
+| NT 1.02/1.03 | Validação de aderência ao PDF gerado | M9 | Planejado | `scripts/conformidade.sh --gate` e `docs/CONFORMIDADE.md` |
+
+## Como cada issue é fechada
+
+1. Escrever o teste de reprodução (deve falhar no código atual) no arquivo indicado.
+2. Implementar a correção sem mudar o contrato HTTP (`POST /api/danfse`, parâmetros, JSON de erro)
+   nem o `Dockerfile`.
+3. Garantir `go build ./...`, `go vet ./...`, `go test -count=1 ./...` e `gofmt -l .` vazio.
+4. Atualizar o status nesta tabela e a coluna **Teste** com o nome do teste real, e marcar o marco
+   correspondente no [`NEXT.md`](../NEXT.md).
