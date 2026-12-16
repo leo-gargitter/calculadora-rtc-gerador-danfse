@@ -22,10 +22,28 @@ os arquivos existentes indicam onde a lógica vive hoje.
 | [#15](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/15) | Benefício Municipal imprime marcadores do leiaute em vez da descrição de `tpBM` | M3 | Corrigido — M3 | `TestMapearTipoBeneficioMunicipal` |
 | [#16](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/16) | `ambGer` impresso como Produção/Homologação em vez de Prefeitura/Sistema Nacional | M2 | Corrigido — M2 | `TestMapearAmbienteGerador`, `TestApresentadorDanfse_DadosCabecalho` |
 | [#17](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/17) | Integração Docker/MCP independente (multi-arch, PDF por arquivo/hash) | — | Fora do escopo | Não se aplica |
-| [#18](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/18) | Performance: ~97% do tempo do PDF é recompressão do logo (PNG RGBA) | M6 | Aberto — planejado | A criar em M6 (benchmark/medição antes e depois) |
+| [#18](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse/issues/18) | Performance: ~97% do tempo do PDF é recompressão do logo (PNG RGBA) | M6 | Corrigido — M6 | `TestLogoPNGCompativelComPassthrough`, `TestRenderer_LogoEmbutidoSemRecompressao`, `BenchmarkRenderer_Renderizar` |
 | NT 1.03 | `DANFSe v2.1`, bloco Dados do Simples Nacional, renumeração e supressão 2.3.3 | M7 | Planejado | A criar em M7 (renderer/preparador) |
 | NT 1.03 | DANFSe Especial (seção 3 + Anexo II) | M8 | Planejado | A criar em M8 (renderer/preparador) |
 | NT 1.02/1.03 | Validação de aderência ao PDF gerado | M9 | Planejado | `scripts/conformidade.sh --gate` e `docs/CONFORMIDADE.md` |
+
+## Medição de performance — M6 (#18)
+
+O logo original era PNG RGBA (colorType 6, 99.427 bytes), o que obrigava o folio v0.10.1 a
+decodificar e recomprimir os pixels a cada PDF. O logo foi convertido para PNG RGB de 8 bits
+(colorType 2, 68.075 bytes), compondo o canal alfa sobre o mesmo cinza do cabeçalho
+(`grayHeaderRGB` = `#F2F2F2`), sem alterar a aparência impressa. Com o folio v0.11.0, o PNG
+elegível é embutido por passthrough do IDAT (`/Predictor 15`), sem recompressão e sem `/SMask`.
+
+Benchmark `BenchmarkRenderer_Renderizar` (Go 1.27, linux/arm64; `-benchtime=2s -count=3`,
+mediana das 3 execuções, código antes = `9a1a446` com logo RGBA/folio v0.10.1):
+
+| versão | tempo/op | memória/op | alocações/op |
+|---|---|---|---|
+| antes | 380,85 ms | 7,63 MB | 5015 |
+| depois | 1,72 ms | 1,34 MB | 4460 |
+
+Reproduzir: `go test -run=^$ -bench=BenchmarkRenderer_Renderizar -benchtime=2s ./internal/renderer`.
 
 ## Como cada issue é fechada
 
