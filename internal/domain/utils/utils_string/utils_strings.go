@@ -8,6 +8,11 @@ import (
 
 var reEntidadeXML = regexp.MustCompile(`^&(?:amp|lt|gt|quot|apos|#[0-9]+|#x[0-9a-fA-F]+);`)
 
+const (
+	cdataInicio = "<![CDATA["
+	cdataFim    = "]]>"
+)
+
 func SanitizarAmpersand(xmlBytes []byte) []byte {
 
 	s := string(xmlBytes)
@@ -18,12 +23,26 @@ func SanitizarAmpersand(xmlBytes []byte) []byte {
 	var b strings.Builder
 	b.Grow(len(s) + 16)
 
-	for i := 0; i < len(s); i++ {
+	for i := 0; i < len(s); {
+		if strings.HasPrefix(s[i:], cdataInicio) {
+			inicioConteudo := i + len(cdataInicio)
+			fimRelativo := strings.Index(s[inicioConteudo:], cdataFim)
+			if fimRelativo < 0 {
+				b.WriteString(s[i:])
+				break
+			}
+			fim := inicioConteudo + fimRelativo + len(cdataFim)
+			b.WriteString(s[i:fim])
+			i = fim
+			continue
+		}
 		if s[i] == '&' && !reEntidadeXML.MatchString(s[i:]) {
 			b.WriteString("&amp;")
+			i++
 			continue
 		}
 		b.WriteByte(s[i])
+		i++
 	}
 
 	return []byte(b.String())

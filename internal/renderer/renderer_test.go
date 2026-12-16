@@ -388,3 +388,11 @@ func TestRenderer_PisCofinsHidden_ExibirPisCofinsFalse(t *testing.T) {
 		t.Error("PDF contém 'COFINS - Débito' quando ExibirPisCofins=false")
 	}
 }
+
+func TestRenderer_TextoMunicipioCabecalho(t *testing.T) {
+	got := textoMunicipioCabecalho("Itajaí", "SC")
+	want := "Município: Itajaí / SC"
+	if got != want {
+		t.Fatalf("textoMunicipioCabecalho: esperado %q, obteve %q", want, got)
+	}
+}
