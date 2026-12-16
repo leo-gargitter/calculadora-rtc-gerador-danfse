@@ -120,6 +120,13 @@ func (g *ServicoPreparacaoDanfse) enriquecerMunicipios(notaFiscal *models.NFSe) 
 		notaFiscal.InfNFSe.Emit.EnderNac.UF = uf
 	}
 
+	if prest := notaFiscal.InfNFSe.DPS.InfDPS.Prest; prest != nil && prest.End != nil && prest.End.EndNac != nil {
+		if nome, uf, encontrado := g.resolverMunicipio(prest.End.EndNac.CMun); encontrado {
+			prest.End.EndNac.XMun = nome
+			prest.End.EndNac.UF = uf
+		}
+	}
+
 	if toma := notaFiscal.InfNFSe.DPS.InfDPS.Toma; toma != nil && toma.End != nil && toma.End.EndNac != nil {
 		if nome, uf, encontrado := g.resolverMunicipio(toma.End.EndNac.CMun); encontrado {
 			toma.End.EndNac.XMun = nome

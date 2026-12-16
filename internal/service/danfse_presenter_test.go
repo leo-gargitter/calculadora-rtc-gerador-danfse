@@ -2134,3 +2134,177 @@ func TestApresentadorDanfse_ExibirPisCofins_EmptyInvalid(t *testing.T) {
 		t.Fatal("ExibirPisCofins deve ser true para dCompet inválido")
 	}
 }
+
+func TestApresentadorDanfse_PrestadorViaPrestTpEmit2Exterior(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			Emit: models.Emitente{
+				CNPJ:  "11444777000161",
+				XNome: "TOMADORA FICTICIA SA",
+				EnderNac: models.Endereco{
+					XMun: "São Paulo", UF: "SP", CMun: "3550308", CEP: "01001000",
+					XLgr: "AVENIDA DO TESTE", Nro: "200", XBairro: "Se",
+				},
+				Email: "tomadora@exemplo.com.br",
+			},
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					TpEmit: 2,
+					Prest: &models.Prestador{
+						NIF:   "998877665",
+						XNome: "FOREIGN PROVIDER LLC",
+						End: &models.EnderecoDPS{
+							XLgr:    "CONGRESS AVENUE",
+							Nro:     "500",
+							XBairro: "Downtown",
+							EndExt: &models.EndExt{
+								CPais:    "US",
+								CEndPost: "73301",
+								XCidade:  "Austin",
+							},
+						},
+						Email: "billing@provider.example",
+					},
+					Toma: &models.Tomador{
+						CNPJ:  "11444777000161",
+						XNome: "TOMADORA FICTICIA SA",
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	prestador := documento.Partes.Emitente
+	if prestador.CNPJCPFNIF != "998877665" {
+		t.Fatalf("prestador NIF: esperado %q, obteve %q", "998877665", prestador.CNPJCPFNIF)
+	}
+	if prestador.Nome != "FOREIGN PROVIDER LLC" {
+		t.Fatalf("prestador nome: esperado %q, obteve %q", "FOREIGN PROVIDER LLC", prestador.Nome)
+	}
+	if prestador.MunicipioUF != "Austin" {
+		t.Fatalf("prestador municipioUF: esperado %q, obteve %q", "Austin", prestador.MunicipioUF)
+	}
+	if prestador.CodigoIBGECEP != "73301 (ext)" {
+		t.Fatalf("prestador codigoIBGECEP: esperado %q, obteve %q", "73301 (ext)", prestador.CodigoIBGECEP)
+	}
+	if prestador.Endereco != "CONGRESS AVENUE, 500, Downtown" {
+		t.Fatalf("prestador endereco: esperado %q, obteve %q", "CONGRESS AVENUE, 500, Downtown", prestador.Endereco)
+	}
+	if prestador.Email != "billing@provider.example" {
+		t.Fatalf("prestador email: esperado %q, obteve %q", "billing@provider.example", prestador.Email)
+	}
+	if documento.Partes.Tomador.Nome != "TOMADORA FICTICIA SA" {
+		t.Fatalf("tomador nome: esperado %q, obteve %q", "TOMADORA FICTICIA SA", documento.Partes.Tomador.Nome)
+	}
+}
+
+func TestApresentadorDanfse_PrestadorViaPrestTpEmit3Nacional(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			Emit: models.Emitente{
+				CPF:   "12345678901",
+				XNome: "INTERMEDIARIO EMITENTE",
+			},
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					TpEmit: 3,
+					Prest: &models.Prestador{
+						CNPJ:  "12345678000195",
+						XNome: "PRESTADORA NACIONAL",
+						End: &models.EnderecoDPS{
+							XLgr:    "RUA DO EXEMPLO",
+							Nro:     "100",
+							XBairro: "Centro",
+							EndNac: &models.Endereco{
+								CMun: "4106902",
+								XMun: "Curitiba",
+								UF:   "PR",
+								CEP:  "80010000",
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	prestador := documento.Partes.Emitente
+	if prestador.CNPJCPFNIF != "12.345.678/0001-95" {
+		t.Fatalf("prestador CNPJ: esperado %q, obteve %q", "12.345.678/0001-95", prestador.CNPJCPFNIF)
+	}
+	if prestador.Nome != "PRESTADORA NACIONAL" {
+		t.Fatalf("prestador nome: esperado %q, obteve %q", "PRESTADORA NACIONAL", prestador.Nome)
+	}
+	if prestador.MunicipioUF != "Curitiba / PR" {
+		t.Fatalf("prestador municipioUF: esperado %q, obteve %q", "Curitiba / PR", prestador.MunicipioUF)
+	}
+	if prestador.CodigoIBGECEP != "4106902 / 80.010-000" {
+		t.Fatalf("prestador codigoIBGECEP: esperado %q, obteve %q", "4106902 / 80.010-000", prestador.CodigoIBGECEP)
+	}
+}
+
+func TestApresentadorDanfse_TomadorExteriorEndExtENIFSemMascara(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					TpEmit: 1,
+					Toma: &models.Tomador{
+						NIF:   "DE123456789",
+						XNome: "FOREIGN CUSTOMER GMBH",
+						End: &models.EnderecoTomador{
+							XLgr:    "INVALIDENSTRASSE",
+							Nro:     "10",
+							XBairro: "Mitte",
+							EndExt: &models.EndExt{
+								CPais:    "DE",
+								CEndPost: "10115",
+								XCidade:  "Berlin",
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	tomador := documento.Partes.Tomador
+	if tomador.CNPJCPFNIF != "DE123456789" {
+		t.Fatalf("tomador NIF: esperado %q, obteve %q", "DE123456789", tomador.CNPJCPFNIF)
+	}
+	if tomador.MunicipioUF != "Berlin" {
+		t.Fatalf("tomador municipioUF: esperado %q, obteve %q", "Berlin", tomador.MunicipioUF)
+	}
+	if tomador.CodigoIBGECEP != "10115 (ext)" {
+		t.Fatalf("tomador codigoIBGECEP: esperado %q, obteve %q", "10115 (ext)", tomador.CodigoIBGECEP)
+	}
+	if tomador.Endereco != "INVALIDENSTRASSE, 10, Mitte" {
+		t.Fatalf("tomador endereco: esperado %q, obteve %q", "INVALIDENSTRASSE, 10, Mitte", tomador.Endereco)
+	}
+}
+
+func TestApresentadorDanfse_NIFComTamanhoDeCPFCNPJSemMascara(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	casos := []string{"12345678901", "12345678000195", "998877665"}
+	for _, nif := range casos {
+		nota := models.NFSe{
+			InfNFSe: models.InfNFSe{
+				DPS: models.DPS{
+					InfDPS: models.InfDPS{
+						Toma: &models.Tomador{NIF: nif, XNome: "TOMADOR EXTERIOR"},
+					},
+				},
+			},
+		}
+		documento := p.Apresentar(nota)
+		if documento.Partes.Tomador.CNPJCPFNIF != nif {
+			t.Fatalf("NIF %q: esperado sem máscara %q, obteve %q", nif, nif, documento.Partes.Tomador.CNPJCPFNIF)
+		}
+	}
+}

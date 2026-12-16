@@ -106,7 +106,7 @@ func (p *ServicoApresentacaoDanfse) montarPartes(nota models.NFSe) presentation.
 	dps := nota.InfNFSe.DPS.InfDPS
 	dadosPartes := presentation.DadosPartes{}
 
-	// Emitente
+	// Emitente (bloco PRESTADOR / FORNECEDOR)
 	dadosPartes.Emitente = p.montarEmitente(nota, nota.InfNFSe.Emit)
 
 	// Tomador
@@ -153,16 +153,58 @@ func (p *ServicoApresentacaoDanfse) montarEmitente(nota models.NFSe, e models.Em
 		simplesNacional = presentation.MapearOpcaoSimplesNacional(dps.Prest.RegTrib.OpSimpNac)
 		regimeApuracaoSN = presentation.MapearRegimeApuracaoSN(dps.Prest.RegTrib.RegApTribSN)
 	}
+
+	prest := dps.Prest
+	usarFallbackEmit := prest == nil || dps.TpEmit == 0 || dps.TpEmit == 1
+
+	var cnpj, cpf, nif string
+	if prest != nil && (strings.TrimSpace(prest.CNPJ) != "" || strings.TrimSpace(prest.CPF) != "" || strings.TrimSpace(prest.NIF) != "") {
+		cnpj, cpf, nif = prest.CNPJ, prest.CPF, prest.NIF
+	} else if usarFallbackEmit {
+		cnpj, cpf, nif = e.CNPJ, e.CPF, e.NIF
+	}
+
+	var im, telefone, nome, email string
+	if prest != nil {
+		im = prest.IM
+		telefone = prest.Fone
+		nome = prest.XNome
+		email = prest.Email
+	}
+	if usarFallbackEmit {
+		im = primeiroPreenchido(im, e.IM)
+		telefone = primeiroPreenchido(telefone, e.Fone)
+		nome = primeiroPreenchido(nome, e.XNome)
+		email = primeiroPreenchido(email, e.Email)
+	}
+
+	var municipioUF, codigoIBGECEP, endereco string = "-", "-", "-"
+	if prest != nil {
+		municipioUF, codigoIBGECEP, endereco = montarDadosEnderecoDPS(prest.End)
+	}
+	if usarFallbackEmit {
+		emitMunicipioUF, emitCodigo, emitEndereco := montarDadosEnderecoEmitente(e)
+		if municipioUF == "-" {
+			municipioUF = emitMunicipioUF
+		}
+		if codigoIBGECEP == "-" {
+			codigoIBGECEP = emitCodigo
+		}
+		if endereco == "-" {
+			endereco = emitEndereco
+		}
+	}
+
 	return presentation.SecaoParte{
 		Titulo:             "PRESTADOR / FORNECEDOR",
-		CNPJCPFNIF:         presentation.TracoSeVazio(presentation.FormatarDocumento(presentation.PrimeiroNaoVazio(e.CNPJ, e.CPF, e.NIF))),
-		InscricaoMunicipal: presentation.TracoSeVazio(e.IM),
-		Telefone:           presentation.TracoSeVazio(presentation.FormatarTelefone(e.Fone)),
-		Nome:               presentation.TracoSeVazio(e.XNome),
-		MunicipioUF:        presentation.FormatarMunicipioUF(e.EnderNac.XMun, e.EnderNac.UF),
-		CodigoIBGECEP:      presentation.FormatarCodigoIBGECEP(e.EnderNac.CMun, e.EnderNac.CEP),
-		Endereco:           presentation.TracoSeVazio(presentation.MontarEndereco(e.EnderNac.XLgr, e.EnderNac.Nro, e.EnderNac.XCpl, e.EnderNac.XBairro)),
-		Email:              presentation.TracoSeVazio(e.Email),
+		CNPJCPFNIF:         presentation.TracoSeVazio(presentation.FormatarDocumentoOuNIF(cnpj, cpf, nif)),
+		InscricaoMunicipal: presentation.TracoSeVazio(im),
+		Telefone:           presentation.TracoSeVazio(presentation.FormatarTelefone(telefone)),
+		Nome:               presentation.TracoSeVazio(nome),
+		MunicipioUF:        presentation.TracoSeVazio(municipioUF),
+		CodigoIBGECEP:      presentation.TracoSeVazio(codigoIBGECEP),
+		Endereco:           presentation.TracoSeVazio(endereco),
+		Email:              presentation.TracoSeVazio(email),
 		Visivel:            true,
 		SimplesNacional:    simplesNacional,
 		RegimeApuracaoSN:   regimeApuracaoSN,
@@ -170,25 +212,16 @@ func (p *ServicoApresentacaoDanfse) montarEmitente(nota models.NFSe, e models.Em
 }
 
 func (p *ServicoApresentacaoDanfse) montarTomador(t models.Tomador) presentation.SecaoParte {
-	municipioUF := "-"
-	ibgeCep := "-"
-	endereco := "-"
-	if t.End != nil && t.End.EndNac != nil {
-		municipioUF = presentation.FormatarMunicipioUF(t.End.EndNac.XMun, t.End.EndNac.UF)
-		ibgeCep = presentation.FormatarCodigoIBGECEP(t.End.EndNac.CMun, t.End.EndNac.CEP)
-	}
-	if t.End != nil {
-		endereco = presentation.TracoSeVazio(presentation.MontarEndereco(t.End.XLgr, t.End.Nro, t.End.XCpl, t.End.XBairro))
-	}
+	municipioUF, ibgeCep, endereco := montarDadosEnderecoTomador(t.End)
 	return presentation.SecaoParte{
 		Titulo:             "TOMADOR / ADQUIRENTE",
-		CNPJCPFNIF:         presentation.TracoSeVazio(presentation.FormatarDocumento(presentation.PrimeiroNaoVazio(t.CNPJ, t.CPF, t.NIF))),
+		CNPJCPFNIF:         presentation.TracoSeVazio(presentation.FormatarDocumentoOuNIF(t.CNPJ, t.CPF, t.NIF)),
 		InscricaoMunicipal: presentation.TracoSeVazio(t.IM),
 		Telefone:           presentation.TracoSeVazio(presentation.FormatarTelefone(t.Fone)),
 		Nome:               presentation.TracoSeVazio(t.XNome),
-		MunicipioUF:        municipioUF,
-		CodigoIBGECEP:      ibgeCep,
-		Endereco:           endereco,
+		MunicipioUF:        presentation.TracoSeVazio(municipioUF),
+		CodigoIBGECEP:      presentation.TracoSeVazio(ibgeCep),
+		Endereco:           presentation.TracoSeVazio(endereco),
 		Email:              presentation.TracoSeVazio(t.Email),
 		Visivel:            true,
 	}
@@ -210,50 +243,112 @@ func (p *ServicoApresentacaoDanfse) montarDestinatario(nota models.NFSe) present
 		}
 	}
 
-	municipioUF := "-"
-	ibgeCep := "-"
-	endereco := "-"
-	if destinatario.End != nil && destinatario.End.EndNac != nil {
-		municipioUF = presentation.FormatarMunicipioUF(destinatario.End.EndNac.XMun, destinatario.End.EndNac.UF)
-		ibgeCep = presentation.FormatarCodigoIBGECEP(destinatario.End.EndNac.CMun, destinatario.End.EndNac.CEP)
-	}
-	if destinatario.End != nil {
-		endereco = presentation.TracoSeVazio(presentation.MontarEndereco(destinatario.End.XLgr, destinatario.End.Nro, destinatario.End.XCpl, destinatario.End.XBairro))
-	}
+	municipioUF, ibgeCep, endereco := montarDadosEnderecoTomador(destinatario.End)
 	return presentation.SecaoParte{
 		Titulo:        "DESTINATÁRIO DA OPERAÇÃO",
-		CNPJCPFNIF:    presentation.TracoSeVazio(presentation.FormatarDocumento(presentation.PrimeiroNaoVazio(destinatario.CNPJ, destinatario.CPF, destinatario.NIF))),
+		CNPJCPFNIF:    presentation.TracoSeVazio(presentation.FormatarDocumentoOuNIF(destinatario.CNPJ, destinatario.CPF, destinatario.NIF)),
 		Telefone:      presentation.TracoSeVazio(presentation.FormatarTelefone(destinatario.Fone)),
 		Nome:          presentation.TracoSeVazio(destinatario.XNome),
-		MunicipioUF:   municipioUF,
-		CodigoIBGECEP: ibgeCep,
-		Endereco:      endereco,
+		MunicipioUF:   presentation.TracoSeVazio(municipioUF),
+		CodigoIBGECEP: presentation.TracoSeVazio(ibgeCep),
+		Endereco:      presentation.TracoSeVazio(endereco),
 		Email:         presentation.TracoSeVazio(destinatario.Email),
 		Visivel:       true,
 	}
 }
 
 func (p *ServicoApresentacaoDanfse) montarIntermediario(i models.Interm) presentation.SecaoParte {
-	municipioUF := "-"
-	ibgeCep := "-"
-	endereco := "-"
-	if i.End.EndNac != nil {
-		municipioUF = presentation.FormatarMunicipioUF(i.End.EndNac.XMun, i.End.EndNac.UF)
-		ibgeCep = presentation.FormatarCodigoIBGECEP(i.End.EndNac.CMun, i.End.EndNac.CEP)
-	}
-	endereco = presentation.TracoSeVazio(presentation.MontarEndereco(i.End.XLgr, i.End.Nro, i.End.XCpl, i.End.XBairro))
+	municipioUF, ibgeCep, endereco := montarDadosEnderecoDPS(&i.End)
 	return presentation.SecaoParte{
 		Titulo:             "INTERMEDIÁRIO DA OPERAÇÃO",
-		CNPJCPFNIF:         presentation.TracoSeVazio(presentation.FormatarDocumento(presentation.PrimeiroNaoVazio(i.CNPJ, i.CPF, i.NIF))),
+		CNPJCPFNIF:         presentation.TracoSeVazio(presentation.FormatarDocumentoOuNIF(i.CNPJ, i.CPF, i.NIF)),
 		InscricaoMunicipal: presentation.TracoSeVazio(i.IM),
 		Telefone:           presentation.TracoSeVazio(presentation.FormatarTelefone(i.Fone)),
 		Nome:               presentation.TracoSeVazio(i.XNome),
-		MunicipioUF:        municipioUF,
-		CodigoIBGECEP:      ibgeCep,
-		Endereco:           endereco,
+		MunicipioUF:        presentation.TracoSeVazio(municipioUF),
+		CodigoIBGECEP:      presentation.TracoSeVazio(ibgeCep),
+		Endereco:           presentation.TracoSeVazio(endereco),
 		Email:              presentation.TracoSeVazio(i.Email),
 		Visivel:            true,
 	}
+}
+
+func montarDadosEnderecoDPS(end *models.EnderecoDPS) (municipioUF, codigo, endereco string) {
+	if end == nil {
+		return "-", "-", "-"
+	}
+	endereco = presentation.MontarEndereco(end.XLgr, end.Nro, end.XCpl, end.XBairro)
+	if end.EndNac != nil && temDadosEndereco(end.EndNac.XMun, end.EndNac.UF, end.EndNac.CMun, end.EndNac.CEP) {
+		return presentation.FormatarMunicipioUF(end.EndNac.XMun, end.EndNac.UF),
+			presentation.FormatarCodigoIBGECEP(end.EndNac.CMun, end.EndNac.CEP),
+			endereco
+	}
+	if end.EndExt != nil {
+		return presentation.FormatarMunicipioUF(end.EndExt.XCidade, ""),
+			presentation.FormatarCodigoPostalExterior(end.EndExt.CEndPost),
+			endereco
+	}
+	if end.EndNac != nil {
+		return presentation.FormatarMunicipioUF(end.EndNac.XMun, end.EndNac.UF),
+			presentation.FormatarCodigoIBGECEP(end.EndNac.CMun, end.EndNac.CEP),
+			endereco
+	}
+	return "-", "-", endereco
+}
+
+func montarDadosEnderecoTomador(end *models.EnderecoTomador) (municipioUF, codigo, endereco string) {
+	if end == nil {
+		return "-", "-", "-"
+	}
+	endereco = presentation.MontarEndereco(end.XLgr, end.Nro, end.XCpl, end.XBairro)
+	if end.EndNac != nil && temDadosEndereco(end.EndNac.XMun, end.EndNac.UF, end.EndNac.CMun, end.EndNac.CEP) {
+		return presentation.FormatarMunicipioUF(end.EndNac.XMun, end.EndNac.UF),
+			presentation.FormatarCodigoIBGECEP(end.EndNac.CMun, end.EndNac.CEP),
+			endereco
+	}
+	if end.EndExt != nil {
+		return presentation.FormatarMunicipioUF(end.EndExt.XCidade, ""),
+			presentation.FormatarCodigoPostalExterior(end.EndExt.CEndPost),
+			endereco
+	}
+	if end.EndNac != nil {
+		return presentation.FormatarMunicipioUF(end.EndNac.XMun, end.EndNac.UF),
+			presentation.FormatarCodigoIBGECEP(end.EndNac.CMun, end.EndNac.CEP),
+			endereco
+	}
+	return "-", "-", endereco
+}
+
+func montarDadosEnderecoEmitente(e models.Emitente) (municipioUF, codigo, endereco string) {
+	enderNac := e.EnderNac
+	endereco = presentation.MontarEndereco(enderNac.XLgr, enderNac.Nro, enderNac.XCpl, enderNac.XBairro)
+	if temDadosEndereco(enderNac.XMun, enderNac.UF, enderNac.CMun, enderNac.CEP) {
+		return presentation.FormatarMunicipioUF(enderNac.XMun, enderNac.UF),
+			presentation.FormatarCodigoIBGECEP(enderNac.CMun, enderNac.CEP),
+			endereco
+	}
+	if e.EnderExt != nil {
+		return presentation.FormatarMunicipioUF(e.EnderExt.XCidade, ""),
+			presentation.FormatarCodigoPostalExterior(e.EnderExt.CEndPost),
+			endereco
+	}
+	return "-", "-", endereco
+}
+
+func temDadosEndereco(municipio, uf, codigoMunicipio, cep string) bool {
+	return strings.TrimSpace(codigoMunicipio) != "" ||
+		strings.TrimSpace(municipio) != "" ||
+		strings.TrimSpace(uf) != "" ||
+		strings.TrimSpace(cep) != ""
+}
+
+func primeiroPreenchido(valores ...string) string {
+	for _, v := range valores {
+		if strings.TrimSpace(v) != "" {
+			return v
+		}
+	}
+	return ""
 }
 
 func (p *ServicoApresentacaoDanfse) montarServico(nota models.NFSe) presentation.DadosServico {

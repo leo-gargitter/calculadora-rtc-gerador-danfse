@@ -126,6 +126,9 @@ var (
 // match either expected size.
 func FormatarDocumento(s string) string {
 	s = strings.TrimSpace(s)
+	if !isDigits(s) {
+		return s
+	}
 	if len(s) == 11 {
 		return fmt.Sprintf("%s.%s.%s-%s", s[0:3], s[3:6], s[6:9], s[9:11])
 	}
@@ -133,6 +136,20 @@ func FormatarDocumento(s string) string {
 		return fmt.Sprintf("%s.%s.%s/%s-%s", s[0:2], s[2:5], s[5:8], s[8:12], s[12:14])
 	}
 	return s
+}
+
+// FormatarDocumentoOuNIF formata CNPJ/CPF e preserva o NIF sem máscara.
+func FormatarDocumentoOuNIF(cnpj, cpf, nif string) string {
+	if v := strings.TrimSpace(cnpj); v != "" {
+		return FormatarDocumento(v)
+	}
+	if v := strings.TrimSpace(cpf); v != "" {
+		return FormatarDocumento(v)
+	}
+	if v := strings.TrimSpace(nif); v != "" {
+		return v
+	}
+	return "-"
 }
 
 // FormatarCEP formats an 8-digit CEP as "XX.XXX-XXX".
@@ -440,6 +457,16 @@ func MapearCodigoNaoNIF(i int) string {
 		return v
 	}
 	return "-"
+}
+
+// FormatarCodigoPostalExterior formata o código postal exterior com o sufixo
+// "(ext)" previsto na NT.
+func FormatarCodigoPostalExterior(codigo string) string {
+	codigo = strings.TrimSpace(codigo)
+	if codigo == "" {
+		return "-"
+	}
+	return codigo + " (ext)"
 }
 
 // FormatarCodigoIBGECEP combines IBGE code and CEP with formatting.

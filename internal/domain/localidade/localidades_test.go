@@ -32,8 +32,8 @@ func TestCarrega_ContagemMunicipios(t *testing.T) {
 		t.Fatalf("Carrega() erro inesperado: %v", err)
 	}
 	n := c.ContagemMunicipios()
-	if n != 5525 {
-		t.Errorf("ContagemMunicipios() = %d, esperado 5525", n)
+	if n != 5572 {
+		t.Errorf("ContagemMunicipios() = %d, esperado 5572", n)
 	}
 }
 
@@ -51,6 +51,37 @@ func TestCarrega_PresencaSaoPaulo(t *testing.T) {
 	}
 	if m.UFCodigo != 35 {
 		t.Errorf("Municipio 3550308 ufCodigo = %d, esperado 35", m.UFCodigo)
+	}
+}
+
+func TestCarrega_MunicipiosComApostrofo(t *testing.T) {
+	c, err := Carrega()
+	if err != nil {
+		t.Fatalf("Carrega() erro inesperado: %v", err)
+	}
+	casos := []struct {
+		codigo int
+		nome   string
+		uf     string
+	}{
+		{3545803, "Santa Bárbara d'Oeste", "SP"},
+		{4317103, "Sant'Ana do Livramento", "RS"},
+		{2910057, "Dias d'Ávila", "BA"},
+		{5105622, "Mirassol d'Oeste", "MT"},
+		{1100015, "Alta Floresta D'Oeste", "RO"},
+		{2400208, "Assú", "RN"},
+	}
+	for _, caso := range casos {
+		nome, uf, encontrado, err := c.BuscarMunicipio(caso.codigo)
+		if err != nil {
+			t.Fatalf("BuscarMunicipio(%d) erro: %v", caso.codigo, err)
+		}
+		if !encontrado {
+			t.Fatalf("BuscarMunicipio(%d) não encontrado", caso.codigo)
+		}
+		if nome != caso.nome || uf != caso.uf {
+			t.Errorf("BuscarMunicipio(%d) = (%q, %q), esperado (%q, %q)", caso.codigo, nome, uf, caso.nome, caso.uf)
+		}
 	}
 }
 
