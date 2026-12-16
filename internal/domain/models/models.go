@@ -44,23 +44,25 @@ type DPS struct {
 }
 
 type InfDPS struct {
-	Id      string     `xml:"Id,attr"`
-	NDPS    string     `xml:"nDPS"`
-	Serie   string     `xml:"serie"`
-	DhEmi   string     `xml:"dhEmi"`
-	DCompet string     `xml:"dCompet"`
-	CLocEmi string     `xml:"cLocEmi"`
-	XUFEmi  string     `xml:"xUFEmi"`
-	TpEmit  int        `xml:"tpEmit"`
-	TpAmb   int        `xml:"tpAmb"`
-	FinNFSe *int       `xml:"finNFSe"`
-	Prest   *Prestador `xml:"prest"`
-	Toma    *Tomador   `xml:"toma"`
-	Interm  *Interm    `xml:"interm"`
-	Serv    Servico    `xml:"serv"`
-	Valores ValoresDPS `xml:"valores"`
-	Subst   Subst      `xml:"subst"`
-	IBSCBS  *IBSCBSDPS `xml:"IBSCBS"`
+	Id      string        `xml:"Id,attr"`
+	NDPS    string        `xml:"nDPS"`
+	Serie   string        `xml:"serie"`
+	DhEmi   string        `xml:"dhEmi"`
+	DCompet string        `xml:"dCompet"`
+	CLocEmi string        `xml:"cLocEmi"`
+	XUFEmi  string        `xml:"xUFEmi"`
+	TpEmit  int           `xml:"tpEmit"`
+	TpAmb   int           `xml:"tpAmb"`
+	FinNFSe *int          `xml:"finNFSe"`
+	IndDest *int          `xml:"indDest"`
+	Prest   *Prestador    `xml:"prest"`
+	Toma    *Tomador      `xml:"toma"`
+	Dest    *Destinatario `xml:"dest"`
+	Interm  *Interm       `xml:"interm"`
+	Serv    Servico       `xml:"serv"`
+	Valores ValoresDPS    `xml:"valores"`
+	Subst   Subst         `xml:"subst"`
+	IBSCBS  *IBSCBSDPS    `xml:"IBSCBS"`
 }
 
 // --- EMITENTE ---
@@ -177,9 +179,10 @@ type Prestador struct {
 }
 
 type RegTrib struct {
-	OpSimpNac   int `xml:"opSimpNac"`
-	RegApTribSN int `xml:"regApTribSN"`
-	RegEspTrib  int `xml:"regEspTrib"`
+	OpSimpNac     int    `xml:"opSimpNac"`
+	RegApTribSN   int    `xml:"regApTribSN"`
+	RegApIBSCBSSN string `xml:"regApIBSCBSSN"`
+	RegEspTrib    int    `xml:"regEspTrib"`
 }
 
 type Servico struct {
@@ -202,6 +205,9 @@ type CServ struct {
 	CTribMun  string `xml:"cTribMun"`
 	XDescServ string `xml:"xDescServ"`
 	CNBS      string `xml:"cNBS"`
+	XTribNac  string `xml:"xTribNac"`
+	XNBS      string `xml:"xNBS"`
+	CAtvSN    string `xml:"cAtvSN"`
 }
 
 type Obra struct {
@@ -367,11 +373,13 @@ type PTotTrib struct {
 }
 
 type IBSCBSDPS struct {
-	FinNFSe *int          `xml:"finNFSe"`
-	CIndOp  string        `xml:"cIndOp"`
-	Imovel  *Imovel       `xml:"imovel"`
-	Dest    *Destinatario `xml:"dest"`
-	Valores ValoresIBSCBS `xml:"valores"`
+	FinNFSe     *int          `xml:"finNFSe"`
+	CIndOp      string        `xml:"cIndOp"`
+	Imoveis     []Imovel      `xml:"imovel"`
+	BensMoveis  *BensMoveis   `xml:"bensMoveis"`
+	Condominios []Condominio  `xml:"condominios"`
+	Dest        *Destinatario `xml:"dest"`
+	Valores     ValoresIBSCBS `xml:"valores"`
 }
 
 type IBSCBS struct {
@@ -463,5 +471,60 @@ type GCBSTot struct {
 }
 
 type Imovel struct {
-	InscImobFisc string `xml:"inscImobFisc"`
+	CMun         string               `xml:"cMun"`
+	XMun         string               `xml:"xMun"`
+	UF           string               `xml:"UF"`
+	InscImobFisc string               `xml:"inscImobFisc"`
+	GLocacao     GLocacao             `xml:"gLocacao"`
+	GUnidImob    []UnidadeImobiliaria `xml:"gUnidImob"`
+}
+
+type GLocacao struct {
+	DVencOrig      string  `xml:"dVencOrig"`
+	PCopropr       float64 `xml:"pCopropr"`
+	VTotOper       float64 `xml:"vTotOper"`
+	VDescIncondTot float64 `xml:"vDescIncondTot"`
+	VDescCondTot   float64 `xml:"vDescCondTot"`
+}
+
+type UnidadeImobiliaria struct {
+	CCIB         string         `xml:"cCIB"`
+	InscImobFisc string         `xml:"inscImobFisc"`
+	End          EnderecoImovel `xml:"end"`
+}
+
+type EnderecoImovel struct {
+	XLgr    string `xml:"xLgr"`
+	Nro     string `xml:"nro"`
+	XCpl    string `xml:"xCpl"`
+	XBairro string `xml:"xBairro"`
+	CEP     string `xml:"CEP"`
+}
+
+type BensMoveis struct {
+	BemMovel []BemMovel `xml:"bemMovel"`
+}
+
+type BemMovel struct {
+	CNCMBemMovel   string `xml:"cNCMBemMovel"`
+	XNCMBemMovel   string `xml:"xNCMBemMovel"`
+	QtdNCMBemMovel string `xml:"qtdNCMBemMovel"`
+}
+
+type Condominio struct {
+	DVencOrig string               `xml:"dVencOrig"`
+	GCobranca []CobrancaCondominio `xml:"gCobranca"`
+	GDesconto []DescontoCondominio `xml:"gDesconto"`
+}
+
+type CobrancaCondominio struct {
+	TpCobranca  string  `xml:"tpCobranca"`
+	XTpCobranca string  `xml:"xTpCobranca"`
+	VCobranca   float64 `xml:"vCobranca"`
+}
+
+type DescontoCondominio struct {
+	TpDesconto  string  `xml:"tpDesconto"`
+	XTpDesconto string  `xml:"xTpDesconto"`
+	VDesconto   float64 `xml:"vDesconto"`
 }

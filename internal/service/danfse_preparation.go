@@ -148,6 +148,16 @@ func (g *ServicoPreparacaoDanfse) enriquecerMunicipios(notaFiscal *models.NFSe) 
 		}
 	}
 
+	if ibscbsDPS := notaFiscal.InfNFSe.DPS.InfDPS.IBSCBS; ibscbsDPS != nil {
+		for i := range ibscbsDPS.Imoveis {
+			imovel := &ibscbsDPS.Imoveis[i]
+			if nome, uf, encontrado := g.resolverMunicipio(imovel.CMun); encontrado {
+				imovel.XMun = nome
+				imovel.UF = uf
+			}
+		}
+	}
+
 	if notaFiscal.InfNFSe.IBSCBS != nil {
 		if nome, uf, encontrado := g.resolverMunicipio(notaFiscal.InfNFSe.IBSCBS.CLocalidadeIncid); encontrado {
 			notaFiscal.InfNFSe.IBSCBS.XLocalidadeIncid = nome
@@ -256,8 +266,8 @@ func truncarTextoComplPreservandoTotais(textoBase, linhaTributos string, limite 
 func montarTextoCompl(nota *models.NFSe) string {
 	type campo struct{ label, valor string }
 	inscImob := strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.Obra.InscImobFisc)
-	if inscImob == "" && nota.InfNFSe.DPS.InfDPS.IBSCBS != nil && nota.InfNFSe.DPS.InfDPS.IBSCBS.Imovel != nil {
-		inscImob = strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.IBSCBS.Imovel.InscImobFisc)
+	if inscImob == "" && nota.InfNFSe.DPS.InfDPS.IBSCBS != nil && len(nota.InfNFSe.DPS.InfDPS.IBSCBS.Imoveis) > 0 {
+		inscImob = strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.IBSCBS.Imoveis[0].InscImobFisc)
 	}
 	var itemPedParts []string
 	for _, item := range nota.InfNFSe.DPS.InfDPS.Serv.InfoCompl.GItemPed {

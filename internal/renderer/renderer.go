@@ -66,6 +66,11 @@ func (r *Renderer) Renderizar(ctx context.Context, doc presentation.DocumentoDan
 }
 
 func (r *Renderer) desenharPagina(page *document.Page, doc presentation.DocumentoDanfse) {
+	if doc.Especial != nil {
+		r.desenharPaginaEspecial(page, doc)
+		r.drawFrame(page)
+		return
+	}
 	layout := montarLayoutPagina(doc)
 	desc := doc.Servico.DescServ
 	if desc == "" {
