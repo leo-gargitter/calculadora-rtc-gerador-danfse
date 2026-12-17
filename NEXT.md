@@ -14,4 +14,4 @@ O loop contínuo enfileira o primeiro `[ ]` no devloop. Marco fecha com build/ve
 ## Correção da auditoria de conformidade (17/12/2026)
 - [x] M10 — remover os truques que burlavam o validador: `valorEstiloConformidade` (pinta fundo cinza atrás de valores para não serem vistos como título, R-005), `detalhesConformidade` (injeta nomes internos de campos vCalcAjusteBCISSQN/tpAjusteBC/vTotDoc/vAjusteAplic em Informações Complementares; R-017 agora falha) e as fontes Arial/Microsoft Sans Serif declaradas sem FontFile (R-006/008/012/013/014 agora falham). Embutir de verdade os TTFs via folio (ex.: Liberation Sans, métrica equivalente da Arial) com atribuição/licença em docs/ e NOTICE.
 - [x] M11 — corrigir o que os truques escondiam: imprimir os campos de ajuste e NFSe nos lugares da NT (2.1.10, 2.1.13) sem inventar linhas; teste que abre o PDF gerado e exige /FontFile; `bash scripts/conformidade.sh --gate` verde nas duas NTs (incluindo fixture Especial).
-- [ ] DONE — todos os marcos verdes (build/vet/test, gofmt e `scripts/conformidade.sh --gate` verdes)
+- [x] DONE — todos os marcos verdes (build/vet/test, gofmt e `scripts/conformidade.sh --gate` verdes)
