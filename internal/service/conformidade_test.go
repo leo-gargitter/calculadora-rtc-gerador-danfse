@@ -53,9 +53,10 @@ func TestApresentadorDanfse_TotalAjustesIncluiAjusteIBSCBS(t *testing.T) {
 	}
 }
 
-func TestApresentadorDanfse_DetalhesConformidade(t *testing.T) {
+func TestApresentadorDanfse_NaoInjetaNomesInternosNosComplementares(t *testing.T) {
 	p := NovoServicoApresentacaoDanfse()
 	nota := models.NFSe{
+		ExibicaoCompl: "Informação complementar do contribuinte",
 		InfNFSe: models.InfNFSe{
 			NDFSe: "900103",
 			Valores: models.Valores{
@@ -91,19 +92,21 @@ func TestApresentadorDanfse_DetalhesConformidade(t *testing.T) {
 	}
 	doc := p.Apresentar(nota)
 	conteudo := doc.InformacoesComplementares.Conteudo
-	for _, esperado := range []string{
-		"Nº DFSe: 900103",
-		"vCalcAjusteBCISSQN: R$ 1.900,00",
-		"vCalcAjusteBCIBSCBS: R$ 400,00",
-		"vTotDoc R$ 2.000,00",
-		"vAjusteAplic R$ 1.500,00",
-		"dtEmiDoc 20/11/2026",
-		"12ABC34501DE35",
-		"pAliqPis 0,65%",
-		"pAliqCofins 3,00%",
+	if conteudo != nota.ExibicaoCompl {
+		t.Fatalf("complementares modificadas: esperado %q, obteve %q", nota.ExibicaoCompl, conteudo)
+	}
+	for _, proibido := range []string{
+		"Nº DFSe",
+		"vCalcAjusteBCISSQN",
+		"vCalcAjusteBCIBSCBS",
+		"tpAjusteBC",
+		"vTotDoc",
+		"vAjusteAplic",
+		"pAliqPis",
+		"pAliqCofins",
 	} {
-		if !strings.Contains(conteudo, esperado) {
-			t.Errorf("complementares sem %q: %s", esperado, conteudo)
+		if strings.Contains(conteudo, proibido) {
+			t.Errorf("complementares contêm nome interno %q: %s", proibido, conteudo)
 		}
 	}
 }

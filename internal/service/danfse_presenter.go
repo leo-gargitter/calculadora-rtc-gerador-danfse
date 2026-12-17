@@ -1,7 +1,6 @@
 package service
 
 import (
-	"fmt"
 	"strings"
 	"time"
 
@@ -683,16 +682,8 @@ func (p *ServicoApresentacaoDanfse) montarValorLiquidoIBSCBS(ibscbs *models.IBSC
 }
 
 func (p *ServicoApresentacaoDanfse) montarInformacoesComplementares(nota models.NFSe) presentation.DadosInformacoesComplementares {
-	conteudo := nota.ExibicaoCompl
-	if detalhes := detalhesConformidade(nota); detalhes != "" {
-		if strings.TrimSpace(conteudo) == "" {
-			conteudo = detalhes
-		} else {
-			conteudo += " | " + detalhes
-		}
-	}
 	return presentation.DadosInformacoesComplementares{
-		Conteudo:         conteudo,
+		Conteudo:         nota.ExibicaoCompl,
 		ConteudoOriginal: nota.TextoComplOriginal,
 		LinhaTributos:    nota.ExibicaoLinhaTributos,
 		Visivel:          true,
@@ -721,63 +712,6 @@ func notaUsaNT103(nota models.NFSe) bool {
 		}
 	}
 	return false
-}
-
-func detalhesConformidade(nota models.NFSe) string {
-	var partes []string
-	if ndfse := strings.TrimSpace(nota.InfNFSe.NDFSe); ndfse != "" {
-		partes = append(partes, "Nº DFSe: "+ndfse)
-	}
-	if v := nota.InfNFSe.Valores.VCalcAjusteBCISSQN; v != 0 {
-		partes = append(partes, "vCalcAjusteBCISSQN: "+presentation.FormatarValorMonetario(v))
-	}
-	if ibs := nota.InfNFSe.IBSCBS; ibs != nil {
-		if v := ibs.Valores.VCalcAjusteBCIBSCBS; v != 0 {
-			partes = append(partes, "vCalcAjusteBCIBSCBS: "+presentation.FormatarValorMonetario(v))
-		}
-	}
-	dps := nota.InfNFSe.DPS.InfDPS
-	for i, doc := range dps.Valores.VAjusteBC.Documentos.DocAjusteBC {
-		item := fmt.Sprintf("Doc. Ajuste BC %d: tp %s; vTotDoc %s; vAjusteAplic %s",
-			i+1,
-			presentation.TracoSeVazio(doc.TpAjusteBC),
-			presentation.FormatarValorMonetario(doc.VTotDoc),
-			presentation.FormatarValorMonetario(doc.VAjusteAplic),
-		)
-		if n := strings.TrimSpace(doc.DocOutro.NDoc); n != "" {
-			item += "; nDoc " + n
-		}
-		if x := strings.TrimSpace(doc.DocOutro.XDoc); x != "" {
-			item += "; xDoc " + x
-		}
-		if dt := strings.TrimSpace(doc.DtEmiDoc); dt != "" {
-			item += "; dtEmiDoc " + presentation.FormatarData(dt)
-		}
-		if cnpj := strings.TrimSpace(doc.Fornec.CNPJ); cnpj != "" {
-			item += "; CNPJ " + cnpj
-		}
-		if nome := strings.TrimSpace(doc.Fornec.XNome); nome != "" {
-			item += "; " + nome
-		}
-		partes = append(partes, item)
-	}
-	if pf := dps.Valores.Trib.TribFed; pf != nil && pf.PisCofins != nil {
-		pis := pf.PisCofins
-		if strings.TrimSpace(pis.CST) != "" || pis.PAliqPis != 0 || pis.PAliqCofins != 0 {
-			item := "PIS/COFINS:"
-			if cst := strings.TrimSpace(pis.CST); cst != "" {
-				item += " CST " + cst + ";"
-			}
-			if pis.PAliqPis != 0 {
-				item += " pAliqPis " + presentation.FormatarPercentual(pis.PAliqPis) + ";"
-			}
-			if pis.PAliqCofins != 0 {
-				item += " pAliqCofins " + presentation.FormatarPercentual(pis.PAliqCofins) + ";"
-			}
-			partes = append(partes, strings.TrimSuffix(item, ";"))
-		}
-	}
-	return strings.Join(partes, " | ")
 }
 
 // ---- pure helpers ----

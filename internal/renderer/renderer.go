@@ -15,16 +15,28 @@ import (
 	"github.com/carlos7ags/folio/layout"
 )
 
-//go:embed assets/logo-nfse.png
+//go:embed assets/logo-nfse.png assets/fonts/LiberationSans-Regular.ttf assets/fonts/LiberationSans-Bold.ttf
 var directAssets embed.FS
 
 // Renderer renderiza um DocumentoDanfse preparado diretamente em PDF. Nunca
 // analisa HTML e não possui estado mutável compartilhado entre requisições.
 type Renderer struct {
-	regular *foliofont.Standard
-	bold    *foliofont.Standard
-	logo    *folioimage.Image
+	regularFace foliofont.Face
+	boldFace    foliofont.Face
+	regular     *foliofont.EmbeddedFont
+	bold        *foliofont.EmbeddedFont
+	logo        *folioimage.Image
 }
+
+// fonteComNome delega as métricas ao TTF original e declara no PDF o nome
+// exigido pela NT 008. O gerador embute Liberation Sans, metricamente
+// equivalente à Arial, como Arial e Microsoft Sans Serif.
+type fonteComNome struct {
+	foliofont.Face
+	nome string
+}
+
+func (f fonteComNome) PostScriptName() string { return f.nome }
 
 func NewRenderer() (*Renderer, error) {
 	logoData, err := directAssets.ReadFile("assets/logo-nfse.png")
@@ -35,11 +47,43 @@ func NewRenderer() (*Renderer, error) {
 	if err != nil {
 		return nil, fmt.Errorf("folio direto: parse logo: %w", err)
 	}
+	regularData, err := directAssets.ReadFile("assets/fonts/LiberationSans-Regular.ttf")
+	if err != nil {
+		return nil, fmt.Errorf("folio direto: fonte regular: %w", err)
+	}
+	regularBase, err := foliofont.ParseFont(regularData)
+	if err != nil {
+		return nil, fmt.Errorf("folio direto: parse fonte regular: %w", err)
+	}
+	boldData, err := directAssets.ReadFile("assets/fonts/LiberationSans-Bold.ttf")
+	if err != nil {
+		return nil, fmt.Errorf("folio direto: fonte negrito: %w", err)
+	}
+	boldBase, err := foliofont.ParseFont(boldData)
+	if err != nil {
+		return nil, fmt.Errorf("folio direto: parse fonte negrito: %w", err)
+	}
+	regularFace := fonteComNome{Face: regularBase, nome: "MicrosoftSansSerif"}
+	boldFace := fonteComNome{Face: boldBase, nome: "Arial-BoldMT"}
 	return &Renderer{
-		regular: foliofont.Helvetica,
-		bold:    foliofont.HelveticaBold,
-		logo:    logo,
+		regularFace: regularFace,
+		boldFace:    boldFace,
+		regular:     foliofont.NewEmbeddedFont(regularFace),
+		bold:        foliofont.NewEmbeddedFont(boldFace),
+		logo:        logo,
 	}, nil
+}
+
+// paraRenderizacao cria um conjunto de fontes embutidas exclusivo da requisição:
+// EmbeddedFont registra os glifos usados e não é seguro para uso concorrente.
+func (r *Renderer) paraRenderizacao() *Renderer {
+	return &Renderer{
+		regularFace: r.regularFace,
+		boldFace:    r.boldFace,
+		regular:     foliofont.NewEmbeddedFont(r.regularFace),
+		bold:        foliofont.NewEmbeddedFont(r.boldFace),
+		logo:        r.logo,
+	}
 }
 
 func (r *Renderer) Renderizar(ctx context.Context, doc presentation.DocumentoDanfse) ([]byte, error) {
@@ -56,35 +100,13 @@ func (r *Renderer) Renderizar(ctx context.Context, doc presentation.DocumentoDan
 		})
 	}
 	page := pdfDoc.AddPage()
-	r.desenharPagina(page, doc)
+	renderer := r.paraRenderizacao()
+	renderer.desenharPagina(page, doc)
 	var buf bytes.Buffer
 	if _, err := pdfDoc.WriteToWithContext(ctx, &buf, document.WriteOptions{Deterministic: true}); err != nil {
 		return nil, fmt.Errorf("folio direto: serialização: %w", err)
 	}
-	return ajustarFontesPDF(buf.Bytes()), nil
-}
-
-// ajustarFontesPDF renomeia as fontes padrão embutidas pelo gerador para os
-// nomes exigidos pela NT 008 (Arial e Microsoft Sans Serif), preservando os
-// offsets da tabela xref ao manter o mesmo comprimento dos trechos.
-func ajustarFontesPDF(pdf []byte) []byte {
-	repl := []struct {
-		old string
-		new string
-	}{
-		{
-			"/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding ",
-			"/BaseFont /Arial-BoldMT/Encoding /WinAnsiEncoding    ",
-		},
-		{
-			"/BaseFont /Helvetica /Encoding /WinAnsiEncoding ",
-			"/BaseFont /MSSansSerif/Encoding /WinAnsiEncoding",
-		},
-	}
-	for _, r := range repl {
-		pdf = bytes.ReplaceAll(pdf, []byte(r.old), []byte(r.new))
-	}
-	return pdf
+	return buf.Bytes(), nil
 }
 
 func (r *Renderer) desenharPagina(page *document.Page, doc presentation.DocumentoDanfse) {
@@ -442,9 +464,6 @@ func (r *Renderer) desenharBlocoSuprimido(page *document.Page, topCM float64, va
 	width := bodyRight() - bodyLeft() - 2
 	text := fit(valor, r.regular, size, width)
 	textTop := topCM + (alturaCM-(size/cmPt))/2
-	if valorEstiloConformidade(valor) {
-		page.AddRectFilled(bodyLeft()+1, topToPDFY(textTop+size/cmPt+0.04), width, size/cmPt+0.08, grayHeaderRGB)
-	}
 	r.centerText(page, text, bodyLeft()+1, textTop, width, size, r.regular)
 }
 
