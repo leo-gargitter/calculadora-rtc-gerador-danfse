@@ -1,7 +1,6 @@
 package renderer
 
 import (
-	"bytes"
 	"context"
 	"strings"
 	"testing"
@@ -9,21 +8,7 @@ import (
 	"danfse-service/internal/domain/presentation"
 )
 
-func TestAjustarFontesPDFMantemTamanhoENomesDaNT(t *testing.T) {
-	entrada := []byte("/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /BaseFont /Helvetica /Encoding /WinAnsiEncoding ")
-	saida := ajustarFontesPDF(entrada)
-	if len(saida) != len(entrada) {
-		t.Fatalf("tamanho alterado: %d != %d", len(saida), len(entrada))
-	}
-	if !bytes.Contains(saida, []byte("/BaseFont /Arial-BoldMT")) {
-		t.Fatalf("fonte negrito não renomeada para Arial: %s", saida)
-	}
-	if !bytes.Contains(saida, []byte("/BaseFont /MSSansSerif")) {
-		t.Fatalf("fonte regular não renomeada para Microsoft Sans Serif: %s", saida)
-	}
-}
-
-func TestRenderer_ConformidadeFontesEQRCodeImagem(t *testing.T) {
+func TestRenderer_ConformidadeFontesEmbutidasEQRCodeImagem(t *testing.T) {
 	r, err := NewRenderer()
 	if err != nil {
 		t.Fatal(err)
@@ -52,11 +37,17 @@ func TestRenderer_ConformidadeFontesEQRCodeImagem(t *testing.T) {
 		t.Fatal(err)
 	}
 	texto := string(pdf)
-	if !strings.Contains(texto, "/BaseFont /Arial-BoldMT") {
+	if !strings.Contains(texto, "Arial-BoldMT") {
 		t.Fatal("PDF sem fonte Arial negrito")
 	}
-	if !strings.Contains(texto, "/BaseFont /MSSansSerif") {
+	if !strings.Contains(texto, "MicrosoftSansSerif") {
 		t.Fatal("PDF sem fonte Microsoft Sans Serif")
+	}
+	if n := strings.Count(texto, "/FontFile2"); n < 2 {
+		t.Fatalf("fontes declaradas sem FontFile2: encontradas %d", n)
+	}
+	if strings.Contains(texto, "/BaseFont /Helvetica") {
+		t.Fatal("PDF ainda declara Helvetica padrão sem embutimento")
 	}
 	if n := strings.Count(texto, "/Subtype /Image"); n < 2 {
 		t.Fatalf("esperado logo e QR Code como imagens, encontradas %d imagens", n)

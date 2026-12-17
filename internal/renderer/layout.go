@@ -145,15 +145,23 @@ func cm(v float64) float64 {
 }
 
 // baselineFromTop retorna a linha de base Y PDF para texto posicionado em topCM com
-// o tamanho de fonte dado.  Usa o Ascent da fonte Standard escalado para o
-// tamanho da fonte, que é a forma correta de calcular a linha de base — NÃO
-// topY − size.
-func baselineFromTop(topCM float64, size float64, ef *foliofont.Standard) float64 {
+// o tamanho de fonte dado. Usa a altura de maiúscula do TTF embutido (ou o
+// ascent como fallback) escalada para o tamanho da fonte — NÃO topY − size.
+func baselineFromTop(topCM float64, size float64, ef *foliofont.EmbeddedFont) float64 {
 	y := topToPDFY(topCM)
-	if ef == nil {
+	if ef == nil || ef.Face() == nil {
 		return y - size // fallback: aproximado
 	}
-	return y - ef.Ascent(size) - size*standardFontBaselineAdjustment
+	face := ef.Face()
+	upem := face.UnitsPerEm()
+	if upem <= 0 {
+		return y - size
+	}
+	altura := face.CapHeight()
+	if altura <= 0 {
+		altura = face.Ascent()
+	}
+	return y - float64(altura)/float64(upem)*size - size*standardFontBaselineAdjustment
 }
 
 // --- Auxiliares da grade (cm → pt) ---

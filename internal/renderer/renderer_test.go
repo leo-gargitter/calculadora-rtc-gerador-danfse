@@ -11,8 +11,6 @@ import (
 	"danfse-service/internal/domain/models"
 	"danfse-service/internal/domain/presentation"
 	"danfse-service/internal/service"
-
-	"github.com/carlos7ags/folio/document"
 )
 
 func TestRenderer_ProducesA4PDF(t *testing.T) {
@@ -421,9 +419,11 @@ func TestRenderer_SimplesNacionalVisivelESuprimido(t *testing.T) {
 			Visivel:        true,
 		},
 	}
-	page := document.NewDocument(document.PageSizeA4).AddPage()
-	r.desenharSimplesNacional(page, docVisivel, montarLayoutPagina(docVisivel), 0)
-	conteudo := string(page.ContentStream().Bytes())
+	pdf, err := r.Renderizar(context.Background(), docVisivel)
+	if err != nil {
+		t.Fatal(err)
+	}
+	conteudo := pdfText(t, writePDFToTempDir(t, "simples-visivel.pdf", pdf))
 	for _, esperado := range []string{
 		"SIMPLES NACIONAL",
 		"Receita Bruta no Simples Nacional",
@@ -441,9 +441,11 @@ func TestRenderer_SimplesNacionalVisivelESuprimido(t *testing.T) {
 			MensagemSupressao: "DADOS DO SIMPLES NACIONAL SUPRIMIDOS - PRESTADOR/FORNECEDOR NÃO OPTANTE",
 		},
 	}
-	pageSuprimida := document.NewDocument(document.PageSizeA4).AddPage()
-	r.desenharSimplesNacional(pageSuprimida, docSuprimido, montarLayoutPagina(docSuprimido), 0)
-	conteudoSuprimido := string(pageSuprimida.ContentStream().Bytes())
+	pdfSuprimido, err := r.Renderizar(context.Background(), docSuprimido)
+	if err != nil {
+		t.Fatal(err)
+	}
+	conteudoSuprimido := pdfText(t, writePDFToTempDir(t, "simples-suprimido.pdf", pdfSuprimido))
 	if !strings.Contains(conteudoSuprimido, "DADOS DO SIMPLES NACIONAL SUPRIMIDOS") {
 		t.Fatalf("mensagem de supressão do Simples Nacional não foi renderizada: %s", conteudoSuprimido)
 	}

@@ -1,0 +1,12 @@
+Este projeto incorpora as fontes Liberation Sans (Regular e Bold), versão 1.07.4,
+embutidas nos PDFs gerados via folio (TTFs em internal/renderer/assets/fonts/).
+
+Liberation Sans é distribuída sob a SIL Open Font License, Version 1.1.
+Copyright (c) 2010 Google Corporation (Arimo); Copyright (c) 2012 Red Hat, Inc.
+Licença completa em docs/LICENSE-LIBERATION-SANS.txt e em
+https://scripts.sil.org/OFL.
+
+Para atender à nomenclatura tipográfica exigida pela NT 008, os dicionários de
+fonte do PDF declaram o TTF embutido com os nomes Arial-BoldMT (negrito) e
+MicrosoftSansSerif (regular). Liberation Sans é metricamente compatível com
+Arial.
