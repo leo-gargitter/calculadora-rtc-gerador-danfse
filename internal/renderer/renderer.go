@@ -305,13 +305,25 @@ func (r *Renderer) desenharTributacaoFederal(page *document.Page, doc presentati
 	}
 }
 
+func rotulosAjustesBaseCalculo(doc presentation.DocumentoDanfse) (ajustes, baseAposAjustes string) {
+	versao := doc.Cabecalho.VersaoDANFSe
+	if versao == "" {
+		versao = labelDANFSeVersao
+	}
+	if versao == "DANFSe v2.1" {
+		return labelAjustesBaseCalculo, labelBCPosAjustes
+	}
+	return labelExclusoesReducoesBC, labelBCPosExclusoes
+}
+
 func (r *Renderer) desenharTributacaoIBSCBS(page *document.Page, doc presentation.DocumentoDanfse, layout pageLayout, shift float64) {
 	r.desenharSecao(page, layout.ibsTop+shift, labelTribIBSCBS)
 	ibs := doc.Tributacoes.IBSCBS
+	rotuloAjustes, rotuloBaseAposAjustes := rotulosAjustesBaseCalculo(doc)
 	r.desenharCampo(page, colunaX(1), layout.ibsTop+shift, larguraColunas(1, 1)/cmPt, labelCSTcClassTrib, ibs.CSTcClassTrib, false)
 	r.desenharCampo(page, colunaX(2), layout.ibsTop+shift, larguraColunas(2, 2)/cmPt, labelIndOpCodIBGELocalidadeUF, ibs.IndOpCodIBGELocalidadeUF, false)
-	r.desenharCampo(page, colunaX(0), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(0, 1)/cmPt, labelExclusoesReducoesBC, ibs.ExclusoesReducoesBC, false)
-	r.desenharCampo(page, colunaX(1), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(1, 1)/cmPt, labelBCPosExclusoes, ibs.BCPosExclusoes, false)
+	r.desenharCampo(page, colunaX(0), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(0, 1)/cmPt, rotuloAjustes, ibs.ExclusoesReducoesBC, false)
+	r.desenharCampo(page, colunaX(1), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(1, 1)/cmPt, rotuloBaseAposAjustes, ibs.BCPosExclusoes, false)
 	redAliq := ibs.RedAliqIBSRedAliqCBS
 	if redAliq == "-" {
 		redAliq = "N/D"

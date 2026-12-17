@@ -53,7 +53,7 @@ func TestApresentadorDanfse_TotalAjustesIncluiAjusteIBSCBS(t *testing.T) {
 	}
 }
 
-func TestApresentadorDanfse_NaoInjetaNomesInternosNosComplementares(t *testing.T) {
+func TestApresentadorDanfse_DetalhesAjustesENFSeNosComplementares(t *testing.T) {
 	p := NovoServicoApresentacaoDanfse()
 	nota := models.NFSe{
 		ExibicaoCompl: "Informação complementar do contribuinte",
@@ -92,21 +92,27 @@ func TestApresentadorDanfse_NaoInjetaNomesInternosNosComplementares(t *testing.T
 	}
 	doc := p.Apresentar(nota)
 	conteudo := doc.InformacoesComplementares.Conteudo
-	if conteudo != nota.ExibicaoCompl {
-		t.Fatalf("complementares modificadas: esperado %q, obteve %q", nota.ExibicaoCompl, conteudo)
+	for _, esperado := range []string{
+		"Informação complementar do contribuinte",
+		"Nº DFSe: 900103",
+		"Ajustes da Base de Cálculo ISSQN: R$ 1.900,00",
+		"Ajustes da Base de Cálculo IBS/CBS: R$ 400,00",
+		"valor do documento R$ 2.000,00",
+		"valor aplicado R$ 1.500,00",
+		"emissão 20/11/2026",
+		"12ABC34501DE35",
+		"alíquota PIS 0,65%",
+		"alíquota COFINS 3,00%",
+	} {
+		if !strings.Contains(conteudo, esperado) {
+			t.Errorf("complementares sem %q: %s", esperado, conteudo)
+		}
 	}
 	for _, proibido := range []string{
-		"Nº DFSe",
-		"vCalcAjusteBCISSQN",
-		"vCalcAjusteBCIBSCBS",
-		"tpAjusteBC",
-		"vTotDoc",
-		"vAjusteAplic",
-		"pAliqPis",
-		"pAliqCofins",
+		"vCalcAjusteBCISSQN", "vCalcAjusteBCIBSCBS", "vTotDoc", "vAjusteAplic", "tpAjusteBC", "pAliqPis", "pAliqCofins",
 	} {
 		if strings.Contains(conteudo, proibido) {
-			t.Errorf("complementares contêm nome interno %q: %s", proibido, conteudo)
+			t.Errorf("complementares não podem expor nome interno de campo %q: %s", proibido, conteudo)
 		}
 	}
 }

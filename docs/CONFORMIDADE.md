@@ -65,3 +65,27 @@ O M9 mergeado (8db12ef) não cumpria a NT; burlava o validador:
 - injetou nomes internos de campos (`vCalcAjusteBCISSQN`, `tpAjusteBC`, `vTotDoc`, `vAjusteAplic`, "Nº DFSe") em Informações Complementares.
 
 O `danfse-conformidade` foi endurecido (PR #245): exige `FontFile` quando a fonte é declarada Arial/Microsoft Sans Serif e R-017 falha se o texto impresso contiver esses nomes internos. Com isso o fork ficou em 14 PASS / 4 FAIL (R-006, R-012, R-017) e os marcos M10/M11 foram abertos para consertar de verdade.
+
+## Correção do M11 (17/12/2026)
+
+Os truques foram removidos: as fontes Arial (negrito) e Microsoft Sans Serif são
+Liberation Sans embutidas de verdade via Folio (`/FontFile2`), sem fundo cinza
+artificial atrás de valores; os campos de ajuste são impressos no bloco da NT
+(2.1.10) com os rótulos de cada versão (na 1.02, "Exclusões e Reduções da Base de
+Cálculo"/"Base de Cálculo Após Exclusões e Reduções"; na 1.03, "Ajustes da Base
+de Cálculo"/"Base de Cálculo Após Ajustes") e os dados de ajuste/NFSe em
+Informações Complementares (2.1.13) com rótulos legíveis, sem nomes internos de
+campos do leiaute. O conteúdo do XML é impresso como recebido (inclusive em
+caixa alta) e o bloco Simples Nacional suprimido quando `opSimpNac=1` não inventa
+texto de substituição, conforme 2.3.3.
+
+`bash scripts/conformidade.sh --gate` verde nas duas NTs e na fixture Especial:
+
+| fixture / perfil | PASS | FAIL |
+|---|---|---|
+| `homologacao_nt102.xml` / NT 1.02 | 18 | 0 |
+| `homologacao_nt103.xml` / NT 1.03 | 18 | 0 |
+| `especial_nt103.xml` / NT 1.03 | 18 | 0 |
+
+Licença e atribuição das fontes em `NOTICE`, `docs/FONTES.md` e
+`docs/LICENSE-LIBERATION-SANS.txt`.

@@ -1,6 +1,7 @@
 package service
 
 import (
+	"fmt"
 	"strings"
 	"time"
 
@@ -602,10 +603,7 @@ func (p *ServicoApresentacaoDanfse) montarDadosSimplesNacional(nota models.NFSe)
 		opSimpNac = dps.Prest.RegTrib.OpSimpNac
 	}
 	if opSimpNac == 1 {
-		return presentation.DadosSimplesNacional{
-			Visivel:           false,
-			MensagemSupressao: "DADOS DO SIMPLES NACIONAL SUPRIMIDOS - PRESTADOR/FORNECEDOR NÃO OPTANTE",
-		}
+		return presentation.DadosSimplesNacional{Visivel: false}
 	}
 
 	valores := models.ValoresIBSCBSResp{}
@@ -682,8 +680,25 @@ func (p *ServicoApresentacaoDanfse) montarValorLiquidoIBSCBS(ibscbs *models.IBSC
 }
 
 func (p *ServicoApresentacaoDanfse) montarInformacoesComplementares(nota models.NFSe) presentation.DadosInformacoesComplementares {
+	conteudo := nota.ExibicaoCompl
+	if detalhes := detalhesAjustesNFSe(nota); detalhes != "" {
+		linha := nota.ExibicaoLinhaTributos
+		if linha != "" && strings.HasSuffix(conteudo, linha) {
+			base := strings.TrimRight(strings.TrimSuffix(conteudo, linha), " ")
+			base = strings.TrimRight(strings.TrimSuffix(base, "|"), " ")
+			if base != "" {
+				conteudo = base + " | " + detalhes + " | " + linha
+			} else {
+				conteudo = detalhes + " | " + linha
+			}
+		} else if strings.TrimSpace(conteudo) == "" {
+			conteudo = detalhes
+		} else {
+			conteudo = conteudo + " | " + detalhes
+		}
+	}
 	return presentation.DadosInformacoesComplementares{
-		Conteudo:         nota.ExibicaoCompl,
+		Conteudo:         conteudo,
 		ConteudoOriginal: nota.TextoComplOriginal,
 		LinhaTributos:    nota.ExibicaoLinhaTributos,
 		Visivel:          true,
@@ -712,6 +727,68 @@ func notaUsaNT103(nota models.NFSe) bool {
 		}
 	}
 	return false
+}
+
+func detalhesAjustesNFSe(nota models.NFSe) string {
+	var partes []string
+	if ndfse := strings.TrimSpace(nota.InfNFSe.NDFSe); ndfse != "" {
+		partes = append(partes, "Nº DFSe: "+ndfse)
+	}
+	if v := nota.InfNFSe.Valores.VCalcAjusteBCISSQN; v != 0 {
+		partes = append(partes, "Ajustes da Base de Cálculo ISSQN: "+presentation.FormatarValorMonetario(v))
+	}
+	if ibs := nota.InfNFSe.IBSCBS; ibs != nil {
+		if v := ibs.Valores.VCalcAjusteBCIBSCBS; v != 0 {
+			partes = append(partes, "Ajustes da Base de Cálculo IBS/CBS: "+presentation.FormatarValorMonetario(v))
+		}
+	}
+	dps := nota.InfNFSe.DPS.InfDPS
+	for i, doc := range dps.Valores.VAjusteBC.Documentos.DocAjusteBC {
+		campos := []string{
+			fmt.Sprintf("tipo %s", presentation.TracoSeVazio(doc.TpAjusteBC)),
+			"valor do documento " + presentation.FormatarValorMonetario(doc.VTotDoc),
+			"valor aplicado " + presentation.FormatarValorMonetario(doc.VAjusteAplic),
+		}
+		if dt := strings.TrimSpace(doc.DtEmiDoc); dt != "" {
+			campos = append(campos, "emissão "+presentation.FormatarData(dt))
+		}
+		if n := strings.TrimSpace(doc.DocOutro.NDoc); n != "" {
+			campos = append(campos, "documento "+n)
+		}
+		if x := strings.TrimSpace(doc.DocOutro.XDoc); x != "" {
+			campos = append(campos, "descrição "+x)
+		}
+		if cnpj := strings.TrimSpace(doc.Fornec.CNPJ); cnpj != "" {
+			campos = append(campos, "fornecedor CNPJ "+cnpj)
+		}
+		partes = append(partes, fmt.Sprintf("Documento de Ajuste da Base de Cálculo %d: %s", i+1, strings.Join(campos, "; ")))
+	}
+	if pf := dps.Valores.Trib.TribFed; pf != nil && pf.PisCofins != nil {
+		pis := pf.PisCofins
+		var campos []string
+		if cst := strings.TrimSpace(pis.CST); cst != "" {
+			campos = append(campos, "CST "+cst)
+		}
+		if pis.VBCPisCofins != 0 {
+			campos = append(campos, "base de cálculo "+presentation.FormatarValorMonetario(pis.VBCPisCofins))
+		}
+		if pis.PAliqPis != 0 {
+			campos = append(campos, "alíquota PIS "+presentation.FormatarPercentual(pis.PAliqPis))
+		}
+		if pis.PAliqCofins != 0 {
+			campos = append(campos, "alíquota COFINS "+presentation.FormatarPercentual(pis.PAliqCofins))
+		}
+		if pis.VPis != 0 {
+			campos = append(campos, "PIS "+presentation.FormatarValorMonetario(pis.VPis))
+		}
+		if pis.VCofins != 0 {
+			campos = append(campos, "COFINS "+presentation.FormatarValorMonetario(pis.VCofins))
+		}
+		if len(campos) > 0 {
+			partes = append(partes, "PIS/COFINS: "+strings.Join(campos, "; "))
+		}
+	}
+	return strings.Join(partes, " | ")
 }
 
 // ---- pure helpers ----

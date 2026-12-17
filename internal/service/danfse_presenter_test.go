@@ -2516,8 +2516,8 @@ func TestApresentadorDanfse_DadosSimplesNacionalSuprimidoNaoOptante(t *testing.T
 	if documento.SimplesNacional.Visivel {
 		t.Fatal("bloco Simples Nacional deveria ser suprimido quando opSimpNac=1 (NT 2.3.3)")
 	}
-	if documento.SimplesNacional.MensagemSupressao == "" {
-		t.Fatal("mensagem de supressão do Simples Nacional deveria ser preenchida")
+	if documento.SimplesNacional.MensagemSupressao != "" {
+		t.Fatalf("bloco suprimido do Simples Nacional (NT 2.3.3) não deve inventar mensagem: %q", documento.SimplesNacional.MensagemSupressao)
 	}
 	if documento.SimplesNacional.ReceitaBrutaSN != "" {
 		t.Fatalf("valores do Simples não deveriam ser preenchidos quando suprimido: %q", documento.SimplesNacional.ReceitaBrutaSN)
