@@ -11,4 +11,4 @@ O loop contínuo enfileira o primeiro `[ ]` no devloop. Marco fecha com build/ve
 - [x] M7 — NT 1.03: cabeçalho DANFSe v2.1, bloco Dados do Simples Nacional (2.1.11/2.1.12), renumeração e supressão 2.3.3
 - [x] M8 — NT 1.03: DANFSe Especial (seção 3 + Anexo II)
 - [x] M9 — validação com danfse-conformidade: `bash scripts/conformidade.sh --gate` verde nas duas NTs (fixture padrão; e Especial na 1.03), CHANGELOG, release v1.1.0
-- [x] DONE — todos os marcos verdes
+- [x] DONE — todos os marcos verdes (build/vet/test, gofmt e `scripts/conformidade.sh --gate` verdes)
