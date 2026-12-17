@@ -52,6 +52,13 @@ func (p *ServicoApresentacaoDanfse) Apresentar(nota models.NFSe) presentation.Do
 	// ---- Canhoto ----
 	documento.Canhoto = presentation.DadosCanhoto{Visivel: true}
 
+	// ---- DANFSe Especial (NT 008 v1.03, seção 3 e Anexo II) ----
+	if notaEhDanfseEspecial(nota) {
+		p.ajustarDocumentoEspecial(&documento, nota)
+		especial := p.montarEspecial(nota, documento)
+		documento.Especial = &especial
+	}
+
 	return documento
 }
 
@@ -234,11 +241,13 @@ func (p *ServicoApresentacaoDanfse) montarTomador(t models.Tomador) presentation
 
 func (p *ServicoApresentacaoDanfse) montarDestinatario(nota models.NFSe) presentation.SecaoParte {
 	dps := nota.InfNFSe.DPS.InfDPS
-	possuiDestinatario := dps.IBSCBS != nil && dps.IBSCBS.Dest != nil
-	if !possuiDestinatario {
+	destinatario := dps.Dest
+	if destinatario == nil && dps.IBSCBS != nil {
+		destinatario = dps.IBSCBS.Dest
+	}
+	if destinatario == nil {
 		return presentation.SecaoParte{Visivel: false}
 	}
-	destinatario := dps.IBSCBS.Dest
 
 	// Check if destinatario == tomador
 	if p.destinatarioEhTomador(nota) {
@@ -723,7 +732,10 @@ func (p *ServicoApresentacaoDanfse) destinatarioEhTomador(nota models.NFSe) bool
 	if toma == nil {
 		return false
 	}
-	destinatario := dps.IBSCBS.Dest
+	destinatario := dps.Dest
+	if destinatario == nil && dps.IBSCBS != nil {
+		destinatario = dps.IBSCBS.Dest
+	}
 	if destinatario == nil {
 		return false
 	}

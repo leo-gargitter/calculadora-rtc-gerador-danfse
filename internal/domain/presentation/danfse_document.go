@@ -25,6 +25,7 @@ type SecaoParte struct {
 	MensagemSupressao  string
 	SimplesNacional    string
 	RegimeApuracaoSN   string
+	RegimeApuracaoIBS  string
 }
 
 // Secao representa uma faixa horizontal com título (Serviço, Tributação, etc.).
@@ -193,4 +194,5 @@ type DocumentoDanfse struct {
 	Totais                    DadosTotais
 	InformacoesComplementares DadosInformacoesComplementares
 	Canhoto                   DadosCanhoto
+	Especial                  *DadosEspecial
 }

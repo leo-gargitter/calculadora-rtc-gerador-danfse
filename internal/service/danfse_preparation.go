@@ -134,6 +134,13 @@ func (g *ServicoPreparacaoDanfse) enriquecerMunicipios(notaFiscal *models.NFSe) 
 		}
 	}
 
+	if dest := notaFiscal.InfNFSe.DPS.InfDPS.Dest; dest != nil && dest.End != nil && dest.End.EndNac != nil {
+		if nome, uf, encontrado := g.resolverMunicipio(dest.End.EndNac.CMun); encontrado {
+			dest.End.EndNac.XMun = nome
+			dest.End.EndNac.UF = uf
+		}
+	}
+
 	if dadosIBSCBS := notaFiscal.InfNFSe.DPS.InfDPS.IBSCBS; dadosIBSCBS != nil && dadosIBSCBS.Dest != nil && dadosIBSCBS.Dest.End != nil && dadosIBSCBS.Dest.End.EndNac != nil {
 		if nome, uf, encontrado := g.resolverMunicipio(dadosIBSCBS.Dest.End.EndNac.CMun); encontrado {
 			dadosIBSCBS.Dest.End.EndNac.XMun = nome
@@ -145,6 +152,16 @@ func (g *ServicoPreparacaoDanfse) enriquecerMunicipios(notaFiscal *models.NFSe) 
 		if nome, uf, encontrado := g.resolverMunicipio(interm.End.EndNac.CMun); encontrado {
 			interm.End.EndNac.XMun = nome
 			interm.End.EndNac.UF = uf
+		}
+	}
+
+	if ibscbsDPS := notaFiscal.InfNFSe.DPS.InfDPS.IBSCBS; ibscbsDPS != nil {
+		for i := range ibscbsDPS.Imoveis {
+			imovel := &ibscbsDPS.Imoveis[i]
+			if nome, uf, encontrado := g.resolverMunicipio(imovel.CMun); encontrado {
+				imovel.XMun = nome
+				imovel.UF = uf
+			}
 		}
 	}
 
@@ -256,8 +273,8 @@ func truncarTextoComplPreservandoTotais(textoBase, linhaTributos string, limite 
 func montarTextoCompl(nota *models.NFSe) string {
 	type campo struct{ label, valor string }
 	inscImob := strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.Serv.Obra.InscImobFisc)
-	if inscImob == "" && nota.InfNFSe.DPS.InfDPS.IBSCBS != nil && nota.InfNFSe.DPS.InfDPS.IBSCBS.Imovel != nil {
-		inscImob = strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.IBSCBS.Imovel.InscImobFisc)
+	if inscImob == "" && nota.InfNFSe.DPS.InfDPS.IBSCBS != nil && len(nota.InfNFSe.DPS.InfDPS.IBSCBS.Imoveis) > 0 {
+		inscImob = strings.TrimSpace(nota.InfNFSe.DPS.InfDPS.IBSCBS.Imoveis[0].InscImobFisc)
 	}
 	var itemPedParts []string
 	for _, item := range nota.InfNFSe.DPS.InfDPS.Serv.InfoCompl.GItemPed {
