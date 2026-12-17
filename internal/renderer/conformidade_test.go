@@ -55,8 +55,8 @@ func TestRenderer_ConformidadeFontesEmbutidasEQRCodeImagem(t *testing.T) {
 	if !strings.Contains(texto, "MicrosoftSansSerif") {
 		t.Fatal("PDF sem fonte Microsoft Sans Serif")
 	}
-	if !strings.Contains(texto, "/FontFile") {
-		t.Fatal("PDF sem /FontFile: fontes declaradas não foram embutidas")
+	if n := strings.Count(texto, "/FontFile"); n < 2 {
+		t.Fatalf("esperado /FontFile para as fontes regular e negrito, encontrados %d", n)
 	}
 	if n := strings.Count(texto, "/FontFile2"); n < 2 {
 		t.Fatalf("esperado /FontFile2 (TTF embutido) para as fontes regular e negrito, encontrados %d", n)
