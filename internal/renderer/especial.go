@@ -80,6 +80,103 @@ type campoEspecial struct {
 	sombreado bool
 }
 
+type especialMetrics struct {
+	scale         float64
+	rowHeightCM   float64
+	titleHeightCM float64
+	valueOffsetCM float64
+	labelSizePt   float64
+	valueSizePt   float64
+	titleSizePt   float64
+}
+
+func novasMetricasEspeciais(scale float64) especialMetrics {
+	if scale <= 0 {
+		scale = 1
+	}
+	return especialMetrics{
+		scale:         scale,
+		rowHeightCM:   especialRowHeightCM * scale,
+		titleHeightCM: especialTitleHeightCM * scale,
+		valueOffsetCM: especialValueOffsetCM * scale,
+		labelSizePt:   labelSizePt * scale,
+		valueSizePt:   valueSizePt * scale,
+		titleSizePt:   titleSizePt * scale,
+	}
+}
+
+func alturaBlocosEspecial(doc presentation.DocumentoDanfse) float64 {
+	esp := doc.Especial
+	if esp == nil {
+		esp = &presentation.DadosEspecial{}
+	}
+	total := 0.0
+	parte := func(p presentation.SecaoParte) {
+		total += especialTitleHeightCM
+		if !p.Visivel {
+			total += especialRowHeightCM
+			return
+		}
+		total += 4 * especialRowHeightCM
+	}
+
+	parte(doc.Partes.Emitente)
+	parte(doc.Partes.Tomador)
+	parte(doc.Partes.Destinatario)
+	parte(doc.Partes.Intermediario)
+
+	total += especialTitleHeightCM + 4*especialRowHeightCM
+
+	if len(esp.Imoveis) > 0 {
+		n := len(esp.Imoveis)
+		if n > 5 {
+			n = 5
+		}
+		linhas := 4 + (n-1)*3
+		if len(esp.Imoveis) > 5 || esp.TemMaisImoveis {
+			linhas++
+		}
+		total += especialTitleHeightCM + float64(linhas)*especialRowHeightCM
+	}
+	if esp.TemBensMoveis {
+		linhas := len(esp.BensMoveis)
+		switch {
+		case linhas == 0:
+			linhas = 1
+		case linhas > 10:
+			linhas = 11
+		}
+		total += especialTitleHeightCM + float64(linhas)*especialRowHeightCM
+	}
+	if len(esp.Condominios) > 0 {
+		total += especialTitleHeightCM + 3*especialRowHeightCM
+	}
+	total += especialTitleHeightCM + 2*especialRowHeightCM
+	total += especialTitleHeightCM + 4*especialRowHeightCM
+	if esp.SimplesVisivel {
+		total += especialTitleHeightCM + 3*especialRowHeightCM
+	}
+	total += especialTitleHeightCM + 2*especialRowHeightCM
+	total += especialTitleHeightCM
+	return total
+}
+
+func calcularMetricasEspeciais(doc presentation.DocumentoDanfse, cursorInicial, limite float64) especialMetrics {
+	base := alturaBlocosEspecial(doc)
+	disponivel := limite - cursorInicial - (complementaryLineStepCM + 0.05)
+	if base <= 0 || disponivel <= 0 {
+		return novasMetricasEspeciais(1)
+	}
+	scale := 1.0
+	if base > disponivel {
+		scale = disponivel / base
+	}
+	if scale < 0.30 {
+		scale = 0.30
+	}
+	return novasMetricasEspeciais(scale)
+}
+
 func (r *Renderer) desenharPaginaEspecial(page *document.Page, doc presentation.DocumentoDanfse) {
 	r.desenharCabecalhoEspecial(page, doc)
 	r.desenharIdentificacaoEspecial(page, doc)
@@ -91,129 +188,141 @@ func (r *Renderer) desenharPaginaEspecial(page *document.Page, doc presentation.
 	if esp == nil {
 		esp = &presentation.DadosEspecial{}
 	}
+	limite := yCanhotoCM
+	if !doc.Canhoto.Visivel {
+		limite = canhotoBottomCM
+	}
+	m := calcularMetricasEspeciais(doc, cursor, limite)
 
-	r.tituloEspecial(page, cursor, labelEspecialDadosNfse)
-	cursor += especialTitleHeightCM
-	cursor = r.desenharParteEspecial(page, cursor, labelEspecialFornecedor, doc.Partes.Emitente, true)
-	cursor = r.desenharParteEspecial(page, cursor, labelEspecialAdquirente, doc.Partes.Tomador, false)
-	cursor = r.desenharParteEspecial(page, cursor, labelEspecialDestinatario, doc.Partes.Destinatario, false)
-	cursor = r.desenharParteEspecial(page, cursor, labelEspecialIntermediario, doc.Partes.Intermediario, false)
+	cursor = r.desenharParteEspecial(page, cursor, labelEspecialFornecedor, doc.Partes.Emitente, true, m)
+	cursor = r.desenharParteEspecial(page, cursor, labelEspecialAdquirente, doc.Partes.Tomador, false, m)
+	cursor = r.desenharParteEspecial(page, cursor, labelEspecialDestinatario, doc.Partes.Destinatario, false, m)
+	cursor = r.desenharParteEspecial(page, cursor, labelEspecialIntermediario, doc.Partes.Intermediario, false, m)
 
-	r.tituloEspecial(page, cursor, labelEspecialOperacao)
-	cursor += especialTitleHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelEspecialCodTribNac, esp.Operacao.CodigoTributacaoNacional, false}, campoEspecial{1, 1, labelEspecialCodNBS, esp.Operacao.CodigoNBS, false}, campoEspecial{2, 2, labelEspecialLocalPrestacao, esp.Operacao.LocalPrestacaoUF, false})
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 2, labelEspecialDescTribNac, esp.Operacao.DescricaoTributacaoNacional, false}, campoEspecial{2, 2, labelEspecialDescNBS, esp.Operacao.DescricaoNBS, false})
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 4, labelEspecialCodAtividadeSN, esp.Operacao.CodigoAtividadeSN, false})
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 4, labelEspecialDescOperacao, esp.Operacao.DescricaoOperacao, false})
-	cursor += especialRowHeightCM
+	r.tituloEspecial(page, cursor, labelEspecialOperacao, m)
+	cursor += m.titleHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelEspecialCodTribNac, esp.Operacao.CodigoTributacaoNacional, false}, campoEspecial{1, 1, labelEspecialCodNBS, esp.Operacao.CodigoNBS, false}, campoEspecial{2, 2, labelEspecialLocalPrestacao, esp.Operacao.LocalPrestacaoUF, false})
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, labelEspecialDescTribNac, esp.Operacao.DescricaoTributacaoNacional, false}, campoEspecial{2, 2, labelEspecialDescNBS, esp.Operacao.DescricaoNBS, false})
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 4, labelEspecialCodAtividadeSN, esp.Operacao.CodigoAtividadeSN, false})
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 4, labelEspecialDescOperacao, esp.Operacao.DescricaoOperacao, false})
+	cursor += m.rowHeightCM
 
 	if len(esp.Imoveis) > 0 {
-		r.tituloEspecial(page, cursor, labelEspecialImoveis)
-		cursor += especialTitleHeightCM
-		for i, im := range esp.Imoveis {
-			if i >= 5 {
-				r.textoSimplesEspecial(page, cursor, "(...)")
-				cursor += especialRowHeightCM
-				break
-			}
+		r.tituloEspecial(page, cursor, labelEspecialImoveis, m)
+		cursor += m.titleHeightCM
+		nImoveis := len(esp.Imoveis)
+		if nImoveis > 5 {
+			nImoveis = 5
+		}
+		for i := 0; i < nImoveis; i++ {
+			im := esp.Imoveis[i]
 			if i == 0 {
-				r.linhaEspecial(page, cursor, campoEspecial{0, 2, labelEspecialCodIBGEMunUF, im.CodigoIBGEMunicipioUF, false}, campoEspecial{2, 1, labelEspecialPercentCoprop, im.PercentualCopropr, false}, campoEspecial{3, 1, labelEspecialDataVenc, im.DataVencimento, false})
-				cursor += especialRowHeightCM
-				r.linhaEspecial(page, cursor, campoEspecial{0, 2, labelEspecialValTotOperImovel, im.ValorTotalOperacao, false}, campoEspecial{2, 2, labelEspecialValDescIncondTot, im.ValorDescontoIncondTot, false})
-				cursor += especialRowHeightCM
-				r.linhaEspecial(page, cursor, campoEspecial{0, 2, labelEspecialValDescCondTot, im.ValorDescontoCondTot, false}, campoEspecial{2, 2, labelEspecialInscImob, im.InscricoesImobiliarias, false})
-				cursor += especialRowHeightCM
-				r.linhaEspecial(page, cursor, campoEspecial{0, 4, labelEspecialCIBEnderecos, im.CIBEnderecos, false})
-				cursor += especialRowHeightCM
+				r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, labelEspecialCodIBGEMunUF, im.CodigoIBGEMunicipioUF, false}, campoEspecial{2, 1, labelEspecialPercentCoprop, im.PercentualCopropr, false}, campoEspecial{3, 1, labelEspecialDataVenc, im.DataVencimento, false})
+				cursor += m.rowHeightCM
+				r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, labelEspecialValTotOperImovel, im.ValorTotalOperacao, false}, campoEspecial{2, 2, labelEspecialValDescIncondTot, im.ValorDescontoIncondTot, false})
+				cursor += m.rowHeightCM
+				r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, labelEspecialValDescCondTot, im.ValorDescontoCondTot, false}, campoEspecial{2, 2, labelEspecialInscImob, im.InscricoesImobiliarias, false})
+				cursor += m.rowHeightCM
+				r.linhaEspecial(page, cursor, m, campoEspecial{0, 4, labelEspecialCIBEnderecos, im.CIBEnderecos, false})
+				cursor += m.rowHeightCM
 			} else {
-				r.linhaEspecial(page, cursor, campoEspecial{0, 1, "", im.CodigoIBGEMunicipioUF, false}, campoEspecial{1, 1, "", im.PercentualCopropr, false}, campoEspecial{2, 1, "", im.ValorTotalOperacao, false}, campoEspecial{3, 1, "", im.DataVencimento, false})
-				cursor += especialRowHeightCM
-				r.linhaEspecial(page, cursor, campoEspecial{0, 2, "", im.ValorDescontoIncondTot, false}, campoEspecial{2, 1, "", im.ValorDescontoCondTot, false}, campoEspecial{3, 1, "", im.CIBEnderecos, false})
-				cursor += especialRowHeightCM
-				r.linhaEspecial(page, cursor, campoEspecial{0, 4, "", im.InscricoesImobiliarias, false})
-				cursor += especialRowHeightCM
+				r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, "", im.CodigoIBGEMunicipioUF, false}, campoEspecial{1, 1, "", im.PercentualCopropr, false}, campoEspecial{2, 1, "", im.ValorTotalOperacao, false}, campoEspecial{3, 1, "", im.DataVencimento, false})
+				cursor += m.rowHeightCM
+				r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, "", im.ValorDescontoIncondTot, false}, campoEspecial{2, 1, "", im.ValorDescontoCondTot, false}, campoEspecial{3, 1, "", im.CIBEnderecos, false})
+				cursor += m.rowHeightCM
+				r.linhaEspecial(page, cursor, m, campoEspecial{0, 4, "", im.InscricoesImobiliarias, false})
+				cursor += m.rowHeightCM
 			}
+		}
+		if len(esp.Imoveis) > 5 || esp.TemMaisImoveis {
+			r.textoSimplesEspecial(page, cursor, "(...)", m)
+			cursor += m.rowHeightCM
 		}
 	}
 
 	if esp.TemBensMoveis {
-		r.tituloEspecial(page, cursor, labelEspecialBensMoveis)
-		cursor += especialTitleHeightCM
+		r.tituloEspecial(page, cursor, labelEspecialBensMoveis, m)
+		cursor += m.titleHeightCM
 		if len(esp.BensMoveis) == 0 {
-			r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelEspecialCodNCM, "-", false}, campoEspecial{1, 2, labelEspecialDescBemMovel, "-", false}, campoEspecial{3, 1, labelEspecialQtdBemMovel, "-", false})
-			cursor += especialRowHeightCM
+			r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelEspecialCodNCM, "-", false}, campoEspecial{1, 2, labelEspecialDescBemMovel, "-", false}, campoEspecial{3, 1, labelEspecialQtdBemMovel, "-", false})
+			cursor += m.rowHeightCM
 		} else {
-			for i, bem := range esp.BensMoveis {
+			nBens := len(esp.BensMoveis)
+			if nBens > 10 {
+				nBens = 10
+			}
+			for i := 0; i < nBens; i++ {
+				bem := esp.BensMoveis[i]
 				if i == 0 {
-					r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelEspecialCodNCM, bem.CodigoNCM, false}, campoEspecial{1, 2, labelEspecialDescBemMovel, bem.Descricao, false}, campoEspecial{3, 1, labelEspecialQtdBemMovel, bem.Quantidade, false})
+					r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelEspecialCodNCM, bem.CodigoNCM, false}, campoEspecial{1, 2, labelEspecialDescBemMovel, bem.Descricao, false}, campoEspecial{3, 1, labelEspecialQtdBemMovel, bem.Quantidade, false})
 				} else {
-					r.linhaEspecial(page, cursor, campoEspecial{0, 1, "", bem.CodigoNCM, false}, campoEspecial{1, 2, "", bem.Descricao, false}, campoEspecial{3, 1, "", bem.Quantidade, false})
+					r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, "", bem.CodigoNCM, false}, campoEspecial{1, 2, "", bem.Descricao, false}, campoEspecial{3, 1, "", bem.Quantidade, false})
 				}
-				cursor += especialRowHeightCM
+				cursor += m.rowHeightCM
+			}
+			if len(esp.BensMoveis) > 10 {
+				r.textoSimplesEspecial(page, cursor, "(...)", m)
+				cursor += m.rowHeightCM
 			}
 		}
 	}
 
 	if len(esp.Condominios) > 0 {
-		r.tituloEspecial(page, cursor, labelEspecialCondominios)
-		cursor += especialTitleHeightCM
+		r.tituloEspecial(page, cursor, labelEspecialCondominios, m)
+		cursor += m.titleHeightCM
 		cond := esp.Condominios[0]
-		r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelEspecialDataVenc, cond.DataVencimento, false}, campoEspecial{1, 1, labelEspecialTipoCobranca, cond.TiposCobranca, false}, campoEspecial{2, 2, labelEspecialValorCobranca, cond.ValoresCobranca, false})
-		cursor += especialRowHeightCM
-		r.linhaEspecial(page, cursor, campoEspecial{0, 2, labelEspecialDescTipoCobranca, cond.DescricoesCobranca, false}, campoEspecial{2, 1, labelEspecialTipoDesconto, cond.TiposDesconto, false}, campoEspecial{3, 1, labelEspecialValorDesconto, cond.ValoresDesconto, false})
-		cursor += especialRowHeightCM
-		r.linhaEspecial(page, cursor, campoEspecial{0, 2, labelEspecialDescTipoDesconto, cond.DescricoesDesconto, false})
-		cursor += especialRowHeightCM
+		r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelEspecialDataVenc, cond.DataVencimento, false}, campoEspecial{1, 1, labelEspecialTipoCobranca, cond.TiposCobranca, false}, campoEspecial{2, 2, labelEspecialValorCobranca, cond.ValoresCobranca, false})
+		cursor += m.rowHeightCM
+		r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, labelEspecialDescTipoCobranca, cond.DescricoesCobranca, false}, campoEspecial{2, 1, labelEspecialTipoDesconto, cond.TiposDesconto, false}, campoEspecial{3, 1, labelEspecialValorDesconto, cond.ValoresDesconto, false})
+		cursor += m.rowHeightCM
+		r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, labelEspecialDescTipoDesconto, cond.DescricoesDesconto, false})
+		cursor += m.rowHeightCM
 	}
 
 	fed := doc.Tributacoes.Federal
-	r.tituloEspecial(page, cursor, labelEspecialFed)
-	cursor += especialTitleHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelIRRF, fed.IRRF, false}, campoEspecial{1, 1, labelEspecialContribPrev, fed.ContribPrevidRet, false}, campoEspecial{2, 2, labelContribSocRet, fed.ContribSocRet, false})
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelPISDebito, fed.PISDebito, false}, campoEspecial{1, 1, labelCOFINSDebito, fed.COFINSDebito, false}, campoEspecial{2, 2, labelDescricaoContribRet, fed.DescContribRet, false})
-	cursor += especialRowHeightCM
+	r.tituloEspecial(page, cursor, labelEspecialFed, m)
+	cursor += m.titleHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelIRRF, fed.IRRF, false}, campoEspecial{1, 1, labelEspecialContribPrev, fed.ContribPrevidRet, false}, campoEspecial{2, 2, labelContribSocRet, fed.ContribSocRet, false})
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelPISDebito, fed.PISDebito, false}, campoEspecial{1, 1, labelCOFINSDebito, fed.COFINSDebito, false}, campoEspecial{2, 2, labelDescricaoContribRet, fed.DescContribRet, false})
+	cursor += m.rowHeightCM
 
 	ibs := doc.Tributacoes.IBSCBS
-	r.tituloEspecial(page, cursor, labelEspecialIBSCBS)
-	cursor += especialTitleHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelCSTcClassTrib, ibs.CSTcClassTrib, false}, campoEspecial{1, 3, labelIndOpCodIBGELocalidadeUF, ibs.IndOpCodIBGELocalidadeUF, false})
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelEspecialAjustesBC, ibs.ExclusoesReducoesBC, false}, campoEspecial{1, 1, labelEspecialBCPosAjustes, ibs.BCPosExclusoes, false}, campoEspecial{2, 1, labelRedAliqIBSRedAliqCBS, ibs.RedAliqIBSRedAliqCBS, false}, campoEspecial{3, 1, labelAliqIBSUFIBSMun, ibs.AliqIBSUFIBSMun, false})
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelAliqEfetMunIBS, ibs.AliqEfetMunIBS, false}, campoEspecial{1, 1, labelValorMunIBS, ibs.ValorMunIBS, false}, campoEspecial{2, 1, labelAliqEfetEstIBS, ibs.AliqEfetEstIBS, false}, campoEspecial{3, 1, labelValorEstIBS, ibs.ValorEstIBS, false})
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelValorTotalIBS, ibs.ValorTotalIBS, false}, campoEspecial{1, 1, labelAliqCBS, ibs.AliqCBS, false}, campoEspecial{2, 1, labelAliqEfetCBS, ibs.AliqEfetCBS, false}, campoEspecial{3, 1, labelValorTotalCBS, ibs.ValorTotalCBS, false})
-	cursor += especialRowHeightCM
+	r.tituloEspecial(page, cursor, labelEspecialIBSCBS, m)
+	cursor += m.titleHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelCSTcClassTrib, ibs.CSTcClassTrib, false}, campoEspecial{1, 3, labelIndOpCodIBGELocalidadeUF, ibs.IndOpCodIBGELocalidadeUF, false})
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelEspecialAjustesBC, ibs.ExclusoesReducoesBC, false}, campoEspecial{1, 1, labelEspecialBCPosAjustes, ibs.BCPosExclusoes, false}, campoEspecial{2, 1, labelRedAliqIBSRedAliqCBS, ibs.RedAliqIBSRedAliqCBS, false}, campoEspecial{3, 1, labelAliqIBSUFIBSMun, ibs.AliqIBSUFIBSMun, false})
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelAliqEfetMunIBS, ibs.AliqEfetMunIBS, false}, campoEspecial{1, 1, labelValorMunIBS, ibs.ValorMunIBS, false}, campoEspecial{2, 1, labelAliqEfetEstIBS, ibs.AliqEfetEstIBS, false}, campoEspecial{3, 1, labelValorEstIBS, ibs.ValorEstIBS, false})
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelValorTotalIBS, ibs.ValorTotalIBS, false}, campoEspecial{1, 1, labelAliqCBS, ibs.AliqCBS, false}, campoEspecial{2, 1, labelAliqEfetCBS, ibs.AliqEfetCBS, false}, campoEspecial{3, 1, labelValorTotalCBS, ibs.ValorTotalCBS, false})
+	cursor += m.rowHeightCM
 
 	if esp.SimplesVisivel {
-		r.tituloEspecial(page, cursor, labelEspecialSimples)
-		cursor += especialTitleHeightCM
-		r.linhaEspecial(page, cursor, campoEspecial{0, 4, labelEspecialReceitaBrutaSN, esp.ReceitaBrutaSN, false})
-		cursor += especialRowHeightCM
-		r.linhaEspecial(page, cursor, campoEspecial{0, 2, labelEspecialAliqTotalIBSSN, esp.AliquotaIBSSN, false}, campoEspecial{2, 2, labelEspecialValorApuradoIBS, esp.ValorIBSSN, false})
-		cursor += especialRowHeightCM
-		r.linhaEspecial(page, cursor, campoEspecial{0, 2, labelEspecialAliqCBSSN, esp.AliquotaCBSSN, false}, campoEspecial{2, 2, labelEspecialValorApuradoCBS, esp.ValorCBSSN, false})
-		cursor += especialRowHeightCM
+		r.tituloEspecial(page, cursor, labelEspecialSimples, m)
+		cursor += m.titleHeightCM
+		r.linhaEspecial(page, cursor, m, campoEspecial{0, 4, labelEspecialReceitaBrutaSN, esp.ReceitaBrutaSN, false})
+		cursor += m.rowHeightCM
+		r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, labelEspecialAliqTotalIBSSN, esp.AliquotaIBSSN, false}, campoEspecial{2, 2, labelEspecialValorApuradoIBS, esp.ValorIBSSN, false})
+		cursor += m.rowHeightCM
+		r.linhaEspecial(page, cursor, m, campoEspecial{0, 2, labelEspecialAliqCBSSN, esp.AliquotaCBSSN, false}, campoEspecial{2, 2, labelEspecialValorApuradoCBS, esp.ValorCBSSN, false})
+		cursor += m.rowHeightCM
 	}
 
 	vt := esp.ValorTotal
-	r.tituloEspecial(page, cursor, labelEspecialValorTotal)
-	cursor += especialTitleHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelEspecialValorOper, vt.ValorOperacao, false}, campoEspecial{1, 1, labelDescontoIncondicionado, vt.DescontoIncond, false}, campoEspecial{2, 1, labelDescontoCondicionado, vt.DescontoCond, false}, campoEspecial{3, 1, labelEspecialTotalRetFed, vt.TotalRetencoesFederais, false})
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor, campoEspecial{0, 1, labelValorLiquidoNfse, vt.ValorLiquido, false}, campoEspecial{1, 1, labelTotalIBSCBS, vt.TotalIBSCBS, false}, campoEspecial{2, 2, labelEspecialValorLiquidoIBS, vt.ValorLiquidoIBSCBS, true})
-	cursor += especialRowHeightCM
+	r.tituloEspecial(page, cursor, labelEspecialValorTotal, m)
+	cursor += m.titleHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelEspecialValorOper, vt.ValorOperacao, false}, campoEspecial{1, 1, labelDescontoIncondicionado, vt.DescontoIncond, false}, campoEspecial{2, 1, labelDescontoCondicionado, vt.DescontoCond, false}, campoEspecial{3, 1, labelEspecialTotalRetFed, vt.TotalRetencoesFederais, false})
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m, campoEspecial{0, 1, labelValorLiquidoNfse, vt.ValorLiquido, false}, campoEspecial{1, 1, labelTotalIBSCBS, vt.TotalIBSCBS, false}, campoEspecial{2, 2, labelEspecialValorLiquidoIBS, vt.ValorLiquidoIBSCBS, true})
+	cursor += m.rowHeightCM
 
-	r.tituloEspecial(page, cursor, labelEspecialInfoCompl)
-	cursor += especialTitleHeightCM
-	limite := yCanhotoCM
-	if !doc.Canhoto.Visivel {
-		limite = canhotoBottomCM
-	}
+	r.tituloEspecial(page, cursor, labelEspecialInfoCompl, m)
+	cursor += m.titleHeightCM
 	available := limite - cursor - 0.05
 	lines := int(math.Floor(available/complementaryLineStepCM + 1e-9))
 	if lines < 1 {
@@ -240,7 +349,7 @@ func (r *Renderer) desenharCabecalhoEspecial(page *document.Page, doc presentati
 }
 
 func (r *Renderer) desenharIdentificacaoEspecial(page *document.Page, doc presentation.DocumentoDanfse) {
-	r.tituloEspecial(page, 1.48, labelEspecialDadosNfse)
+	r.tituloEspecial(page, 1.48, labelEspecialDadosNfse, novasMetricasEspeciais(1))
 
 	r.desenharCelula(page, bodyLeft(), 1.78, 15.30, labelChaveAcessoNfse, doc.Acesso.ChaveAcesso, estiloAcesso)
 	cols := []struct {
@@ -288,78 +397,80 @@ func (r *Renderer) desenharLinhaIdentificacaoEspecial(page *document.Page, top f
 	}
 }
 
-func (r *Renderer) tituloEspecial(page *document.Page, top float64, titulo string) {
+func (r *Renderer) tituloEspecial(page *document.Page, top float64, titulo string, m especialMetrics) {
 	y := topToPDFY(top)
-	h := especialTitleHeightCM * cmPt
+	h := m.titleHeightCM * cmPt
 	page.AddRectFilled(bodyLeft(), y-h, col1CM*cmPt, h, grayHeaderRGB)
-	r.textTop(page, titulo, bodyLeft()+cm(fieldTextInsetCM), top+0.02, titleSizePt, r.bold)
+	r.textTop(page, titulo, bodyLeft()+cm(fieldTextInsetCM), top+0.02*m.scale, m.titleSizePt, r.bold)
 	page.AddLine(bodyLeft(), y, bodyRight(), y, 0.5, blackRGB)
 }
 
-func (r *Renderer) linhaEspecial(page *document.Page, top float64, campos ...campoEspecial) {
+func (r *Renderer) linhaEspecial(page *document.Page, top float64, m especialMetrics, campos ...campoEspecial) {
 	for _, c := range campos {
 		if c.col < 0 || c.span <= 0 || c.col+c.span > 4 {
 			continue
 		}
 		widthCM := larguraColunas(c.col, c.span) / cmPt
 		estilo := estiloCampo
+		estilo.tamanhoRotuloPt = m.labelSizePt
+		estilo.tamanhoValorPt = m.valueSizePt
 		estilo.offsetRotuloCM = 0
-		estilo.offsetValorCM = especialValueOffsetCM
+		estilo.offsetValorCM = m.valueOffsetCM
 		estilo.sombreado = c.sombreado
 		if c.sombreado {
-			estilo.sombreadoTopCM = 0.01
-			estilo.sombreadoAlturaCM = especialRowHeightCM - 0.02
+			estilo.sombreadoTopCM = 0.01 * m.scale
+			estilo.sombreadoAlturaCM = m.rowHeightCM - 0.02*m.scale
 		}
 		if c.rotulo == labelEspecialValorLiquidoIBS {
-			estilo.tamanhoRotuloPt = titleSizePt
+			estilo.tamanhoRotuloPt = m.titleSizePt
 		}
 		if c.rotulo == "" {
-			estilo.offsetValorCM = 0.10
+			estilo.offsetValorCM = 0.10 * m.scale
 		}
 		r.desenharCelula(page, colunaX(c.col), top, widthCM, c.rotulo, c.valor, estilo)
 	}
 }
 
-func (r *Renderer) textoSimplesEspecial(page *document.Page, top float64, texto string) {
-	r.textTop(page, texto, bodyLeft()+cm(fieldTextInsetCM), top+0.10, valueSizePt, r.regular)
+func (r *Renderer) textoSimplesEspecial(page *document.Page, top float64, texto string, m especialMetrics) {
+	r.textTop(page, texto, bodyLeft()+cm(fieldTextInsetCM), top+0.10*m.scale, m.valueSizePt, r.regular)
 }
 
-func (r *Renderer) desenharParteEspecial(page *document.Page, cursor float64, titulo string, p presentation.SecaoParte, fornecedor bool) float64 {
-	r.tituloEspecial(page, cursor, titulo)
-	cursor += especialTitleHeightCM
+func (r *Renderer) desenharParteEspecial(page *document.Page, cursor float64, titulo string, p presentation.SecaoParte, fornecedor bool, m especialMetrics) float64 {
+	r.tituloEspecial(page, cursor, titulo, m)
+	cursor += m.titleHeightCM
 	if !p.Visivel {
-		r.textoSimplesEspecial(page, cursor, p.MensagemSupressao)
-		return cursor + especialRowHeightCM
+		r.textoSimplesEspecial(page, cursor, p.MensagemSupressao, m)
+		return cursor + m.rowHeightCM
 	}
-	r.linhaEspecial(page, cursor,
+	r.linhaEspecial(page, cursor, m,
 		campoEspecial{0, 2, labelCNPJCPFNIF, p.CNPJCPFNIF, false},
 		campoEspecial{2, 1, labelTelefone, p.Telefone, false},
 		campoEspecial{3, 1, labelSimplesNacional, p.SimplesNacional, false},
 	)
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor,
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m,
 		campoEspecial{0, 2, labelNomeNomeEmpresarial, p.Nome, false},
 		campoEspecial{2, 2, labelRegimeApuracaoSN, p.RegimeApuracaoSN, false},
 	)
-	cursor += especialRowHeightCM
-	r.linhaEspecial(page, cursor,
+	cursor += m.rowHeightCM
+	r.linhaEspecial(page, cursor, m,
 		campoEspecial{0, 2, labelEndereco, p.Endereco, false},
 		campoEspecial{2, 2, labelEmail, p.Email, false},
 	)
-	cursor += especialRowHeightCM
+	cursor += m.rowHeightCM
 	if fornecedor {
-		r.linhaEspecial(page, cursor,
+		r.linhaEspecial(page, cursor, m,
 			campoEspecial{0, 1, labelMunicipioUF, p.MunicipioUF, false},
 			campoEspecial{1, 1, labelCodigoIBGECEP, p.CodigoIBGECEP, false},
 			campoEspecial{2, 2, "REG. APUR. TRIBUTÁRIA PELO SN PARA IBS/CBS", p.RegimeApuracaoIBS, false},
 		)
-		cursor += especialRowHeightCM
+		cursor += m.rowHeightCM
 	} else {
-		r.linhaEspecial(page, cursor,
+		r.linhaEspecial(page, cursor, m,
 			campoEspecial{0, 1, labelMunicipioUF, p.MunicipioUF, false},
 			campoEspecial{1, 1, labelCodigoIBGECEP, p.CodigoIBGECEP, false},
 		)
-		cursor += especialRowHeightCM
+		cursor += m.rowHeightCM
 	}
 	return cursor
 }

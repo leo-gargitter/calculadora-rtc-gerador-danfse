@@ -12,6 +12,7 @@ func xmlDanfseEspecial() []byte {
 	return []byte(`<NFSe versao="1.01">
 		<infNFSe Id="NFS35503082262626262000113000000000010326110000001035">
 			<xLocPrestacao>São Paulo</xLocPrestacao>
+			<xNBS>Serviços de consultoria</xNBS>
 			<nNFSe>103</nNFSe>
 			<xTribNac>Assessoria ou consultoria de qualquer natureza</xTribNac>
 			<ambGer>2</ambGer>
@@ -43,7 +44,7 @@ func xmlDanfseEspecial() []byte {
 				<dest><CNPJ>84848484000113</CNPJ><xNome>DESTINATARIO LTDA</xNome><end><endNac><cMun>3550308</cMun><CEP>04010000</CEP></endNac><xLgr>RUA C</xLgr><nro>400</nro><xBairro>VM</xBairro></end></dest>
 				<interm><CNPJ>73737373000113</CNPJ><xNome>INTERMEDIARIO LTDA</xNome><end><endNac><cMun>3550308</cMun><CEP>01310200</CEP></endNac><xLgr>RUA D</xLgr><nro>300</nro><xBairro>BV</xBairro></end></interm>
 				<serv><locPrest><cLocPrestacao>3550308</cLocPrestacao><cPaisPrestacao>BR</cPaisPrestacao></locPrest>
-					<cServ><cTribNac>170101</cTribNac><cNBS>118062000</cNBS><xDescServ>Consultoria sobre reforma</xDescServ><cAtvSN>07</cAtvSN><xNBS>Serviços de consultoria</xNBS></cServ></serv>
+					<cServ><cTribNac>170101</cTribNac><cNBS>118062000</cNBS><xDescServ>Consultoria sobre reforma</xDescServ><cAtvSN>07</cAtvSN></cServ></serv>
 				<valores><vServPrest><vServ>10000.00</vServ></vServPrest>
 					<vDescCondIncond><vDescIncond>100.00</vDescIncond><vDescCond>50.00</vDescCond></vDescCondIncond>
 					<trib><tribMun><tribISSQN>1</tribISSQN><tpRetISSQN>1</tpRetISSQN></tribMun>
@@ -213,6 +214,9 @@ func TestApresentadorDanfse_EspecialLimitesRegistrosComReticencias(t *testing.T)
 	if doc.Especial == nil {
 		t.Fatal("documento Especial não montado")
 	}
+	if len(doc.Especial.Imoveis) != 5 || !doc.Especial.TemMaisImoveis {
+		t.Fatalf("imóveis deveriam ser limitados a 5 com (...): %d, temMais=%v", len(doc.Especial.Imoveis), doc.Especial.TemMaisImoveis)
+	}
 	all := ""
 	if len(doc.Especial.BensMoveis) == 0 {
 		t.Fatal("bens móveis não montados")
@@ -223,5 +227,52 @@ func TestApresentadorDanfse_EspecialLimitesRegistrosComReticencias(t *testing.T)
 	}
 	if !strings.Contains(all, "(...)") {
 		t.Fatalf("limites de registros deveriam indicar (...): %q", all)
+	}
+}
+
+func TestServicoPreparacaoDanfseEnriqueceMunicipioDoDestinatario(t *testing.T) {
+	xml := `<NFSe><infNFSe Id="NFS1"><DPS><infDPS>
+		<prest><regTrib><opSimpNac>1</opSimpNac></regTrib></prest>
+		<dest><CNPJ>84848484000113</CNPJ><xNome>DESTINATARIO LTDA</xNome><end><endNac><cMun>3550308</cMun><CEP>04010000</CEP></endNac><xLgr>RUA C</xLgr><nro>400</nro><xBairro>VM</xBairro></end></dest>
+		<IBSCBS><imovel><gLocacao><vTotOper>100.00</vTotOper></gLocacao></imovel></IBSCBS>
+	</infDPS></DPS></infNFSe></NFSe>`
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), []byte(xml), enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dest := nota.InfNFSe.DPS.InfDPS.Dest
+	if dest == nil || dest.End == nil || dest.End.EndNac == nil {
+		t.Fatal("destinatário ausente no modelo preparado")
+	}
+	if dest.End.EndNac.XMun != "São Paulo" || dest.End.EndNac.UF != "SP" {
+		t.Fatalf("município/UF do destinatário não enriquecidos: %+v", dest.End.EndNac)
+	}
+	doc := NovoServicoApresentacaoDanfse().Apresentar(nota)
+	if doc.Partes.Destinatario.MunicipioUF != "São Paulo / SP" {
+		t.Fatalf("município/UF do destinatário não impressos: %q", doc.Partes.Destinatario.MunicipioUF)
+	}
+}
+
+func TestApresentadorDanfse_EspecialDescricaoNBSVemDeInfNFSe(t *testing.T) {
+	xml := `<NFSe><infNFSe Id="NFS1">
+		<xNBS>Serviços corretos de consultoria</xNBS>
+		<DPS><infDPS>
+			<prest><regTrib><opSimpNac>1</opSimpNac></regTrib></prest>
+			<serv><cServ><cTribNac>170101</cTribNac><cNBS>118062000</cNBS><xNBS>valor indevido em cServ</xNBS></cServ></serv>
+			<IBSCBS><imovel><gLocacao><vTotOper>100.00</vTotOper></gLocacao></imovel></IBSCBS>
+		</infDPS></DPS>
+	</infNFSe></NFSe>`
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), []byte(xml), enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := NovoServicoApresentacaoDanfse().Apresentar(nota)
+	if doc.Especial == nil {
+		t.Fatal("documento Especial não montado")
+	}
+	if doc.Especial.Operacao.DescricaoNBS != "Serviços corretos de consultoria" {
+		t.Fatalf("xNBS deve vir de infNFSe/xNBS, obtido %q", doc.Especial.Operacao.DescricaoNBS)
 	}
 }

@@ -40,7 +40,11 @@ func (p *ServicoApresentacaoDanfse) montarEspecial(nota models.NFSe, base presen
 	}
 
 	if ibs := dps.IBSCBS; ibs != nil {
-		for _, im := range ibs.Imoveis {
+		for i, im := range ibs.Imoveis {
+			if i >= 5 {
+				especial.TemMaisImoveis = true
+				break
+			}
 			especial.Imoveis = append(especial.Imoveis, p.montarImovelEspecial(im))
 		}
 
@@ -115,7 +119,7 @@ func (p *ServicoApresentacaoDanfse) montarOperacaoEspecial(nota models.NFSe) pre
 	dps := nota.InfNFSe.DPS.InfDPS
 	cs := dps.Serv.CServ
 	descTrib := presentation.PrimeiroNaoVazio(cs.XTribNac, nota.InfNFSe.XTribNac, nota.InfNFSe.XTribMun)
-	descNBS := presentation.PrimeiroNaoVazio(cs.XNBS)
+	descNBS := presentation.PrimeiroNaoVazio(nota.InfNFSe.XNBS)
 	descOperacao := nota.ExibicaoDescServ
 	if strings.TrimSpace(descOperacao) == "" {
 		descOperacao = nota.ExibicaoDescServ

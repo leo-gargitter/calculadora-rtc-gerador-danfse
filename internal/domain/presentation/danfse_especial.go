@@ -58,6 +58,7 @@ type DadosValorTotalEspecial struct {
 type DadosEspecial struct {
 	Operacao       DadosOperacaoFornecimento
 	Imoveis        []DadosImovelEspecial
+	TemMaisImoveis bool
 	TemBensMoveis  bool
 	BensMoveis     []DadosBemMovelEspecial
 	Condominios    []DadosCondominioEspecial

@@ -31,6 +31,7 @@ type InfNFSe struct {
 	XTribNac       string   `xml:"xTribNac"`
 	XTribMun       string   `xml:"xTribMun"`
 	XOutInf        string   `xml:"xOutInf"`
+	XNBS           string   `xml:"xNBS"`
 	XLocPrestacao  string   `xml:"xLocPrestacao"`
 	CPaisPrestacao string   `xml:"cPaisPrestacao"`
 	DPS            DPS      `xml:"DPS"`
@@ -206,7 +207,6 @@ type CServ struct {
 	XDescServ string `xml:"xDescServ"`
 	CNBS      string `xml:"cNBS"`
 	XTribNac  string `xml:"xTribNac"`
-	XNBS      string `xml:"xNBS"`
 	CAtvSN    string `xml:"cAtvSN"`
 }
 
