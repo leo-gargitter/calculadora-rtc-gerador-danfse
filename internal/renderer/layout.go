@@ -61,6 +61,7 @@ const (
 	ibsRowStepCM                  = 0.64
 	ibsSecondRowOffsetCM          = 1.29
 	ibsThirdRowOffsetCM           = 1.94
+	simplesRowStepCM              = 0.65
 	totalsRowStepCM               = 0.69
 	serviceTaxDescriptionOffsetCM = 0.65
 	serviceDescriptionOffsetCM    = 1.05
@@ -211,15 +212,18 @@ const (
 
 // Constantes de âncora nomeadas do layout (cm) — bordas superiores de cada seção.
 const (
-	tomadorTopCM       = 6.92
-	destinatarioTopCM  = 8.86
-	intermediarioTopCM = 10.80
-	serviceTopCM       = 12.74
-	municipalTopCM     = 14.43
-	federalTopCM       = 17.02
-	ibsTopCM           = 18.32
-	totalsTopCM        = 20.90
-	complementaryTopCM = 22.27
+	tomadorTopCM                   = 6.92
+	destinatarioTopCM              = 8.86
+	intermediarioTopCM             = 10.80
+	serviceTopCM                   = 12.74
+	municipalTopCM                 = 14.43
+	federalTopCM                   = 17.02
+	ibsTopCM                       = 18.32
+	simplesTopCM                   = 20.90
+	simplesBlockHeightCM           = 1.29
+	simplesSuppressedBlockHeightCM = 0.40
+	totalsTopCM                    = simplesTopCM + simplesBlockHeightCM
+	complementaryTopCM             = totalsTopCM + 1.37
 )
 
 // descriptionContentOffsetCM é o deslocamento vertical a partir do topo do bloco de serviço
@@ -236,6 +240,7 @@ type pageLayout struct {
 	municipalTop        float64
 	federalTop          float64
 	ibsTop              float64
+	simplesTop          float64
 	totalsTop           float64
 	complementaryTop    float64
 }
@@ -255,6 +260,7 @@ func montarLayoutPagina(doc presentation.DocumentoDanfse) pageLayout {
 		municipalTop:        municipalTopCM,
 		federalTop:          federalTopCM,
 		ibsTop:              ibsTopCM,
+		simplesTop:          simplesTopCM,
 		totalsTop:           totalsTopCM,
 		complementaryTop:    complementaryTopCM,
 	}
@@ -277,7 +283,14 @@ func montarLayoutPagina(doc presentation.DocumentoDanfse) pageLayout {
 	}
 	l.federalTop = l.municipalTop + municipalHeight
 	l.ibsTop = l.federalTop + (ibsTopCM - federalTopCM)
-	l.totalsTop = l.ibsTop + (totalsTopCM - ibsTopCM)
+	l.simplesTop = l.ibsTop + (simplesTopCM - ibsTopCM)
+	simplesHeight := 0.0
+	if doc.SimplesNacional.Visivel {
+		simplesHeight = simplesBlockHeightCM
+	} else if doc.SimplesNacional.MensagemSupressao != "" {
+		simplesHeight = simplesSuppressedBlockHeightCM
+	}
+	l.totalsTop = l.simplesTop + simplesHeight
 	l.complementaryTop = l.totalsTop + (complementaryTopCM - totalsTopCM)
 	return l
 }

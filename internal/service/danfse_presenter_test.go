@@ -2402,3 +2402,150 @@ func TestApresentadorDanfse_TotalDeducoesNT009(t *testing.T) {
 		}
 	})
 }
+
+func TestApresentadorDanfse_DadosSimplesNacionalValores(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			IBSCBS: &models.IBSCBS{
+				Valores: models.ValoresIBSCBSResp{
+					VReceitaBrutaSN: 120000.00,
+					PIBSSN:          1.50,
+					VIBSSN:          1800.00,
+					PCBSSN:          0.90,
+					VCBSSN:          1080.00,
+				},
+			},
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Prest: &models.Prestador{
+						RegTrib: models.RegTrib{OpSimpNac: 2},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	simples := documento.SimplesNacional
+	if !simples.Visivel {
+		t.Fatal("bloco Simples Nacional deveria estar visível para optante")
+	}
+	if simples.ReceitaBrutaSN != "R$ 120.000,00" {
+		t.Fatalf("receita bruta SN: esperado %q, obteve %q", "R$ 120.000,00", simples.ReceitaBrutaSN)
+	}
+	if simples.AliquotaIBSSN != "1,50%" {
+		t.Fatalf("alíquota IBS SN: esperado %q, obteve %q", "1,50%", simples.AliquotaIBSSN)
+	}
+	if simples.ValorIBSSN != "R$ 1.800,00" {
+		t.Fatalf("valor IBS SN: esperado %q, obteve %q", "R$ 1.800,00", simples.ValorIBSSN)
+	}
+	if simples.AliquotaCBSSN != "0,90%" {
+		t.Fatalf("alíquota CBS SN: esperado %q, obteve %q", "0,90%", simples.AliquotaCBSSN)
+	}
+	if simples.ValorCBSSN != "R$ 1.080,00" {
+		t.Fatalf("valor CBS SN: esperado %q, obteve %q", "R$ 1.080,00", simples.ValorCBSSN)
+	}
+}
+
+func TestApresentadorDanfse_DadosSimplesNacionalGTribSN(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			IBSCBS: &models.IBSCBS{
+				Valores: models.ValoresIBSCBSResp{
+					VReceitaBrutaSN: 120000.00,
+				},
+				TotCIBS: models.TotCIBS{
+					GTribSN: models.GTribSN{
+						PIBSSN: 1.50,
+						VIBSSN: 1800.00,
+						PCBSSN: 0.90,
+						VCBSSN: 1080.00,
+					},
+				},
+			},
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Prest: &models.Prestador{
+						RegTrib: models.RegTrib{OpSimpNac: 3},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	simples := documento.SimplesNacional
+	if !simples.Visivel {
+		t.Fatal("bloco Simples Nacional deveria estar visível para optante ME/EPP")
+	}
+	if simples.ReceitaBrutaSN != "R$ 120.000,00" ||
+		simples.AliquotaIBSSN != "1,50%" ||
+		simples.ValorIBSSN != "R$ 1.800,00" ||
+		simples.AliquotaCBSSN != "0,90%" ||
+		simples.ValorCBSSN != "R$ 1.080,00" {
+		t.Fatalf("valores do Simples Nacional via gTribSN: %+v", simples)
+	}
+}
+
+func TestApresentadorDanfse_DadosSimplesNacionalSuprimidoNaoOptante(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			IBSCBS: &models.IBSCBS{
+				Valores: models.ValoresIBSCBSResp{
+					VReceitaBrutaSN: 120000.00,
+					PIBSSN:          1.50,
+					VIBSSN:          1800.00,
+					PCBSSN:          0.90,
+					VCBSSN:          1080.00,
+				},
+			},
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Prest: &models.Prestador{
+						RegTrib: models.RegTrib{OpSimpNac: 1},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	if documento.SimplesNacional.Visivel {
+		t.Fatal("bloco Simples Nacional deveria ser suprimido quando opSimpNac=1 (NT 2.3.3)")
+	}
+	if documento.SimplesNacional.MensagemSupressao == "" {
+		t.Fatal("mensagem de supressão do Simples Nacional deveria ser preenchida")
+	}
+	if documento.SimplesNacional.ReceitaBrutaSN != "" {
+		t.Fatalf("valores do Simples não deveriam ser preenchidos quando suprimido: %q", documento.SimplesNacional.ReceitaBrutaSN)
+	}
+}
+
+func TestApresentadorDanfse_DadosSimplesNacionalSemIBSCBS(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		InfNFSe: models.InfNFSe{
+			IBSCBS: nil,
+			DPS: models.DPS{
+				InfDPS: models.InfDPS{
+					Prest: &models.Prestador{
+						RegTrib: models.RegTrib{OpSimpNac: 3},
+					},
+				},
+			},
+		},
+	}
+	documento := p.Apresentar(nota)
+
+	simples := documento.SimplesNacional
+	if !simples.Visivel {
+		t.Fatal("bloco Simples Nacional deveria estar visível para optante ME/EPP")
+	}
+	if simples.ReceitaBrutaSN != "-" || simples.AliquotaIBSSN != "-" || simples.ValorIBSSN != "-" ||
+		simples.AliquotaCBSSN != "-" || simples.ValorCBSSN != "-" {
+		t.Fatalf("valores ausentes deveriam ser traço: %+v", simples)
+	}
+}

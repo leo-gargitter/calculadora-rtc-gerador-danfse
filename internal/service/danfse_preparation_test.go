@@ -1645,3 +1645,79 @@ func TestServicoPreparacaoDanfseNT009CamposNovos(t *testing.T) {
 		t.Fatalf("VExclusoesReducoesBC: esperado 1025, obtido %f", nota.VExclusoesReducoesBC)
 	}
 }
+
+func TestServicoPreparacaoDanfseDadosSimplesNacionalValores(t *testing.T) {
+	xmlData := []byte(`<NFSe versao="1.01">
+		<infNFSe Id="NFS103">
+			<IBSCBS>
+				<valores>
+					<vReceitaBrutaSN>120000.00</vReceitaBrutaSN>
+					<pIBSSN>1.50</pIBSSN>
+					<vIBSSN>1800.00</vIBSSN>
+					<pCBSSN>0.90</pCBSSN>
+					<vCBSSN>1080.00</vCBSSN>
+				</valores>
+			</IBSCBS>
+			<DPS>
+				<infDPS>
+					<nDPS>103</nDPS>
+					<prest><regTrib><opSimpNac>2</opSimpNac></regTrib></prest>
+				</infDPS>
+			</DPS>
+			<emit><CNPJ>62626262000113</CNPJ></emit>
+		</infNFSe>
+	</NFSe>`)
+
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), xmlData, enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if nota.InfNFSe.IBSCBS == nil {
+		t.Fatal("IBSCBS não foi lido")
+	}
+	v := nota.InfNFSe.IBSCBS.Valores
+	if v.VReceitaBrutaSN != 120000 || v.PIBSSN != 1.5 || v.VIBSSN != 1800 || v.PCBSSN != 0.9 || v.VCBSSN != 1080 {
+		t.Fatalf("valores do Simples Nacional em IBSCBS/valores: %+v", v)
+	}
+}
+
+func TestServicoPreparacaoDanfseDadosSimplesNacionalGTribSN(t *testing.T) {
+	xmlData := []byte(`<NFSe versao="1.01">
+		<infNFSe Id="NFS104">
+			<IBSCBS>
+				<valores>
+					<vReceitaBrutaSN>120000.00</vReceitaBrutaSN>
+				</valores>
+				<totCIBS>
+					<gTribSN>
+						<pIBSSN>1.50</pIBSSN>
+						<vIBSSN>1800.00</vIBSSN>
+						<pCBSSN>0.90</pCBSSN>
+						<vCBSSN>1080.00</vCBSSN>
+					</gTribSN>
+				</totCIBS>
+			</IBSCBS>
+			<DPS>
+				<infDPS>
+					<nDPS>104</nDPS>
+					<prest><regTrib><opSimpNac>2</opSimpNac></regTrib></prest>
+				</infDPS>
+			</DPS>
+			<emit><CNPJ>62626262000113</CNPJ></emit>
+		</infNFSe>
+	</NFSe>`)
+
+	preparador := NovoServicoPreparacaoDanfse(stubResolverMunicipio)
+	nota, err := preparador.Executar(context.Background(), xmlData, enums.VALIDA)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if nota.InfNFSe.IBSCBS == nil {
+		t.Fatal("IBSCBS não foi lido")
+	}
+	g := nota.InfNFSe.IBSCBS.TotCIBS.GTribSN
+	if nota.InfNFSe.IBSCBS.Valores.VReceitaBrutaSN != 120000 || g.PIBSSN != 1.5 || g.VIBSSN != 1800 || g.PCBSSN != 0.9 || g.VCBSSN != 1080 {
+		t.Fatalf("valores do Simples Nacional em totCIBS/gTribSN: valores=%+v gTribSN=%+v", nota.InfNFSe.IBSCBS.Valores, g)
+	}
+}

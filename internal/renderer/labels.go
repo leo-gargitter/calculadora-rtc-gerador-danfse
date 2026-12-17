@@ -6,7 +6,7 @@ package renderer
 // --- Cabeçalho ---
 
 const (
-	labelDANFSeVersao          = "DANFSe v2.0"
+	labelDANFSeVersao          = "DANFSe v2.1"
 	labelDocumentoAuxiliar     = "Documento Auxiliar da NFS-e"
 	labelNFSemValidadeJuridica = "NFS-e SEM VALIDADE JURÍDICA"
 )
@@ -76,6 +76,17 @@ const (
 	labelAliqAplicada           = "Alíquota Aplicada"
 	labelRetencaoIssqn          = "Retenção do ISSQN"
 	labelIssqnApurado           = "ISSQN Apurado"
+)
+
+// --- Simples Nacional ---
+
+const (
+	labelDadosSimplesNacional = "SIMPLES NACIONAL"
+	labelReceitaBrutaSN       = "Receita Bruta no Simples Nacional"
+	labelAliquotaTotalIBSSN   = "Alíquota Total do IBS no Simples Nacional"
+	labelValorApuradoIBSSN    = "Valor Apurado do IBS no Simples Nacional"
+	labelAliquotaCBSSN        = "Alíquota da CBS no Simples Nacional"
+	labelValorApuradoCBSSN    = "Valor Apurado da CBS no Simples Nacional"
 )
 
 // --- Tributação Federal ---

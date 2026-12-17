@@ -8,7 +8,7 @@ O loop contínuo enfileira o primeiro `[ ]` no devloop. Marco fecha com build/ve
 - [x] M4 — #8 prestador de DPS/infDPS/prest (tpEmit 2/3), #9 tomador exterior endExt/NIF, #14 localidades com apóstrofo
 - [x] M5 — #3 totais Simples (pTotTribSN), #11 leiaute NT 009 (finNFSe, CST/cClassTrib, Total Deduções/Reduções, Exclusões IBS/CBS)
 - [x] M6 — #18 performance do logo (recompressão PNG RGBA)
-- [ ] M7 — NT 1.03: cabeçalho DANFSe v2.1, bloco Dados do Simples Nacional (2.1.11/2.1.12), renumeração e supressão 2.3.3
+- [x] M7 — NT 1.03: cabeçalho DANFSe v2.1, bloco Dados do Simples Nacional (2.1.11/2.1.12), renumeração e supressão 2.3.3
 - [ ] M8 — NT 1.03: DANFSe Especial (seção 3 + Anexo II)
 - [ ] M9 — validação com danfse-conformidade: `bash scripts/conformidade.sh --gate` verde nas duas NTs (fixture padrão; e Especial na 1.03), CHANGELOG, release v1.1.0
 - [ ] DONE — todos os marcos verdes
