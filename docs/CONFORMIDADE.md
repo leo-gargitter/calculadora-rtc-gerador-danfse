@@ -89,3 +89,9 @@ texto de substituição, conforme 2.3.3.
 
 Licença e atribuição das fontes em `NOTICE`, `docs/FONTES.md` e
 `docs/LICENSE-LIBERATION-SANS.txt`.
+
+## Verificação final do marco DONE (17/12/2026)
+
+`go build ./...`, `go vet ./...`, `go test -count=1 ./...`, `gofmt -l .` (vazio) e
+`bash scripts/conformidade.sh --gate` (18/18 nas fixtures padrão em 1.02/1.03 e na
+fixture Especial em 1.03) passam no commit de fechamento do DONE.
