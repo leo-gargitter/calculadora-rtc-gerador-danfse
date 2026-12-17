@@ -58,11 +58,11 @@ func TestRenderer_ConformidadeFontesEmbutidasEQRCodeImagem(t *testing.T) {
 	if !strings.Contains(texto, "/FontFile") {
 		t.Fatal("PDF sem /FontFile: fontes declaradas não foram embutidas")
 	}
-	if n := strings.Count(texto, "/FontFile"); n < 2 {
-		t.Fatalf("esperado /FontFile para as fontes regular e negrito, encontrados %d", n)
+	if n := strings.Count(texto, "/FontFile2"); n < 2 {
+		t.Fatalf("esperado /FontFile2 (TTF embutido) para as fontes regular e negrito, encontrados %d", n)
 	}
-	if strings.Contains(texto, "/BaseFont /Helvetica") {
-		t.Fatal("PDF ainda declara Helvetica padrão sem embutimento")
+	if strings.Contains(texto, "/BaseFont /Helvetica") || strings.Contains(texto, "/Subtype /Type1") {
+		t.Fatal("PDF ainda declara fonte padrão Type1 sem embutimento")
 	}
 	if n := strings.Count(texto, "/Subtype /Image"); n < 2 {
 		t.Fatalf("esperado logo e QR Code como imagens, encontradas %d imagens", n)
