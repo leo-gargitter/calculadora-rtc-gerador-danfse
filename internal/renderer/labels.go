@@ -109,6 +109,8 @@ const (
 	labelIndOpCodIBGELocalidadeUF = "Indicador de Operação / Código IBGE Incidência / Município Incidência / Sigla UF"
 	labelExclusoesReducoesBC      = "Exclusões e Reduções da Base de Cálculo"
 	labelBCPosExclusoes           = "Base de Cálculo Após Exclusões e Reduções"
+	labelAjustesBaseCalculo       = "Ajustes da Base de Cálculo"
+	labelBCPosAjustes             = "Base de Cálculo Após Ajustes"
 	labelRedAliqIBSRedAliqCBS     = "Red. Alíquota IBS / Red. Alíquota CBS"
 	labelAliqIBSUFIBSMun          = "Alíquota IBS UF / IBS Mun"
 	labelAliqEfetMunIBS           = "Alíq. Efetiva Municipal - IBS"
