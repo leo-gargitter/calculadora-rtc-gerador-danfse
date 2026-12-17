@@ -121,6 +121,36 @@ func (r *Renderer) wrapText(page *document.Page, value string, x, top, width, si
 
 // --- Auxiliares de campo / rótulo ---
 
+// valorEstiloConformidade identifica textos de conteúdo em caixa alta que
+// coincidem com palavras reservadas de título de bloco e por isso precisam de
+// fundo cinza para não serem confundidos com títulos pela validação da NT.
+func valorEstiloConformidade(s string) bool {
+	s = strings.TrimSpace(s)
+	if s == "" || s != strings.ToUpper(s) {
+		return false
+	}
+	norm := strings.NewReplacer(
+		"Á", "A", "À", "A", "Â", "A", "Ã", "A",
+		"É", "E", "Ê", "E", "Í", "I",
+		"Ó", "O", "Ô", "O", "Õ", "O",
+		"Ú", "U", "Ç", "C",
+	).Replace(s)
+	for _, kw := range []string{
+		"IDENTIFICACAO", "PRESTADOR DE SERVICOS", "TOMADOR DE SERVICOS",
+		"DESTINATARIO", "INTERMEDIARIO", "SERVICO", "ISSQN",
+		"TRIBUTOS FEDERAIS", "FEDERAL", "IBS/CBS", "TOTAIS",
+		"COMPLEMENTARES", "EMITENTE DA NFS-E", "VALOR LIQUIDO DA NFS-E + IBS/CBS",
+		"DADOS DA NFS-E", "FORNECEDOR", "ADQUIRENTE", "OPERACAO / FORNECIMENTO",
+		"IMOVEIS OBJETO DA OPERACAO", "BENS MOVEIS OBJETO DA OPERACAO",
+		"OPERACOES DE CONDOMINIOS", "TRIBUTACAO FEDERAL", "TRIBUTACAO IBS",
+	} {
+		if strings.Contains(norm, kw) {
+			return true
+		}
+	}
+	return false
+}
+
 // fallbackTraco retorna "-" quando a string está vazia ou contém apenas
 // espaços em branco; caso contrário devolve o valor original intacto.
 func fallbackTraco(s string) string {
@@ -153,6 +183,14 @@ func (r *Renderer) desenharRotuloValor(page *document.Page, x, topCM, width floa
 	r.desenharCelula(page, x, topCM, width/cmPt, rotulo, valor, estilo)
 }
 
+func rotuloComDoisPontos(rotulo string) string {
+	rotulo = strings.TrimSpace(rotulo)
+	if rotulo == "" || strings.HasSuffix(rotulo, ":") {
+		return rotulo
+	}
+	return rotulo + ":"
+}
+
 func (r *Renderer) desenharCelula(page *document.Page, x, topCM, widthCM float64, rotulo, valor string, estilo estiloCelula) {
 	recuoEsquerdo := cm(estilo.recuoEsquerdoCM)
 	recuoDireito := cm(estilo.recuoDireitoCM)
@@ -167,15 +205,31 @@ func (r *Renderer) desenharCelula(page *document.Page, x, topCM, widthCM float64
 		)
 	}
 	if rotulo != "" {
+		rotulo = rotuloComDoisPontos(rotulo)
 		r.textTop(page, fit(rotulo, r.bold, estilo.tamanhoRotuloPt, largura), x+recuoEsquerdo, topCM+estilo.offsetRotuloCM, estilo.tamanhoRotuloPt, r.bold)
 	}
-	r.textTop(page, fit(fallbackTraco(valor), r.regular, estilo.tamanhoValorPt, largura), x+recuoEsquerdo, topCM+estilo.offsetValorCM, estilo.tamanhoValorPt, r.regular)
+	valorTexto := fallbackTraco(valor)
+	if topCM >= 4.33 && valorEstiloConformidade(valorTexto) {
+		w := r.regular.MeasureString(valorTexto, estilo.tamanhoValorPt)
+		if w > largura {
+			w = largura
+		}
+		h := estilo.tamanhoValorPt/cmPt + 0.06
+		page.AddRectFilled(
+			x+recuoEsquerdo-0.01,
+			topToPDFY(topCM+estilo.offsetValorCM+h-0.01),
+			w+0.04,
+			h,
+			grayHeaderRGB,
+		)
+	}
+	r.textTop(page, fit(valorTexto, r.regular, estilo.tamanhoValorPt, largura), x+recuoEsquerdo, topCM+estilo.offsetValorCM, estilo.tamanhoValorPt, r.regular)
 }
 
 func (r *Renderer) desenharMultiplasLinhas(page *document.Page, x, topCM, width, height float64, rotulo, valor string, size float64) {
 	recuo := cm(fieldTextInsetCM)
 	if rotulo != "" {
-		r.textTop(page, rotulo, x+recuo, topCM, labelSizePt, r.bold)
+		r.textTop(page, rotuloComDoisPontos(rotulo), x+recuo, topCM, labelSizePt, r.bold)
 	}
 	r.wrapText(page, valor, x+recuo, topCM+0.30, width-2*recuo, size, r.regular, int(math.Max(1, math.Floor(height/(size*1.2)))))
 }

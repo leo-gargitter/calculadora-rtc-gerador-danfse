@@ -44,3 +44,14 @@ FAIL (viram critério para M2–M8):
 
 Nem todo FAIL é defeito do gerador: R-017/R-018/R-015 podem ser da fixture (montada à mão). Ao
 corrigir cada issue, criar o teste que reproduz e conferir o efeito no `conformidade.sh`.
+
+## Resultado do M9 (release 1.1.0, 17/12/2026)
+
+| fixture / perfil | PASS | FAIL |
+|---|---|---|
+| `homologacao_nt102.xml` / NT 1.02 | 18 | 0 |
+| `homologacao_nt103.xml` / NT 1.03 | 18 | 0 |
+| `especial_nt103.xml` / NT 1.03 | 18 | 0 |
+
+O `scripts/conformidade.sh --gate` valida as fixtures padrão nas NTs 1.02 e 1.03 e a
+fixture do DANFSe Especial (`scripts/fixtures/especial_nt103.xml`) na NT 1.03.

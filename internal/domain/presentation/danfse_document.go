@@ -38,6 +38,7 @@ type Secao struct {
 
 // DadosCabecalho contém as informações da faixa superior.
 type DadosCabecalho struct {
+	VersaoDANFSe          string
 	MarcaDagua            string
 	ExibicaoDescServ      string
 	ExibicaoCompl         string

@@ -21,6 +21,7 @@ type InfNFSe struct {
 	Qrcode         string   `xml:"qrcode,attr"`
 	DhProc         string   `xml:"dhProc"`
 	NNFSe          string   `xml:"nNFSe"`
+	NDFSe          string   `xml:"nDFSe"`
 	AmbGer         string   `xml:"ambGer"`
 	CStat          string   `xml:"cStat"`
 	XLocEmi        string   `xml:"xLocEmi"`
@@ -281,9 +282,22 @@ type DocumentosAjusteBC struct {
 }
 
 type DocAjusteBC struct {
-	TpAjusteBC   string  `xml:"tpAjusteBC"`
-	VTotDoc      float64 `xml:"vTotDoc"`
-	VAjusteAplic float64 `xml:"vAjusteAplic"`
+	TpAjusteBC   string         `xml:"tpAjusteBC"`
+	VTotDoc      float64        `xml:"vTotDoc"`
+	VAjusteAplic float64        `xml:"vAjusteAplic"`
+	DtEmiDoc     string         `xml:"dtEmiDoc"`
+	DocOutro     DocOutroAjuste `xml:"docOutro"`
+	Fornec       FornecedorDoc  `xml:"fornec"`
+}
+
+type DocOutroAjuste struct {
+	NDoc string `xml:"nDoc"`
+	XDoc string `xml:"xDoc"`
+}
+
+type FornecedorDoc struct {
+	CNPJ  string `xml:"CNPJ"`
+	XNome string `xml:"xNome"`
 }
 
 type Trib struct {
@@ -319,7 +333,10 @@ type TribFed struct {
 }
 
 type PisCofins struct {
+	CST            string  `xml:"CST"`
 	VBCPisCofins   float64 `xml:"vBCPisCofins"`
+	PAliqPis       float64 `xml:"pAliqPis"`
+	PAliqCofins    float64 `xml:"pAliqCofins"`
 	VCofins        float64 `xml:"vCofins"`
 	VPis           float64 `xml:"vPis"`
 	TpRetPisCofins int     `xml:"tpRetPisCofins"`

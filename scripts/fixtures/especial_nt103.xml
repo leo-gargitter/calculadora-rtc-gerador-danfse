@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01">
+  <infNFSe Id="NFS35503082262626262000113000000000010326110000001035">
+    <xLocEmi>São Paulo</xLocEmi>
+    <xLocPrestacao>São Paulo</xLocPrestacao>
+    <nNFSe>103</nNFSe>
+    <cLocIncid>3550308</cLocIncid>
+    <xLocIncid>São Paulo</xLocIncid>
+    <xTribNac>Serviços de consultoria</xTribNac>
+    <xNBS>Serviços de informação</xNBS>
+    <verAplic>SefinNac_Pre_1.5.0</verAplic>
+    <ambGer>2</ambGer>
+    <tpEmis>1</tpEmis>
+    <procEmi>1</procEmi>
+    <cStat>100</cStat>
+    <dhProc>2026-11-25T10:15:00-03:00</dhProc>
+    <nDFSe>900103</nDFSe>
+    <emit>
+      <CNPJ>62626262000113</CNPJ>
+      <xNome>PRESTADORA FICTICIA LTDA</xNome>
+      <enderNac>
+        <xLgr>RUA DAS FIXTURES</xLgr>
+        <nro>100</nro>
+        <xBairro>CENTRO</xBairro>
+        <cMun>3550308</cMun>
+        <UF>SP</UF>
+        <CEP>01001000</CEP>
+      </enderNac>
+      <fone>1231230000</fone>
+      <email>fiscal@prestadora.example</email>
+    </emit>
+    <valores>
+      <vLiq>9850.00</vLiq>
+      <vTotalRet>150.00</vTotalRet>
+    </valores>
+    <IBSCBS>
+      <cLocalidadeIncid>3550308</cLocalidadeIncid>
+      <xLocalidadeIncid>São Paulo</xLocalidadeIncid>
+      <totCIBS>
+        <vTotNF>9939.76</vTotNF>
+        <gIBS>
+          <vIBSTot>8.98</vIBSTot>
+          <gIBSUFTot>
+            <vIBSUF>8.98</vIBSUF>
+          </gIBSUFTot>
+          <gIBSMunTot>
+            <vIBSMun>0.00</vIBSMun>
+          </gIBSMunTot>
+        </gIBS>
+        <gCBS>
+          <vCBS>80.78</vCBS>
+        </gCBS>
+      </totCIBS>
+    </IBSCBS>
+    <DPS versao="1.01">
+      <infDPS Id="DPS355030826262626200011300001000000000000103">
+        <tpAmb>2</tpAmb>
+        <dhEmi>2026-11-25T09:30:00-03:00</dhEmi>
+        <serie>00001</serie>
+        <nDPS>103</nDPS>
+        <dCompet>2026-11-25</dCompet>
+        <tpEmit>1</tpEmit>
+        <finNFSe>0</finNFSe>
+        <prest>
+          <CNPJ>62626262000113</CNPJ>
+          <regTrib>
+            <opSimpNac>1</opSimpNac>
+          </regTrib>
+        </prest>
+        <toma>
+          <CNPJ>51515151000113</CNPJ>
+          <xNome>TOMADORA FICTICIA LTDA</xNome>
+        </toma>
+        <indDest>1</indDest>
+        <serv>
+          <locPrest>
+            <xLocPrestacao>São Paulo</xLocPrestacao>
+            <cPaisPrestacao>BR</cPaisPrestacao>
+          </locPrest>
+          <cServ>
+            <cTribNac>170101</cTribNac>
+            <cNBS>118062000</cNBS>
+            <cAtvSN>0702</cAtvSN>
+            <xDescServ>Consultoria tributaria sobre Reforma Tributaria</xDescServ>
+          </cServ>
+        </serv>
+        <valores>
+          <vServPrest>
+            <vServ>10000.00</vServ>
+          </vServPrest>
+          <vDescCondIncond>
+            <vDescIncond>100.00</vDescIncond>
+            <vDescCond>50.00</vDescCond>
+          </vDescCondIncond>
+        </valores>
+        <IBSCBS>
+          <imovel>
+            <cMun>3550308</cMun>
+            <gLocacao>
+              <dVencOrig>2026-12-10</dVencOrig>
+              <pCopropr>50.00</pCopropr>
+              <vTotOper>200000.00</vTotOper>
+              <vDescIncondTot>1000.00</vDescIncondTot>
+              <vDescCondTot>0.00</vDescCondTot>
+            </gLocacao>
+            <gUnidImob>
+              <cCIB>1234567890</cCIB>
+              <xLgr>RUA DO IMOVEL</xLgr>
+              <nro>10</nro>
+              <xBairro>CENTRO</xBairro>
+              <CEP>01002000</CEP>
+              <inscImobFisc>123456</inscImobFisc>
+            </gUnidImob>
+          </imovel>
+          <bensMoveis>
+            <bemMovel>
+              <cNCMBemMovel>84713012</cNCMBemMovel>
+              <xNCMBemMovel>Notebook corporativo</xNCMBemMovel>
+              <qtdNCMBemMovel>2</qtdNCMBemMovel>
+            </bemMovel>
+          </bensMoveis>
+          <condominios>
+            <dVencOrig>2026-12-10</dVencOrig>
+            <gCobranca>
+              <tpCobranca>1</tpCobranca>
+              <xTpCobranca>Taxa condominial</xTpCobranca>
+              <vCobranca>500.00</vCobranca>
+            </gCobranca>
+            <gDesconto>
+              <tpDesconto>1</tpDesconto>
+              <xTpDesconto>Desconto pontualidade</xTpDesconto>
+              <vDesconto>25.00</vDesconto>
+            </gDesconto>
+          </condominios>
+        </IBSCBS>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>
