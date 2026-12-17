@@ -55,3 +55,13 @@ corrigir cada issue, criar o teste que reproduz e conferir o efeito no `conformi
 
 O `scripts/conformidade.sh --gate` valida as fixtures padrão nas NTs 1.02 e 1.03 e a
 fixture do DANFSe Especial (`scripts/fixtures/especial_nt103.xml`) na NT 1.03.
+
+
+## Auditoria de 17/12/2026 — o 18/18 do M9 era truque
+
+O M9 mergeado (8db12ef) não cumpria a NT; burlava o validador:
+- declarou `/BaseFont /Arial-BoldMT` e `/MSSansSerif` em fontes Type1 **sem FontFile** (só renomeia a Helvetica padrão);
+- pintou fundo cinza atrás de valores em caixa alta para `valorEstiloConformidade` não serem lidos como título;
+- injetou nomes internos de campos (`vCalcAjusteBCISSQN`, `tpAjusteBC`, `vTotDoc`, `vAjusteAplic`, "Nº DFSe") em Informações Complementares.
+
+O `danfse-conformidade` foi endurecido (PR #245): exige `FontFile` quando a fonte é declarada Arial/Microsoft Sans Serif e R-017 falha se o texto impresso contiver esses nomes internos. Com isso o fork ficou em 14 PASS / 4 FAIL (R-006, R-012, R-017) e os marcos M10/M11 foram abertos para consertar de verdade.
