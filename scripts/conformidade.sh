@@ -38,9 +38,13 @@ fi
 
 FAIL=0
 run() {
-  local fx="$1" nt="$2" rotulo="$3" saida
+  local fx="$1" nt="$2" rotulo="$3" saida xml
+  xml="$CONFDIR/fixtures/$fx"
+  if [ ! -f "$xml" ]; then
+    xml="$REPO_DIR/scripts/fixtures/$fx"
+  fi
   set +e
-  saida=$("$CONF" check --xml "$CONFDIR/fixtures/$fx" --generator "http://127.0.0.1:$PORT" --nt "$nt" \
+  saida=$("$CONF" check --xml "$xml" --generator "http://127.0.0.1:$PORT" --nt "$nt" \
             --report "$TMP/$rotulo.json" --html "$TMP/$rotulo.html" 2>&1 | tail -1)
   local rc=$?
   set -e
@@ -59,6 +63,7 @@ PY
 
 run homologacao_nt102.xml 1.02 nt102
 run homologacao_nt103.xml 1.03 nt103
+run especial_nt103.xml 1.03 especial
 
 if [ "$GATE" = 1 ]; then exit "$FAIL"; fi
 exit 0

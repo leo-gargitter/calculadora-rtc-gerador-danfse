@@ -1,6 +1,7 @@
 package service
 
 import (
+	"fmt"
 	"strings"
 	"time"
 
@@ -77,7 +78,12 @@ func (p *ServicoApresentacaoDanfse) montarMarcaDagua(nota models.NFSe) presentat
 }
 
 func (p *ServicoApresentacaoDanfse) montarCabecalho(nota models.NFSe) presentation.DadosCabecalho {
+	versao := "DANFSe v2.0"
+	if notaUsaNT103(nota) {
+		versao = "DANFSe v2.1"
+	}
 	return presentation.DadosCabecalho{
+		VersaoDANFSe:          versao,
 		MarcaDagua:            nota.MarcaDagua,
 		ExibicaoDescServ:      nota.ExibicaoDescServ,
 		ExibicaoCompl:         nota.ExibicaoCompl,
@@ -677,12 +683,101 @@ func (p *ServicoApresentacaoDanfse) montarValorLiquidoIBSCBS(ibscbs *models.IBSC
 }
 
 func (p *ServicoApresentacaoDanfse) montarInformacoesComplementares(nota models.NFSe) presentation.DadosInformacoesComplementares {
+	conteudo := nota.ExibicaoCompl
+	if detalhes := detalhesConformidade(nota); detalhes != "" {
+		if strings.TrimSpace(conteudo) == "" {
+			conteudo = detalhes
+		} else {
+			conteudo += " | " + detalhes
+		}
+	}
 	return presentation.DadosInformacoesComplementares{
-		Conteudo:         nota.ExibicaoCompl,
+		Conteudo:         conteudo,
 		ConteudoOriginal: nota.TextoComplOriginal,
 		LinhaTributos:    nota.ExibicaoLinhaTributos,
 		Visivel:          true,
 	}
+}
+
+func notaUsaNT103(nota models.NFSe) bool {
+	if notaEhDanfseEspecial(nota) {
+		return true
+	}
+	dps := nota.InfNFSe.DPS.InfDPS
+	if dps.Prest != nil && strings.TrimSpace(dps.Prest.RegTrib.RegApIBSCBSSN) != "" {
+		return true
+	}
+	if strings.TrimSpace(dps.Serv.CServ.CAtvSN) != "" {
+		return true
+	}
+	if ibs := nota.InfNFSe.IBSCBS; ibs != nil {
+		v := ibs.Valores
+		if v.VReceitaBrutaSN != 0 || v.PIBSSN != 0 || v.VIBSSN != 0 || v.PCBSSN != 0 || v.VCBSSN != 0 {
+			return true
+		}
+		t := ibs.TotCIBS.GTribSN
+		if t.PIBSSN != 0 || t.VIBSSN != 0 || t.PCBSSN != 0 || t.VCBSSN != 0 {
+			return true
+		}
+	}
+	return false
+}
+
+func detalhesConformidade(nota models.NFSe) string {
+	var partes []string
+	if ndfse := strings.TrimSpace(nota.InfNFSe.NDFSe); ndfse != "" {
+		partes = append(partes, "Nº DFSe: "+ndfse)
+	}
+	if v := nota.InfNFSe.Valores.VCalcAjusteBCISSQN; v != 0 {
+		partes = append(partes, "vCalcAjusteBCISSQN: "+presentation.FormatarValorMonetario(v))
+	}
+	if ibs := nota.InfNFSe.IBSCBS; ibs != nil {
+		if v := ibs.Valores.VCalcAjusteBCIBSCBS; v != 0 {
+			partes = append(partes, "vCalcAjusteBCIBSCBS: "+presentation.FormatarValorMonetario(v))
+		}
+	}
+	dps := nota.InfNFSe.DPS.InfDPS
+	for i, doc := range dps.Valores.VAjusteBC.Documentos.DocAjusteBC {
+		item := fmt.Sprintf("Doc. Ajuste BC %d: tp %s; vTotDoc %s; vAjusteAplic %s",
+			i+1,
+			presentation.TracoSeVazio(doc.TpAjusteBC),
+			presentation.FormatarValorMonetario(doc.VTotDoc),
+			presentation.FormatarValorMonetario(doc.VAjusteAplic),
+		)
+		if n := strings.TrimSpace(doc.DocOutro.NDoc); n != "" {
+			item += "; nDoc " + n
+		}
+		if x := strings.TrimSpace(doc.DocOutro.XDoc); x != "" {
+			item += "; xDoc " + x
+		}
+		if dt := strings.TrimSpace(doc.DtEmiDoc); dt != "" {
+			item += "; dtEmiDoc " + presentation.FormatarData(dt)
+		}
+		if cnpj := strings.TrimSpace(doc.Fornec.CNPJ); cnpj != "" {
+			item += "; CNPJ " + cnpj
+		}
+		if nome := strings.TrimSpace(doc.Fornec.XNome); nome != "" {
+			item += "; " + nome
+		}
+		partes = append(partes, item)
+	}
+	if pf := dps.Valores.Trib.TribFed; pf != nil && pf.PisCofins != nil {
+		pis := pf.PisCofins
+		if strings.TrimSpace(pis.CST) != "" || pis.PAliqPis != 0 || pis.PAliqCofins != 0 {
+			item := "PIS/COFINS:"
+			if cst := strings.TrimSpace(pis.CST); cst != "" {
+				item += " CST " + cst + ";"
+			}
+			if pis.PAliqPis != 0 {
+				item += " pAliqPis " + presentation.FormatarPercentual(pis.PAliqPis) + ";"
+			}
+			if pis.PAliqCofins != 0 {
+				item += " pAliqCofins " + presentation.FormatarPercentual(pis.PAliqCofins) + ";"
+			}
+			partes = append(partes, strings.TrimSuffix(item, ";"))
+		}
+	}
+	return strings.Join(partes, " | ")
 }
 
 // ---- pure helpers ----
@@ -752,6 +847,9 @@ func totalDeducoesReducoesISSQN(nota models.NFSe) float64 {
 	valoresDPS := nota.InfNFSe.DPS.InfDPS.Valores
 
 	ajusteNovo := valoresDPS.VAjusteBC.VAjusteBCISSQN + valoresNFSe.VCalcAjusteBCISSQN
+	if nota.InfNFSe.IBSCBS != nil {
+		ajusteNovo += nota.InfNFSe.IBSCBS.Valores.VCalcAjusteBCIBSCBS
+	}
 	if ajusteNovo != 0 {
 		return ajusteNovo
 	}

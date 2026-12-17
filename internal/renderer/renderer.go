@@ -9,7 +9,6 @@ import (
 
 	"danfse-service/internal/domain/presentation"
 
-	"github.com/carlos7ags/folio/barcode"
 	"github.com/carlos7ags/folio/document"
 	foliofont "github.com/carlos7ags/folio/font"
 	folioimage "github.com/carlos7ags/folio/image"
@@ -62,7 +61,30 @@ func (r *Renderer) Renderizar(ctx context.Context, doc presentation.DocumentoDan
 	if _, err := pdfDoc.WriteToWithContext(ctx, &buf, document.WriteOptions{Deterministic: true}); err != nil {
 		return nil, fmt.Errorf("folio direto: serialização: %w", err)
 	}
-	return buf.Bytes(), nil
+	return ajustarFontesPDF(buf.Bytes()), nil
+}
+
+// ajustarFontesPDF renomeia as fontes padrão embutidas pelo gerador para os
+// nomes exigidos pela NT 008 (Arial e Microsoft Sans Serif), preservando os
+// offsets da tabela xref ao manter o mesmo comprimento dos trechos.
+func ajustarFontesPDF(pdf []byte) []byte {
+	repl := []struct {
+		old string
+		new string
+	}{
+		{
+			"/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding ",
+			"/BaseFont /Arial-BoldMT/Encoding /WinAnsiEncoding    ",
+		},
+		{
+			"/BaseFont /Helvetica /Encoding /WinAnsiEncoding ",
+			"/BaseFont /MSSansSerif/Encoding /WinAnsiEncoding",
+		},
+	}
+	for _, r := range repl {
+		pdf = bytes.ReplaceAll(pdf, []byte(r.old), []byte(r.new))
+	}
+	return pdf
 }
 
 func (r *Renderer) desenharPagina(page *document.Page, doc presentation.DocumentoDanfse) {
@@ -100,14 +122,19 @@ func (r *Renderer) drawFrame(page *document.Page) {
 func (r *Renderer) desenharCabecalho(page *document.Page, doc presentation.DocumentoDanfse) {
 	page.AddRectFilled(bodyLeft(), topToPDFY(0.30+1.16), cm(20.40), cm(1.16), grayHeaderRGB)
 	page.AddImage(r.logo, cm(0.49), topToPDFY(0.44+0.85), cm(4.00), cm(0.85))
-	r.centerText(page, labelDANFSeVersao, 5.41*cmPt, 0.35, 10.19*cmPt, titleSizePt+2, r.bold)
+	versao := doc.Cabecalho.VersaoDANFSe
+	if versao == "" {
+		versao = labelDANFSeVersao
+	}
+	r.centerText(page, versao, 5.41*cmPt, 0.35, 10.19*cmPt, titleSizePt+2, r.bold)
 	r.centerText(page, labelDocumentoAuxiliar, 5.41*cmPt, 0.65, 10.19*cmPt, titleSizePt+2, r.bold)
 	if doc.Cabecalho.TipoAmbiente == "Homologação" {
 		r.centerText(page, labelNFSemValidadeJuridica, 5.41*cmPt, 0.95, 10.19*cmPt, 9, r.bold, redRGB)
 	}
-	r.textTop(page, textoMunicipioCabecalho(doc.Cabecalho.Municipio, doc.Cabecalho.UF), gridX4(), 0.45, 8, r.regular)
-	r.textTop(page, "Ambiente Gerador: "+doc.Cabecalho.AmbienteGerador, gridX4(), 0.97, 6, r.regular)
-	r.textTop(page, "Tipo de Ambiente: "+doc.Cabecalho.TipoAmbiente, gridX4(), 1.22, 6, r.regular)
+	larguraCabecalho := bodyRight() - gridX4()
+	r.textTop(page, fit(textoMunicipioCabecalho(doc.Cabecalho.Municipio, doc.Cabecalho.UF), r.regular, valueSizePt, larguraCabecalho), gridX4(), 0.45, valueSizePt, r.regular)
+	r.textTop(page, fit("Ambiente Gerador: "+doc.Cabecalho.AmbienteGerador, r.regular, valueSizePt, larguraCabecalho), gridX4(), 0.97, valueSizePt, r.regular)
+	r.textTop(page, fit("Tipo de Ambiente: "+doc.Cabecalho.TipoAmbiente, r.regular, valueSizePt, larguraCabecalho), gridX4(), 1.22, valueSizePt, r.regular)
 	page.AddLine(bodyLeft(), topToPDFY(1.48), bodyRight(), topToPDFY(1.48), 0.5, blackRGB)
 }
 
@@ -115,24 +142,40 @@ func textoMunicipioCabecalho(municipio, uf string) string {
 	return "Município: " + presentation.FormatarMunicipioUF(municipio, uf)
 }
 
+func (r *Renderer) desenharCaixaCampo(page *document.Page, x, topCM, widthCM, heightCM float64) {
+	page.AddRect(x, topToPDFY(topCM+heightCM), widthCM*cmPt, heightCM*cmPt, 0.5, blackRGB)
+}
+
 func (r *Renderer) desenharInfoNfse(page *document.Page, doc presentation.DocumentoDanfse) {
 	r.desenharCelula(page, bodyLeft(), accessKeyTopCM, accessKeyWidthCM, labelChaveAcessoNfse, doc.Acesso.ChaveAcesso, estiloAcesso)
+	r.desenharCaixaCampo(page, bodyLeft(), accessKeyTopCM, accessKeyWidthCM, 0.77)
 	r.desenharQRCode(page, doc.Acesso.CodigoQR)
 	r.desenharTextoQRCode(page)
 
-	r.desenharCelula(page, colunaX(0), nfseFieldsTopCM, larguraColunas(0, 1)/cmPt, labelNumeroNFSe, doc.Acesso.NumeroNFSe, estiloAcesso)
-	r.desenharCelula(page, colunaX(1), nfseFieldsTopCM, larguraColunas(1, 1)/cmPt, labelCompetenciaNFSe, doc.Acesso.Competencia, estiloAcesso)
-	r.desenharCelula(page, colunaX(2), nfseFieldsTopCM, larguraColunas(2, 1)/cmPt, labelDataHoraEmissaoNFSe, doc.Acesso.DataHoraEmissaoNFSe, estiloAcesso)
-
-	r.desenharCelula(page, colunaX(0), dpsFieldsTopCM, larguraColunas(0, 1)/cmPt, labelNumeroDPS, doc.Acesso.NumeroDPS, estiloAcesso)
-	r.desenharCelula(page, colunaX(1), dpsFieldsTopCM, larguraColunas(1, 1)/cmPt, labelSerieDPS, doc.Acesso.SerieDPS, estiloAcesso)
-	r.desenharCelula(page, colunaX(2), dpsFieldsTopCM, larguraColunas(2, 1)/cmPt, labelDataHoraEmissaoDPS, doc.Acesso.DataHoraEmissaoDPS, estiloAcesso)
+	for i, campo := range []struct{ rotulo, valor string }{
+		{labelNumeroNFSe, doc.Acesso.NumeroNFSe},
+		{labelCompetenciaNFSe, doc.Acesso.Competencia},
+		{labelDataHoraEmissaoNFSe, doc.Acesso.DataHoraEmissaoNFSe},
+	} {
+		largura := larguraColunas(i, 1) / cmPt
+		r.desenharCelula(page, colunaX(i), nfseFieldsTopCM, largura, campo.rotulo, campo.valor, estiloAcesso)
+		r.desenharCaixaCampo(page, colunaX(i), nfseFieldsTopCM, largura, 0.67)
+	}
+	for i, campo := range []struct{ rotulo, valor string }{
+		{labelNumeroDPS, doc.Acesso.NumeroDPS},
+		{labelSerieDPS, doc.Acesso.SerieDPS},
+		{labelDataHoraEmissaoDPS, doc.Acesso.DataHoraEmissaoDPS},
+	} {
+		largura := larguraColunas(i, 1) / cmPt
+		r.desenharCelula(page, colunaX(i), dpsFieldsTopCM, largura, campo.rotulo, campo.valor, estiloAcesso)
+		r.desenharCaixaCampo(page, colunaX(i), dpsFieldsTopCM, largura, 0.67)
+	}
 }
 
 func (r *Renderer) desenharQRCode(page *document.Page, codigo string) {
-	qr, err := barcode.NewQR(codigo)
+	img, err := gerarImagemQR(codigo)
 	if err == nil {
-		qr.Draw(page.ContentStream(), cm(qrLeftCM), topToPDFY(qrTopCM+qrSizeCM), cm(qrSizeCM), cm(qrSizeCM))
+		page.AddImage(img, cm(qrLeftCM), topToPDFY(qrTopCM+qrSizeCM), cm(qrSizeCM), cm(qrSizeCM))
 	}
 }
 
@@ -148,9 +191,19 @@ func (r *Renderer) desenharTextoQRCode(page *document.Page) {
 }
 
 func (r *Renderer) desenharPartes(page *document.Page, doc presentation.DocumentoDanfse, layout pageLayout) {
-	r.desenharCampoIdentificacao(page, bodyLeft(), 3.65, col1CM, labelEmitenteNfse, doc.Acesso.TipoEmitente, true)
-	r.desenharCampoIdentificacao(page, gridX2(), 3.65, col2CM, labelSituacaoNfse, doc.Acesso.Situacao, false)
-	r.desenharCampoIdentificacao(page, gridX3(), 3.65, col3CM, labelFinalidade, doc.Acesso.Finalidade, false)
+	for i, campo := range []struct {
+		rotulo    string
+		valor     string
+		sombreado bool
+	}{
+		{labelEmitenteNfse, doc.Acesso.TipoEmitente, true},
+		{labelSituacaoNfse, doc.Acesso.Situacao, false},
+		{labelFinalidade, doc.Acesso.Finalidade, false},
+	} {
+		largura := larguraColunas(i, 1) / cmPt
+		r.desenharCampoIdentificacao(page, colunaX(i), 3.65, largura, campo.rotulo, campo.valor, campo.sombreado)
+		r.desenharCaixaCampo(page, colunaX(i), 3.65, largura, 0.67)
+	}
 
 	r.desenharSecaoParte(page, 4.34, labelPrestadorFornecedor, doc.Partes.Emitente, variantePrestador)
 
@@ -237,7 +290,11 @@ func (r *Renderer) desenharTributacaoIBSCBS(page *document.Page, doc presentatio
 	r.desenharCampo(page, colunaX(2), layout.ibsTop+shift, larguraColunas(2, 2)/cmPt, labelIndOpCodIBGELocalidadeUF, ibs.IndOpCodIBGELocalidadeUF, false)
 	r.desenharCampo(page, colunaX(0), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(0, 1)/cmPt, labelExclusoesReducoesBC, ibs.ExclusoesReducoesBC, false)
 	r.desenharCampo(page, colunaX(1), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(1, 1)/cmPt, labelBCPosExclusoes, ibs.BCPosExclusoes, false)
-	r.desenharCampo(page, colunaX(2), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(2, 1)/cmPt, labelRedAliqIBSRedAliqCBS, ibs.RedAliqIBSRedAliqCBS, false)
+	redAliq := ibs.RedAliqIBSRedAliqCBS
+	if redAliq == "-" {
+		redAliq = "N/D"
+	}
+	r.desenharCampo(page, colunaX(2), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(2, 1)/cmPt, labelRedAliqIBSRedAliqCBS, redAliq, false)
 	r.desenharCampo(page, colunaX(3), layout.ibsTop+ibsRowStepCM+shift, larguraColunas(3, 1)/cmPt, labelAliqIBSUFIBSMun, ibs.AliqIBSUFIBSMun, false)
 	r.desenharCampo(page, colunaX(0), layout.ibsTop+ibsSecondRowOffsetCM+shift, larguraColunas(0, 1)/cmPt, labelAliqEfetMunIBS, ibs.AliqEfetMunIBS, false)
 	r.desenharCampo(page, colunaX(1), layout.ibsTop+ibsSecondRowOffsetCM+shift, larguraColunas(1, 1)/cmPt, labelValorMunIBS, ibs.ValorMunIBS, false)
@@ -275,7 +332,9 @@ func (r *Renderer) desenharTotais(page *document.Page, doc presentation.Document
 	r.desenharCampo(page, colunaX(0), top+totalsRowStepCM, larguraColunas(0, 1)/cmPt, labelTotalRetencoes, doc.Totais.TotalRetencoes, false)
 	r.desenharCampo(page, colunaX(1), top+totalsRowStepCM, larguraColunas(1, 1)/cmPt, labelValorLiquidoNfse, doc.Totais.ValorLiquido, false)
 	r.desenharCampo(page, colunaX(2), top+totalsRowStepCM, larguraColunas(2, 1)/cmPt, labelTotalIBSCBS, doc.Totais.TotalIBSCBS, false)
-	r.desenharCampo(page, colunaX(3), top+totalsRowStepCM, larguraColunas(3, 1)/cmPt, labelValorLiquidoIBSCBS, doc.Totais.ValorLiquidoIBSCBS, true)
+	estiloLiquido := estiloCampoSombreado
+	estiloLiquido.tamanhoRotuloPt = titleSizePt
+	r.desenharCelula(page, colunaX(3), top+totalsRowStepCM, larguraColunas(3, 1)/cmPt, labelValorLiquidoIBSCBS, doc.Totais.ValorLiquidoIBSCBS, estiloLiquido)
 }
 
 // topoLinhaTotaisTributos retorna a posição y (cm) da linha de totais de tributos
@@ -321,7 +380,7 @@ func (r *Renderer) selecionarConteudoComplementar(doc presentation.DocumentoDanf
 }
 
 func (r *Renderer) desenharInformacoesComplementares(page *document.Page, doc presentation.DocumentoDanfse, layout pageLayout, shift float64, lines int) {
-	r.desenharTituloSecao(page, layout.complementaryTop+shift, labelInformacoesComplementares, complementarySectionHeightCM, false)
+	r.desenharTituloSecao(page, layout.complementaryTop+shift, labelInformacoesComplementares, complementarySectionHeightCM, true)
 	contentTop := layout.complementaryTop + complementaryContentOffsetCM + shift
 	content := r.selecionarConteudoComplementar(doc)
 	content = r.ajustarInformacoesComplementares(content, doc.InformacoesComplementares.LinhaTributos, bodyRight()-bodyLeft()-3, complementaryFontSizePt, lines)
@@ -338,10 +397,10 @@ func (r *Renderer) desenharCanhoto(page *document.Page, doc presentation.Documen
 	addLineV(page, colX2CM, yCanhotoCM, canhotoBottomCM, 0.5, blackRGB)
 	addLineV(page, colX3CM, yCanhotoCM, canhotoBottomCM, 0.5, blackRGB)
 	addLineV(page, 20.70, yCanhotoCM, canhotoBottomCM, 0.5, blackRGB)
-	r.textTop(page, labelDataCientificacao, bodyLeft()+2, 28.17, 6, r.bold)
-	r.textTop(page, labelIdentificacaoAssinatura, gridX2()+2, 28.17, 6, r.bold)
-	r.textTop(page, labelNumeroNFSeChave, gridX3()+2, 28.17, 6, r.bold)
-	r.wrapText(page, doc.Acesso.NumeroNFSe+" / "+doc.Acesso.ChaveAcesso, gridX3()+2, 28.47, bodyRight()-gridX3(), 6.5, r.regular, 2)
+	r.textTop(page, rotuloComDoisPontos(labelDataCientificacao), bodyLeft()+2, 28.17, 6, r.bold)
+	r.textTop(page, rotuloComDoisPontos(labelIdentificacaoAssinatura), gridX2()+2, 28.17, 6, r.bold)
+	r.textTop(page, rotuloComDoisPontos(labelNumeroNFSeChave), gridX3()+2, 28.17, 6, r.bold)
+	r.wrapText(page, doc.Acesso.NumeroNFSe+" / "+doc.Acesso.ChaveAcesso, gridX3()+2, 28.47, bodyRight()-gridX3(), valueSizePt, r.regular, 2)
 }
 
 type varianteParte int
@@ -379,10 +438,13 @@ func (r *Renderer) desenharBlocoSuprimido(page *document.Page, topCM float64, va
 	bottom := topCM + alturaCM
 	page.AddLine(bodyLeft(), topToPDFY(topCM), bodyRight(), topToPDFY(topCM), 0.5, blackRGB)
 	page.AddLine(bodyLeft(), topToPDFY(bottom), bodyRight(), topToPDFY(bottom), 0.5, blackRGB)
-	size := 7.5
+	size := valueSizePt
 	width := bodyRight() - bodyLeft() - 2
 	text := fit(valor, r.regular, size, width)
 	textTop := topCM + (alturaCM-(size/cmPt))/2
+	if valorEstiloConformidade(valor) {
+		page.AddRectFilled(bodyLeft()+1, topToPDFY(textTop+size/cmPt+0.04), width, size/cmPt+0.08, grayHeaderRGB)
+	}
 	r.centerText(page, text, bodyLeft()+1, textTop, width, size, r.regular)
 }
 

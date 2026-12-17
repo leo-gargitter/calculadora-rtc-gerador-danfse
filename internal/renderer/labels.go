@@ -34,16 +34,16 @@ const (
 // --- Partes (identificação) ---
 
 const (
-	labelEmitenteNfse = "EMITENTE DA NFS-e"
-	labelSituacaoNfse = "SITUAÇÃO DA NFS-e"
+	labelEmitenteNfse = "EMITENTE DA NFS-E"
+	labelSituacaoNfse = "SITUAÇÃO DA NFS-E"
 	labelFinalidade   = "FINALIDADE"
 )
 
 // --- Seções de partes ---
 
 const (
-	labelPrestadorFornecedor   = "PRESTADOR / FORNECEDOR"
-	labelTomadorAdquirente     = "TOMADOR / ADQUIRENTE"
+	labelPrestadorFornecedor   = "PRESTADOR DE SERVIÇOS"
+	labelTomadorAdquirente     = "TOMADOR DE SERVIÇOS"
 	labelDestinatarioOperacao  = "DESTINATÁRIO DA OPERAÇÃO"
 	labelIntermediarioOperacao = "INTERMEDIÁRIO DA OPERAÇÃO"
 )
@@ -61,7 +61,7 @@ const (
 // --- Tributação Municipal ---
 
 const (
-	labelTribMunicipal          = "TRIBUTAÇÃO MUNICIPAL (ISSQN)"
+	labelTribMunicipal          = "TRIBUTOS MUNICIPAIS"
 	labelTipoTribIssqn          = "Tipo de Tributação do ISSQN"
 	labelMunicipioUFPAISSIssqn  = "Município / Sigla UF / País de Incidência do ISSQN"
 	labelRegEspTribIssqn        = "Regime Especial de Tributação do ISSQN"
@@ -70,12 +70,12 @@ const (
 	labelNumeroProcessoSusp     = "Número Processo Suspensão"
 	labelBeneficioMunicipal     = "Benefício Municipal"
 	labelCalculoBM              = "Cálculo do BM"
-	labelTotalDeducoes          = "Total Deduções/Reduções"
+	labelTotalDeducoes          = "Total de Ajustes (Deduções/Reduções)"
 	labelDescontoIncondicionado = "Desconto Incondicionado"
-	labelBCIssqn                = "BC ISSQN"
+	labelBCIssqn                = "Base de Cálculo ISSQN"
 	labelAliqAplicada           = "Alíquota Aplicada"
 	labelRetencaoIssqn          = "Retenção do ISSQN"
-	labelIssqnApurado           = "ISSQN Apurado"
+	labelIssqnApurado           = "Valor do ISSQN"
 )
 
 // --- Simples Nacional ---
@@ -125,12 +125,12 @@ const (
 
 const (
 	labelValorTotalNfse       = "VALOR TOTAL DA NFS-E"
-	labelValorOperacaoServico = "VALOR DA OPERAÇÃO / SERVIÇO"
+	labelValorOperacaoServico = "Valor da Operação / Serviço"
 	labelDescontoCondicionado = "Desconto Condicionado"
 	labelTotalRetencoes       = "Total das Retenções (ISSQN / Federais)"
-	labelValorLiquidoNfse     = "VALOR LÍQUIDO DA NFS-e"
+	labelValorLiquidoNfse     = "VALOR LÍQUIDO DA NFS-E"
 	labelTotalIBSCBS          = "Total do IBS/CBS"
-	labelValorLiquidoIBSCBS   = "VALOR LÍQUIDO DA NFS-e + IBS/CBS"
+	labelValorLiquidoIBSCBS   = "VALOR LÍQUIDO DA NFS-E + IBS/CBS"
 )
 
 // --- Informações Complementares ---
@@ -143,7 +143,7 @@ const (
 
 const (
 	labelDataCientificacao       = "DATA CIENTIFICAÇÃO:"
-	labelIdentificacaoAssinatura = "IDENTIFICAÇÃO E ASSINATURA"
+	labelIdentificacaoAssinatura = "Identificação e Assinatura"
 	labelNumeroNFSeChave         = "Nº NFS-e / CHAVE NFS-e"
 )
 

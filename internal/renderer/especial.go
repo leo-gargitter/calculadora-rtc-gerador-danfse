@@ -462,7 +462,7 @@ func (r *Renderer) desenharParteEspecial(page *document.Page, cursor float64, ti
 		r.linhaEspecial(page, cursor, m,
 			campoEspecial{0, 1, labelMunicipioUF, p.MunicipioUF, false},
 			campoEspecial{1, 1, labelCodigoIBGECEP, p.CodigoIBGECEP, false},
-			campoEspecial{2, 2, "REG. APUR. TRIBUTÁRIA PELO SN PARA IBS/CBS", p.RegimeApuracaoIBS, false},
+			campoEspecial{2, 2, "Reg. Apur. Tributária pelo SN para IBS/CBS", p.RegimeApuracaoIBS, false},
 		)
 		cursor += m.rowHeightCM
 	} else {
