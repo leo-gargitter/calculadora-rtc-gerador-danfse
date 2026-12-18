@@ -116,3 +116,43 @@ func TestApresentadorDanfse_DetalhesAjustesENFSeNosComplementares(t *testing.T) 
 		}
 	}
 }
+
+func TestApresentadorDanfse_AjustesVaziosNaoInventamLinhas(t *testing.T) {
+	p := NovoServicoApresentacaoDanfse()
+	nota := models.NFSe{
+		ExibicaoCompl: "Informação complementar do contribuinte",
+		InfNFSe: models.InfNFSe{
+			DPS: models.DPS{InfDPS: models.InfDPS{
+				Valores: models.ValoresDPS{
+					VAjusteBC: models.VAjusteBC{
+						Documentos: models.DocumentosAjusteBC{
+							DocAjusteBC: []models.DocAjusteBC{{}},
+						},
+					},
+					Trib: models.Trib{TribFed: &models.TribFed{PisCofins: &models.PisCofins{}}},
+				},
+			}},
+		},
+	}
+	conteudo := p.Apresentar(nota).InformacoesComplementares.Conteudo
+	if conteudo != nota.ExibicaoCompl {
+		t.Fatalf("complementares sem dados de ajuste deveriam permanecer inalteradas: esperado %q, obteve %q", nota.ExibicaoCompl, conteudo)
+	}
+	for _, inventado := range []string{"Nº DFSe", "tipo -", "valor do documento", "valor aplicado", "Documento de Ajuste", "PIS/COFINS"} {
+		if strings.Contains(conteudo, inventado) {
+			t.Errorf("complementares inventaram linha/campo %q: %s", inventado, conteudo)
+		}
+	}
+
+	nota.InfNFSe.DPS.InfDPS.Valores.VAjusteBC.Documentos.DocAjusteBC = []models.DocAjusteBC{
+		{},
+		{TpAjusteBC: "2", VTotDoc: 2000, VAjusteAplic: 1500},
+	}
+	conteudo = p.Apresentar(nota).InformacoesComplementares.Conteudo
+	if strings.Contains(conteudo, "Documento de Ajuste da Base de Cálculo 2") {
+		t.Fatalf("documento vazio não deveria ocupar a numeração: %s", conteudo)
+	}
+	if !strings.Contains(conteudo, "Documento de Ajuste da Base de Cálculo 1: tipo 2; valor do documento R$ 2.000,00; valor aplicado R$ 1.500,00") {
+		t.Fatalf("documento com dados deveria ser impresso uma única vez: %s", conteudo)
+	}
+}

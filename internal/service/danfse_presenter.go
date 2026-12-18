@@ -743,11 +743,17 @@ func detalhesAjustesNFSe(nota models.NFSe) string {
 		}
 	}
 	dps := nota.InfNFSe.DPS.InfDPS
-	for i, doc := range dps.Valores.VAjusteBC.Documentos.DocAjusteBC {
-		campos := []string{
-			fmt.Sprintf("tipo %s", presentation.TracoSeVazio(doc.TpAjusteBC)),
-			"valor do documento " + presentation.FormatarValorMonetario(doc.VTotDoc),
-			"valor aplicado " + presentation.FormatarValorMonetario(doc.VAjusteAplic),
+	numeroDocumento := 0
+	for _, doc := range dps.Valores.VAjusteBC.Documentos.DocAjusteBC {
+		var campos []string
+		if tipo := strings.TrimSpace(doc.TpAjusteBC); tipo != "" {
+			campos = append(campos, "tipo "+tipo)
+		}
+		if doc.VTotDoc != 0 {
+			campos = append(campos, "valor do documento "+presentation.FormatarValorMonetario(doc.VTotDoc))
+		}
+		if doc.VAjusteAplic != 0 {
+			campos = append(campos, "valor aplicado "+presentation.FormatarValorMonetario(doc.VAjusteAplic))
 		}
 		if dt := strings.TrimSpace(doc.DtEmiDoc); dt != "" {
 			campos = append(campos, "emissão "+presentation.FormatarData(dt))
@@ -761,7 +767,11 @@ func detalhesAjustesNFSe(nota models.NFSe) string {
 		if cnpj := strings.TrimSpace(doc.Fornec.CNPJ); cnpj != "" {
 			campos = append(campos, "fornecedor CNPJ "+cnpj)
 		}
-		partes = append(partes, fmt.Sprintf("Documento de Ajuste da Base de Cálculo %d: %s", i+1, strings.Join(campos, "; ")))
+		if len(campos) == 0 {
+			continue
+		}
+		numeroDocumento++
+		partes = append(partes, fmt.Sprintf("Documento de Ajuste da Base de Cálculo %d: %s", numeroDocumento, strings.Join(campos, "; ")))
 	}
 	if pf := dps.Valores.Trib.TribFed; pf != nil && pf.PisCofins != nil {
 		pis := pf.PisCofins
