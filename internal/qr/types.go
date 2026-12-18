@@ -1,3 +1,6 @@
+// Copyright 2026 Carlos Munoz and the Folio Authors
+// SPDX-License-Identifier: Apache-2.0
+
 package qr
 
 // Barcode é uma matriz de módulos de QR Code pronta para rasterização.
