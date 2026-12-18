@@ -10,3 +10,12 @@ Para atender à nomenclatura tipográfica exigida pela NT 008, os dicionários d
 fonte do PDF declaram o TTF embutido com os nomes Arial-BoldMT (negrito) e
 MicrosoftSansSerif (regular). Liberation Sans é metricamente compatível com
 Arial.
+
+Este projeto também incorpora o código do gerador de QR Code derivado do Folio
+(`internal/qr/qr.go`), Copyright 2026 Carlos Munoz and the Folio Authors,
+licenciado sob a Apache License, Version 2.0.
+Licença completa em docs/LICENSE-APACHE.txt e em
+https://www.apache.org/licenses/LICENSE-2.0.
+
+O projeto usa ainda a biblioteca Folio (github.com/carlos7ags/folio),
+Copyright 2026 Carlos Munoz and the Folio Authors, sob Apache License 2.0.
