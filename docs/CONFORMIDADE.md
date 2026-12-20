@@ -1,7 +1,7 @@
 # Validação com o danfse-conformidade
 
 O `danfse-conformidade` (repo nosso, `github.com/leo-gargitter/danfse-conformidade`) lê o PDF
-gerado e julga as 18 regras da NT 008 (v1.02 e v1.03). É o critério de aceite do fork.
+gerado e julga as 18 regras da NT 008 (v1.02, v1.03 e v1.03.01). É o critério de aceite do fork.
 
 ## Como rodar
 
@@ -95,3 +95,22 @@ Licença e atribuição das fontes em `NOTICE`, `docs/FONTES.md` e
 `go build ./...`, `go vet ./...`, `go test -count=1 ./...`, `gofmt -l .` (vazio) e
 `bash scripts/conformidade.sh --gate` (18/18 nas fixtures padrão em 1.02/1.03 e na
 fixture Especial em 1.03) passam no commit de fechamento do DONE.
+
+## Atualização para a NT 1.03.01 (15/12/2026)
+
+O perfil `--nt 1.03` do `danfse-conformidade` passa a seguir a correção da NT 008
+**v1.03.01**: o **Total de Ajustes (Deduções/Reduções)** do ISSQN deve somar
+`vAjusteBCISSQN` + `vCalcAjusteBCISSQN`, **sem** incluir `vCalcAjusteBCIBSCBS`. O
+`bash scripts/conformidade.sh --gate` cobre essa fórmula quando rodado com o
+`danfse-conformidade` corrigido (branch `feature/nt-008-v1.03.01`), de modo que um
+Total de Ajustes incorreto (por exemplo, somando `vCalcAjusteBCIBSCBS`) reprova o gate.
+
+### Resultado do gate da v1.03.01
+
+Com o validador corrigido para a v1.03.01, `bash scripts/conformidade.sh --gate` fica verde:
+
+| fixture / perfil | PASS | FAIL |
+|---|---|---|
+| `homologacao_nt102.xml` / NT 1.02 | 18 | 0 |
+| `homologacao_nt103.xml` / NT 1.03 | 18 | 0 |
+| `especial_nt103.xml` / NT 1.03 | 18 | 0 |

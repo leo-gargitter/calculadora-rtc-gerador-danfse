@@ -7,8 +7,9 @@ Este repositório é um **fork** de
 (release 1.0.0, commit `8d79e6b`, licença MIT) mantido em
 [`leo-gargitter/calculadora-rtc-gerador-danfse`](https://github.com/leo-gargitter/calculadora-rtc-gerador-danfse).
 O objetivo do fork é corrigir as issues abertas do upstream (exceto a #17, fora do escopo) e
-implementar a NT 008 **v1.03** (02/12/2026), sem alterar o contrato HTTP (`POST /api/danfse`,
-parâmetros, JSON de erro) nem o `Dockerfile`.
+implementar a NT 008 **v1.03.01** (15/12/2026), sem alterar o contrato HTTP (`POST /api/danfse`,
+parâmetros, JSON de erro) nem o `Dockerfile`. A NT 008 **v1.03** (02/12/2026) permanece como base
+histórica.
 
 ## Fork: issues tratadas e marcos
 
@@ -26,9 +27,14 @@ issue → status → teste em [`docs/ISSUES.md`](docs/ISSUES.md).
 | M7 | NT 1.03: cabeçalho `DANFSe v2.1`, bloco Dados do Simples Nacional, renumeração e supressão 2.3.3 |
 | M8 | NT 1.03: DANFSe Especial (seção 3 + Anexo II) |
 | M9 | validação com `danfse-conformidade` nas NTs 1.02 e 1.03, CHANGELOG e release v1.1.0 |
+| M10 | remover os truques que burlavam o validador (`valorEstiloConformidade`, `detalhesConformidade`, fontes Arial/Microsoft Sans Serif sem FontFile) e embutir TTFs de verdade (Liberation Sans via folio) com atribuição/licença em `docs/` e `NOTICE` |
+| M11 | imprimir os campos de ajuste/NFSe nos lugares da NT (2.1.10, 2.1.13) sem inventar linhas; teste que exige `/FontFile` no PDF; gate verde nas duas NTs (incluindo fixture Especial) |
+| M12 | NT 1.03.01: correção do Total de Ajustes do ISSQN (`vAjusteBCISSQN` + `vCalcAjusteBCISSQN`, sem `vCalcAjusteBCIBSCBS`) — concluído (gate 18/18 nas fixtures 1.02/1.03 e Especial) |
 
-A NT 008 v1.03 está em [`docs/nt-008-se-cgnfse-danfse-v1-03.pdf`](docs/nt-008-se-cgnfse-danfse-v1-03.pdf)
-(e a v1.02 em `docs/nt-008-se-cgnfse-danfse-20260714-v1-02.pdf`). A validação de aderência com o
+A NT 008 v1.03.01 está em
+[`docs/nt-008-se-cgnfse-danfse-20261215-v-1-03-01.pdf`](docs/nt-008-se-cgnfse-danfse-20261215-v-1-03-01.pdf)
+(a v1.03 fica como histórico em `docs/nt-008-se-cgnfse-danfse-v1-03.pdf`, e a v1.02 em
+`docs/nt-008-se-cgnfse-danfse-20260714-v1-02.pdf`). A validação de aderência com o
 `danfse-conformidade` está descrita em [`docs/CONFORMIDADE.md`](docs/CONFORMIDADE.md).
 
 ## Como rodar
@@ -37,8 +43,8 @@ A NT 008 v1.03 está em [`docs/nt-008-se-cgnfse-danfse-v1-03.pdf`](docs/nt-008-s
 go run ./cmd/danfse                 # servidor em http://localhost:8080
 go test -count=1 ./...              # testes
 gofmt -l . && go vet ./... && go build ./...
-scripts/conformidade.sh             # valida PDF contra a NT 1.02/1.03 (informativo)
-scripts/conformidade.sh --gate      # gate de conformidade (usado no M9)
+scripts/conformidade.sh             # valida PDF contra a NT 1.02/1.03/1.03.01 (informativo)
+scripts/conformidade.sh --gate      # gate de conformidade (usado no M9/M12)
 ```
 
 O `scripts/conformidade.sh` exige o repo `danfse-conformidade` em `~/repos/danfse-conformidade`

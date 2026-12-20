@@ -868,9 +868,6 @@ func totalDeducoesReducoesISSQN(nota models.NFSe) float64 {
 	valoresDPS := nota.InfNFSe.DPS.InfDPS.Valores
 
 	ajusteNovo := valoresDPS.VAjusteBC.VAjusteBCISSQN + valoresNFSe.VCalcAjusteBCISSQN
-	if nota.InfNFSe.IBSCBS != nil {
-		ajusteNovo += nota.InfNFSe.IBSCBS.Valores.VCalcAjusteBCIBSCBS
-	}
 	if ajusteNovo != 0 {
 		return ajusteNovo
 	}

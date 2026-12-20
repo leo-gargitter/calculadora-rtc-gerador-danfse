@@ -2401,6 +2401,29 @@ func TestApresentadorDanfse_TotalDeducoesNT009(t *testing.T) {
 			t.Fatalf("TotalDeducoes: esperado %q, obteve %q", "R$ 400,00", documento.Tributacoes.Municipal.TotalDeducoes)
 		}
 	})
+
+	t.Run("naoIncluiVCalcAjusteBCIBSCBS", func(t *testing.T) {
+		nota := models.NFSe{
+			InfNFSe: models.InfNFSe{
+				Valores: models.Valores{VCalcAjusteBCISSQN: 100},
+				IBSCBS: &models.IBSCBS{
+					Valores: models.ValoresIBSCBSResp{VCalcAjusteBCIBSCBS: 400},
+				},
+				DPS: models.DPS{
+					InfDPS: models.InfDPS{
+						Valores: models.ValoresDPS{
+							VAjusteBC: models.VAjusteBC{VAjusteBCISSQN: 300},
+							Trib:      models.Trib{TribMun: &models.TribMun{TribISSQN: 1}},
+						},
+					},
+				},
+			},
+		}
+		documento := p.Apresentar(nota)
+		if documento.Tributacoes.Municipal.TotalDeducoes != "R$ 400,00" {
+			t.Fatalf("TotalDeducoes (ajuste IBS/CBS não deve entrar): esperado %q, obteve %q", "R$ 400,00", documento.Tributacoes.Municipal.TotalDeducoes)
+		}
+	})
 }
 
 func TestApresentadorDanfse_DadosSimplesNacionalValores(t *testing.T) {
