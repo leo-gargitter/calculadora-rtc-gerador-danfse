@@ -9,6 +9,20 @@ import (
 	"danfse-service/internal/domain/presentation"
 )
 
+// normalizarTexto converte o texto para maiúsculas e remove os diacríticos
+// portugueses, permitindo comparações com tokens ASCII independentemente da
+// forma como o extrator de PDF (pdftotext) preserva os acentos.
+func normalizarTexto(s string) string {
+	return strings.NewReplacer(
+		"Á", "A", "Â", "A", "Ã", "A", "À", "A", "Ä", "A",
+		"É", "E", "Ê", "E", "È", "E", "Ë", "E",
+		"Í", "I", "Ì", "I", "Î", "I", "Ï", "I",
+		"Ó", "O", "Ô", "O", "Õ", "O", "Ò", "O", "Ö", "O",
+		"Ú", "U", "Û", "U", "Ù", "U", "Ü", "U",
+		"Ç", "C",
+	).Replace(strings.ToUpper(s))
+}
+
 func documentoEspecialTeste() presentation.DocumentoDanfse {
 	doc := presentation.DocumentoDanfse{
 		Cabecalho: presentation.DadosCabecalho{
@@ -121,7 +135,7 @@ func TestRenderer_DanfseEspecialGeraPdfA4UmaPagina(t *testing.T) {
 	if _, err := exec.LookPath("pdftotext"); err != nil {
 		return
 	}
-	text := strings.ToUpper(pdfText(t, path))
+	text := normalizarTexto(pdfText(t, path))
 	for _, token := range []string{
 		"DANFSE ESPECIAL V1.0", "OPERACAO NAO SUJEITA AO ISSQN",
 		"DADOS DA NFS-E", "FORNECEDOR", "ADQUIRENTE", "DESTINATARIO DA OPERACAO",
@@ -130,7 +144,7 @@ func TestRenderer_DanfseEspecialGeraPdfA4UmaPagina(t *testing.T) {
 		"TRIBUTACAO FEDERAL (EXCETO CBS)", "TRIBUTACAO IBS / CBS", "SIMPLES NACIONAL",
 		"VALOR TOTAL DA NFS-E", "INFORMACOES COMPLEMENTARES", "TOTAIS APROXIMADOS DOS TRIBUTOS",
 	} {
-		if !strings.Contains(strings.ReplaceAll(text, "Ç", "C"), token) {
+		if !strings.Contains(text, token) {
 			t.Errorf("PDF Especial não contém %q", token)
 		}
 	}
@@ -196,7 +210,7 @@ func TestRenderer_DanfseEspecialLimitesAnexoIICabemNaPagina(t *testing.T) {
 				t.Fatalf("texto do DANFSe Especial transbordou a página: %q em yMax=%.2f cm", p.texto, p.yMax)
 			}
 		}
-		texto := strings.ToUpper(pdfText(t, path))
+		texto := normalizarTexto(pdfText(t, path))
 		if !strings.Contains(texto, "(...)") {
 			t.Error("DANFSe Especial sem indicação (...) para excesso de registros")
 		}
