@@ -6,6 +6,18 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [Unreleased]
 
+### Adicionado
+
+- PDF oficial da NT 008 v1.03.01 (15/12/2026) em
+  `docs/nt-008-se-cgnfse-danfse-20261215-v-1-03-01.pdf`; a v1.03 permanece como histórico.
+
+### Corrigido
+
+- Fórmula do "Total de Ajustes (Deduções/Reduções)" conforme a NT 008 v1.03.01:
+  passa a somar `vAjusteBCISSQN` + `vCalcAjusteBCISSQN`, sem `vCalcAjusteBCIBSCBS`.
+- Conformidade da NT 1.03.01: gate verde — `homologacao_nt103.xml` e `especial_nt103.xml`
+  (NT 1.03) e `homologacao_nt102.xml` (NT 1.02) com **18 PASS / 0 FAIL** cada.
+
 ## [1.1.0] - 2026-12-17
 
 Release do fork com as correções das issues do upstream e o suporte à NT 008 v1.03.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Valida o gerador DESTE worktree com o danfse-conformidade (repo nosso) contra a NT 008 v1.02 e v1.03.
+# Valida o gerador DESTE worktree com o danfse-conformidade (repo nosso) contra a NT 008 v1.02 e v1.03
+# (o perfil 1.03 aplica a correção da v1.03.01 para o Total de Ajustes do ISSQN).
 # Uso:
 #   scripts/conformidade.sh            # informativo: mostra o resumo, sai 0
 #   scripts/conformidade.sh --gate     # gate: sai 1 se alguma regra falhar

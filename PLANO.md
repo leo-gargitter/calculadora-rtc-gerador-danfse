@@ -2,7 +2,8 @@
 
 Fork de `ReceitaFederal/calculadora-rtc-gerador-danfse` (release 1.0.0, commit `8d79e6b`, Go 1.27,
 MIT) mantido em `leo-gargitter/calculadora-rtc-gerador-danfse`. Objetivo: corrigir as issues abertas
-do upstream (exceto a #17, que é de MCP) e implementar a NT 008 **v1.03** (02/12/2026).
+do upstream (exceto a #17, que é de MCP) e implementar a NT 008 **v1.03.01** (15/12/2026),
+mantendo a NT 008 **v1.03** (02/12/2026) como base histórica.
 
 ## Regras
 
@@ -11,7 +12,8 @@ do upstream (exceto a #17, que é de MCP) e implementar a NT 008 **v1.03** (02/1
 - Verificação por PR: `go build ./...`, `go vet ./...`, `go test -count=1 ./...`,
   `gofmt -l .` vazio e o marco marcado `[x]` no `NEXT.md`.
 - Não mudar contrato HTTP (`POST /api/danfse`, params, JSON de erro) nem o Dockerfile.
-- `docs/` ganha a NT v1.03 (`nt-008-se-cgnfse-danfse-v1-03.pdf`, público) para as regras citadas.
+- `docs/` ganha a NT v1.03.01 (`nt-008-se-cgnfse-danfse-20261215-v-1-03-01.pdf`, público) para as
+  regras citadas; a v1.03 fica como histórico.
 - A validação de aderência é feita pelo `danfse-conformidade` (repo nosso) sobre o PDF gerado,
   nos perfis `--nt 1.02` e `--nt 1.03`: `scripts/conformidade.sh` (informativo) e
   `scripts/conformidade.sh --gate` (gate no M9). Baseline em `docs/CONFORMIDADE.md`.
@@ -29,3 +31,4 @@ do upstream (exceto a #17, que é de MCP) e implementar a NT 008 **v1.03** (02/1
 | M7 | NT 1.03 — cabeçalho `DANFSe v2.1`, bloco **Dados do Simples Nacional** (2.1.11/2.1.12), renumeração 2.1.13/2.1.14, supressão 2.3.3 (`opSimpNac=1`) |
 | M8 | NT 1.03 — **DANFSe Especial** (seção 3: 3.1.1–3.1.6, 3.2 formulário, 3.3 supressões, 3.4 fontes) e Anexo II |
 | M9 | validação final: gerar PDFs (homologação e especial) e passar `danfse-conformidade --nt 1.02` e `--nt 1.03`; testes/cobertura; CHANGELOG; release v1.1.0 |
+| M12 | NT 1.03.01 — correção do **Total de Ajustes do ISSQN** (`vAjusteBCISSQN` + `vCalcAjusteBCISSQN`, sem `vCalcAjusteBCIBSCBS`) |
