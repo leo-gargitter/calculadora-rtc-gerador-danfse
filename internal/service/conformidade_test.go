@@ -32,7 +32,7 @@ func TestApresentadorDanfse_VersaoDANFSePorNT(t *testing.T) {
 	}
 }
 
-func TestApresentadorDanfse_TotalAjustesIncluiAjusteIBSCBS(t *testing.T) {
+func TestApresentadorDanfse_TotalAjustesNaoIncluiAjusteIBSCBS(t *testing.T) {
 	p := NovoServicoApresentacaoDanfse()
 	nota := models.NFSe{
 		InfNFSe: models.InfNFSe{
@@ -48,8 +48,8 @@ func TestApresentadorDanfse_TotalAjustesIncluiAjusteIBSCBS(t *testing.T) {
 		},
 	}
 	doc := p.Apresentar(nota)
-	if doc.Tributacoes.Municipal.TotalDeducoes != "R$ 2.300,00" {
-		t.Fatalf("Total de Ajustes: esperado %q, obteve %q", "R$ 2.300,00", doc.Tributacoes.Municipal.TotalDeducoes)
+	if doc.Tributacoes.Municipal.TotalDeducoes != "R$ 1.900,00" {
+		t.Fatalf("Total de Ajustes (ajuste IBS/CBS não deve entrar): esperado %q, obteve %q", "R$ 1.900,00", doc.Tributacoes.Municipal.TotalDeducoes)
 	}
 }
 
